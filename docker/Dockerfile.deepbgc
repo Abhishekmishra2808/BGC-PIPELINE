@@ -1,26 +1,39 @@
-# Dockerfile for DeepBGC comparison testing
-FROM python:3.10-slim
+# DeepBGC via Conda + pip (official recommended install)
+# Docs: https://github.com/Merck/deepbgc
+FROM continuumio/miniconda3:23.10.0-1
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    wget \
-    git \
-    prodigal \
-    hmmer \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
-# Install DeepBGC
-RUN pip install --no-cache-dir deepbgc
+RUN conda config --add channels bioconda \
+    && conda config --add channels conda-forge \
+    && conda config --set channel_priority strict
 
-# Download DeepBGC models
-RUN deepbgc download
+# Recommended: python 3.7 + hmmer/prodigal via conda, deepbgc via pip
+RUN conda create -n deepbgc -y python=3.7 hmmer prodigal \
+    && conda clean -afy
 
-# Set working directory
+RUN conda run -n deepbgc pip install --no-cache-dir 'biopython==1.76' deepbgc
+
+# GenBank writer needs explicit DNA alphabet (DeepBGC + Biopython compatibility)
+RUN python - <<'PY'
+import pathlib
+p = pathlib.Path('/opt/conda/envs/deepbgc/lib/python3.7/site-packages/deepbgc/util.py')
+t = p.read_text()
+needle = "    record.annotations['molecule_type'] = 'DNA'\n"
+patch = needle + (
+    "    from Bio.Seq import Seq\n"
+    "    from Bio.Alphabet import generic_dna\n"
+    "    record.seq = Seq(str(record.seq), generic_dna)\n"
+)
+if 'generic_dna' not in t:
+    p.write_text(t.replace(needle, patch, 1))
+PY
+
+RUN conda run -n deepbgc deepbgc download || true
+
+ENV PATH="/opt/conda/envs/deepbgc/bin:$PATH"
+
 WORKDIR /workspace
-
-# Copy input files
-COPY edna_fasta/*.fasta /workspace/input/
-COPY mibig_gbk_4.0 /workspace/mibig/
-
-# Default command
-CMD ["bash"]
+ENTRYPOINT ["deepbgc"]
+CMD ["--help"]

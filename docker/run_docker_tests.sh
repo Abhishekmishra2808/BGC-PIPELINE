@@ -1,73 +1,51 @@
 #!/bin/bash
-# Automated Docker-based testing for BGC-QDR pipeline
+# Docker runner for BGC-QDR pipeline
+set -euo pipefail
 
-set -e
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+COMPOSE_FILE="$SCRIPT_DIR/docker-compose.yml"
 
-echo "=========================================="
-echo "BGC-QDR Docker Testing Suite"
-echo "=========================================="
-echo ""
+cd "$ROOT_DIR"
 
-# Check if Docker is running
 if ! docker info > /dev/null 2>&1; then
-    echo "❌ Docker is not running. Please start Docker Desktop and try again."
+    echo "Docker is not running. Start Docker and try again."
     exit 1
 fi
 
-echo "✅ Docker is running"
-echo ""
+MODE="${1:-pipeline}"
 
-# Function to run a specific test
-run_test() {
-    local service=$1
-    local description=$2
-    
-    echo "=========================================="
-    echo "Running: $description"
-    echo "=========================================="
-    docker-compose up --build $service
-    echo ""
-}
+if docker compose version > /dev/null 2>&1; then
+    DC=(docker compose -f "$COMPOSE_FILE")
+else
+    DC=(docker-compose -f "$COMPOSE_FILE")
+fi
 
-# Parse command line arguments
-case "${1:-all}" in
+case "$MODE" in
+    pipeline|bgcqdr)
+        echo "Building and running BGC-QDR pipeline in Docker..."
+        "${DC[@]}" build bgc-qdr
+        "${DC[@]}" run --rm bgc-qdr
+        ;;
     deepbgc)
-        run_test deepbgc "DeepBGC Comparison"
+        "${DC[@]}" build deepbgc
+        "${DC[@]}" run --rm deepbgc
         ;;
     antismash)
-        run_test antismash "antiSMASH Comparison"
+        "${DC[@]}" run --rm antismash
         ;;
-    bgcqdr)
-        run_test bgc-qdr-test "BGC-QDR Pipeline Tests"
+    build)
+        "${DC[@]}" build bgc-qdr
         ;;
-    all)
-        echo "Running all tests..."
-        echo ""
-        run_test bgc-qdr-test "BGC-QDR Pipeline Tests"
-        run_test deepbgc "DeepBGC Comparison"
-        echo ""
-        echo "=========================================="
-        echo "All tests complete!"
-        echo "=========================================="
-        echo ""
-        echo "Results available in:"
-        echo "  - benchmark_results/deepbgc_*/"
-        echo "  - benchmark_results/benchmark_report.txt"
+    shell)
+        "${DC[@]}" build bgc-qdr
+        "${DC[@]}" run --rm --entrypoint bash bgc-qdr
         ;;
     clean)
-        echo "Cleaning up Docker containers and images..."
-        docker-compose down --rmi all -v
-        echo "✅ Cleanup complete"
+        "${DC[@]}" down --rmi local -v
         ;;
     *)
-        echo "Usage: $0 {deepbgc|antismash|bgcqdr|all|clean}"
-        echo ""
-        echo "Options:"
-        echo "  deepbgc    - Run DeepBGC comparison only"
-        echo "  antismash  - Run antiSMASH comparison only (requires more resources)"
-        echo "  bgcqdr     - Run BGC-QDR pipeline tests only"
-        echo "  all        - Run all tests (default)"
-        echo "  clean      - Remove all Docker containers and images"
+        echo "Usage: $0 {pipeline|bgcqdr|deepbgc|antismash|build|shell|clean}"
         exit 1
         ;;
 esac

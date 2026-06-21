@@ -20,10 +20,15 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Union
 
 import pandas as pd
+
+# hmmscan: batch size and per-batch timeout (override via env)
+_HMM_SCAN_BATCH_SIZE = int(os.environ.get("HMM_SCAN_BATCH_SIZE", "250"))
+_HMM_SCAN_BATCH_TIMEOUT = int(os.environ.get("HMM_SCAN_BATCH_TIMEOUT", "900"))
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -106,10 +111,114 @@ def _win_to_wsl_path(windows_path: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Pfam path (Linux / Docker)
+# ---------------------------------------------------------------------------
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import PFAM_HMM  # noqa: E402
+
+_PFAM_NATIVE = PFAM_HMM
+
+
+def _use_wsl_bridge() -> bool:
+    """Windows hosts invoke Prodigal/HMMER through WSL; Linux/Docker use native binaries."""
+    return sys.platform == "win32"
+
+
+def _orf_log_payload(input_fasta: Path, proteins_faa: Path,
+                     status: str, gene_count: int,
+                     error_msg: str | None) -> dict:
+    hasher = hashlib.md5()
+    with open(input_fasta, "rb") as fh:
+        for chunk in iter(lambda: fh.read(8192), b""):
+            hasher.update(chunk)
+    return {
+        "status": status,
+        "total_orfs_predicted": gene_count,
+        "input_hash": hasher.hexdigest()[:16],
+        "proteins_faa": str(proteins_faa) if proteins_faa.exists() else None,
+        "error": error_msg,
+    }
+
+
+def _ensure_pfam_pressed_native() -> bool:
+    """Ensure Pfam-A.hmm is pressed on the local filesystem (Linux / Docker)."""
+    if not _PFAM_NATIVE.exists():
+        print(f"  [WARN] Pfam-A.hmm not found — place it at {_PFAM_NATIVE}")
+        return False
+
+    index_files = [
+        _PFAM_NATIVE.parent / f"Pfam-A.hmm.{ext}"
+        for ext in ("h3f", "h3i", "h3m", "h3p")
+    ]
+    if all(f.exists() and f.stat().st_size > 0 for f in index_files):
+        return True
+
+    print("  [INFO] Pfam index missing — running hmmpress...")
+    for f in index_files:
+        if f.exists():
+            f.unlink()
+    try:
+        subprocess.run(
+            ["hmmpress", str(_PFAM_NATIVE)],
+            check=True, timeout=900, capture_output=True, text=True,
+        )
+    except Exception as exc:
+        print(f"  [WARN] hmmpress failed: {exc}")
+        return False
+    return all(f.exists() and f.stat().st_size > 0 for f in index_files)
+
+
+def _run_prodigal_native(input_fasta: Path, output_dir: Path) -> dict:
+    """Run Prodigal directly on Linux / inside Docker."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    proteins_faa    = output_dir / "regions_proteins.faa"
+    nucleotides_fna = output_dir / "regions_nucleotides.fna"
+    genes_gbk       = output_dir / "regions_genes.gbk"
+    orf_log_path    = output_dir / "orf_calling.log.json"
+
+    status, error_msg, gene_count = "success", None, 0
+    cmd = [
+        "prodigal", "-i", str(input_fasta),
+        "-a", str(proteins_faa), "-d", str(nucleotides_fna),
+        "-o", str(genes_gbk), "-p", "meta", "-q",
+    ]
+    try:
+        subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=600)
+        if proteins_faa.exists():
+            with open(proteins_faa, encoding="utf-8", errors="replace") as fh:
+                gene_count = sum(1 for ln in fh if ln.startswith(">"))
+        print(f"  ORF calling (native): {gene_count} ORFs predicted")
+    except FileNotFoundError:
+        status, error_msg = "prodigal_not_found", "prodigal not found on PATH"
+        print(f"  [WARN] {error_msg}")
+    except subprocess.CalledProcessError as exc:
+        status = "prodigal_failed"
+        error_msg = (exc.stderr or exc.stdout or str(exc))[:200]
+        print(f"  [WARN] Prodigal failed: {error_msg}")
+    except subprocess.TimeoutExpired:
+        status, error_msg = "prodigal_timeout", "Prodigal timed out after 600 s"
+        print(f"  [WARN] {error_msg}")
+
+    log_data = _orf_log_payload(input_fasta, proteins_faa, status, gene_count, error_msg)
+    with open(orf_log_path, "w", encoding="utf-8") as fh:
+        json.dump(log_data, fh, indent=2)
+    return {
+        "status": status,
+        "proteins_faa": proteins_faa if proteins_faa.exists() else None,
+        "gene_count": gene_count,
+        "orf_log": orf_log_path,
+        "error": error_msg,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Prodigal wrapper — runs inside WSL so it shares Linux env with HMMER
 # ---------------------------------------------------------------------------
 
-def _run_prodigal(input_fasta: Path, output_dir: Path) -> dict:
+def _run_prodigal_wsl(input_fasta: Path, output_dir: Path) -> dict:
     """
     Run Prodigal for ORF prediction via WSL on native WSL filesystem.
 
@@ -176,20 +285,7 @@ def _run_prodigal(input_fasta: Path, output_dir: Path) -> dict:
         error_msg = "Prodigal timed out after 600 s"
         print(f"  [WARN] {error_msg}")
 
-    # Calculate input hash
-    hasher = hashlib.md5()
-    with open(input_fasta, "rb") as fh:
-        for chunk in iter(lambda: fh.read(8192), b""):
-            hasher.update(chunk)
-    input_hash = hasher.hexdigest()[:16]
-
-    log_data = {
-        "status": status,
-        "total_orfs_predicted": gene_count,
-        "input_hash": input_hash,
-        "proteins_faa": str(proteins_faa) if proteins_faa.exists() else None,
-        "error": error_msg,
-    }
+    log_data = _orf_log_payload(input_fasta, proteins_faa, status, gene_count, error_msg)
     with open(orf_log_path, "w", encoding="utf-8") as fh:
         json.dump(log_data, fh, indent=2)
 
@@ -200,6 +296,12 @@ def _run_prodigal(input_fasta: Path, output_dir: Path) -> dict:
         "orf_log": orf_log_path,
         "error": error_msg,
     }
+
+
+def _run_prodigal(input_fasta: Path, output_dir: Path) -> dict:
+    if _use_wsl_bridge():
+        return _run_prodigal_wsl(input_fasta, output_dir)
+    return _run_prodigal_native(input_fasta, output_dir)
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +316,7 @@ _WSL_WORK_PRODIGAL = "/root/bgc_work/prodigal_work"
 _WSL_WORK_HMMSCAN  = "/root/bgc_work/hmmscan_work"
 
 # Fallback: Windows-mounted path (slow, only used if native copy absent)
-_PFAM_WIN = Path(__file__).resolve().parents[1] / "pfam_data" / "Pfam-A.hmm"
+_PFAM_WIN = PFAM_HMM
 
 
 def _pfam_wsl_path() -> str:
@@ -287,15 +389,14 @@ def _ensure_pfam_pressed() -> bool:
 # Domain annotation — real hmmscan via WSL
 # ---------------------------------------------------------------------------
 
-def _run_hmmscan(proteins_faa: Path, input_fasta: Path, output_dir: Path) -> Path:
-    """
-    Run hmmscan against Pfam-A inside WSL, then build a domain table.
-
-    Falls back to a placeholder table if hmmscan fails (so the rest of the
-    pipeline still runs rather than crashing).
-
-    Returns the Windows path to domain_table.csv.
-    """
+def _build_domain_table(
+    proteins_faa: Path,
+    input_fasta: Path,
+    output_dir: Path,
+    hmmscan_ok: bool,
+    domtblout_path: Path,
+) -> Path:
+    """Parse hmmscan output (or placeholder) into domain_table.csv."""
     from parse_domains import (
         parse_domtblout,
         extract_gene_metadata,
@@ -306,13 +407,15 @@ def _run_hmmscan(proteins_faa: Path, input_fasta: Path, output_dir: Path) -> Pat
     domains_dir = output_dir / "domains"
     domains_dir.mkdir(parents=True, exist_ok=True)
     domain_table_path = domains_dir / "domain_table.csv"
-    domtblout_path    = domains_dir / "pfam_hits.domtblout"
 
-    # ------------------------------------------------------------------ #
-    # Step 1 – extract gene metadata (always needed)                       #
-    # ------------------------------------------------------------------ #
-    genes_df   = extract_gene_metadata(str(proteins_faa)) if proteins_faa and proteins_faa.exists() else pd.DataFrame()
-    regions_df = load_region_metadata(str(input_fasta))   if input_fasta.exists()                    else pd.DataFrame()
+    genes_df = (
+        extract_gene_metadata(str(proteins_faa))
+        if proteins_faa and proteins_faa.exists() else pd.DataFrame()
+    )
+    regions_df = (
+        load_region_metadata(str(input_fasta))
+        if input_fasta.exists() else pd.DataFrame()
+    )
 
     if genes_df.empty:
         print("  [WARN] No ORFs found — writing empty domain table")
@@ -324,16 +427,140 @@ def _run_hmmscan(proteins_faa: Path, input_fasta: Path, output_dir: Path) -> Pat
         ]).to_csv(domain_table_path, index=False)
         return domain_table_path
 
+    if hmmscan_ok:
+        try:
+            domains_df = parse_domtblout(str(domtblout_path), evalue_cutoff=1e-5)
+            if domains_df.empty:
+                print("  [WARN] No significant Pfam hits found")
+                domains_df = _placeholder_domains_df(genes_df)
+            domain_table = build_domain_table(domains_df, genes_df, regions_df)
+            domain_table.to_csv(domain_table_path, index=False)
+            real = domain_table[domain_table["domain_type"] != "OTHER"]
+            print(f"  Domain table: {len(domain_table)} entries ({len(real)} BGC-relevant)")
+            return domain_table_path
+        except Exception as exc:
+            print(f"  [WARN] Domain table build failed: {exc} — using placeholder")
+
+    domains_df = _placeholder_domains_df(genes_df)
+    domain_table = build_domain_table(domains_df, genes_df, regions_df)
+    domain_table.to_csv(domain_table_path, index=False)
+    print(f"  Domain table (placeholder fallback): {len(domain_table)} entries")
+    return domain_table_path
+
+
+def _split_fasta_batches(fasta_path: Path, batch_size: int) -> list[Path]:
+    """Split a multi-sequence FASTA into batch files."""
+    from Bio import SeqIO
+
+    batches: list[Path] = []
+    records = list(SeqIO.parse(fasta_path, "fasta"))
+    if not records:
+        return batches
+    tmp_dir = Path(tempfile.mkdtemp(prefix="hmmscan_batches_"))
+    for i in range(0, len(records), batch_size):
+        batch_path = tmp_dir / f"batch_{i // batch_size:04d}.faa"
+        SeqIO.write(records[i:i + batch_size], batch_path, "fasta")
+        batches.append(batch_path)
+    return batches
+
+
+def _merge_domtblout(parts: list[Path], dest: Path) -> bool:
+    """Concatenate hmmscan domtblout files, keeping one header block."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    wrote_header = False
+    with open(dest, "w", encoding="utf-8") as out:
+        for part in parts:
+            if not part.exists() or part.stat().st_size == 0:
+                continue
+            with open(part, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.startswith("#"):
+                        if not wrote_header:
+                            out.write(line)
+                        continue
+                    out.write(line)
+                    wrote_header = True
+    return dest.exists() and dest.stat().st_size > 0
+
+
+def _run_hmmscan_native(proteins_faa: Path, input_fasta: Path, output_dir: Path) -> Path:
+    """Run hmmscan directly on Linux / inside Docker (batched for large inputs)."""
+    domains_dir = output_dir / "domains"
+    domains_dir.mkdir(parents=True, exist_ok=True)
+    domtblout_path = domains_dir / "pfam_hits.domtblout"
+
+    if not _ensure_pfam_pressed_native():
+        print("  [WARN] Pfam database not available — falling back to placeholder domains")
+        return _build_domain_table(proteins_faa, input_fasta, output_dir, False, domtblout_path)
+
+    n_proteins = count_fasta_sequences(proteins_faa)
+    batches = (
+        _split_fasta_batches(proteins_faa, _HMM_SCAN_BATCH_SIZE)
+        if n_proteins > _HMM_SCAN_BATCH_SIZE else [proteins_faa]
+    )
+    if len(batches) > 1:
+        print(f"  Running hmmscan (native) in {len(batches)} batches "
+              f"of ≤{_HMM_SCAN_BATCH_SIZE} proteins ({n_proteins} total)...")
+    else:
+        print("  Running hmmscan (native) against Pfam-A...")
+
+    hmmscan_ok = False
+    part_outputs: list[Path] = []
+    for idx, batch_faa in enumerate(batches):
+        part_path = domains_dir / f"pfam_hits_batch{idx:04d}.domtblout"
+        cmd = [
+            "hmmscan", "--domtblout", str(part_path), "--cpu", "4",
+            "-E", "1e-5", "--domE", "1e-5", "--noali",
+            str(_PFAM_NATIVE), str(batch_faa),
+        ]
+        try:
+            subprocess.run(cmd, capture_output=True, text=True, check=True,
+                           timeout=_HMM_SCAN_BATCH_TIMEOUT)
+            if part_path.exists() and part_path.stat().st_size > 0:
+                part_outputs.append(part_path)
+                if len(batches) > 1:
+                    print(f"    batch {idx + 1}/{len(batches)} OK "
+                          f"({part_path.stat().st_size:,} bytes)")
+        except FileNotFoundError:
+            print("  [WARN] hmmscan not found")
+            break
+        except subprocess.CalledProcessError as exc:
+            err = (exc.stderr or exc.stdout or "")[:200]
+            print(f"  [WARN] hmmscan batch {idx + 1} failed (rc={exc.returncode}): {err}")
+        except subprocess.TimeoutExpired:
+            print(f"  [WARN] hmmscan batch {idx + 1} timed out after "
+                  f"{_HMM_SCAN_BATCH_TIMEOUT} s")
+
+    if part_outputs:
+        hmmscan_ok = _merge_domtblout(part_outputs, domtblout_path)
+        if hmmscan_ok:
+            print(f"  hmmscan complete — {domtblout_path.stat().st_size:,} bytes "
+                  f"({len(part_outputs)}/{len(batches)} batches)")
+
+    return _build_domain_table(
+        proteins_faa, input_fasta, output_dir, hmmscan_ok, domtblout_path)
+
+
+def _run_hmmscan_wsl(proteins_faa: Path, input_fasta: Path, output_dir: Path) -> Path:
+    """
+    Run hmmscan against Pfam-A inside WSL, then build a domain table.
+
+    Falls back to a placeholder table if hmmscan fails (so the rest of the
+    pipeline still runs rather than crashing).
+    """
+    domains_dir = output_dir / "domains"
+    domains_dir.mkdir(parents=True, exist_ok=True)
+    domtblout_path = domains_dir / "pfam_hits.domtblout"
+
+    if not proteins_faa or not proteins_faa.exists():
+        return _build_domain_table(proteins_faa, input_fasta, output_dir, False, domtblout_path)
+
     # ------------------------------------------------------------------ #
     # Step 2 – run hmmscan via WSL                                         #
     # ------------------------------------------------------------------ #
-    # Ensure Pfam index is ready
     if not _ensure_pfam_pressed():
         print("  [WARN] Pfam database not available — falling back to placeholder domains")
-        domains_df   = _placeholder_domains_df(genes_df)
-        domain_table = build_domain_table(domains_df, genes_df, regions_df)
-        domain_table.to_csv(domain_table_path, index=False)
-        return domain_table_path
+        return _build_domain_table(proteins_faa, input_fasta, output_dir, False, domtblout_path)
 
     pfam_wsl = _pfam_wsl_path()
 
@@ -382,29 +609,14 @@ def _run_hmmscan(proteins_faa: Path, input_fasta: Path, output_dir: Path) -> Pat
     except subprocess.TimeoutExpired:
         print("  [WARN] hmmscan timed out after 1800 s")
 
-    # ------------------------------------------------------------------ #
-    # Step 3 – parse results or fall back to placeholder                   #
-    # ------------------------------------------------------------------ #
-    if hmmscan_ok:
-        try:
-            domains_df = parse_domtblout(str(domtblout_path), evalue_cutoff=1e-5)
-            if domains_df.empty:
-                print("  [WARN] No significant Pfam hits found")
-                domains_df = _placeholder_domains_df(genes_df)
-            domain_table = build_domain_table(domains_df, genes_df, regions_df)
-            domain_table.to_csv(domain_table_path, index=False)
-            real = domain_table[domain_table["domain_type"] != "OTHER"]
-            print(f"  Domain table: {len(domain_table)} entries ({len(real)} BGC-relevant)")
-            return domain_table_path
-        except Exception as exc:
-            print(f"  [WARN] Domain table build failed: {exc} — using placeholder")
+    return _build_domain_table(
+        proteins_faa, input_fasta, output_dir, hmmscan_ok, domtblout_path)
 
-    # Placeholder fallback
-    domains_df  = _placeholder_domains_df(genes_df)
-    domain_table = build_domain_table(domains_df, genes_df, regions_df)
-    domain_table.to_csv(domain_table_path, index=False)
-    print(f"  Domain table (placeholder fallback): {len(domain_table)} entries")
-    return domain_table_path
+
+def _run_hmmscan(proteins_faa: Path, input_fasta: Path, output_dir: Path) -> Path:
+    if _use_wsl_bridge():
+        return _run_hmmscan_wsl(proteins_faa, input_fasta, output_dir)
+    return _run_hmmscan_native(proteins_faa, input_fasta, output_dir)
 
 
 def _placeholder_domains_df(genes_df: pd.DataFrame) -> pd.DataFrame:
@@ -514,7 +726,7 @@ def run_bgc_detection(
     detection_error = None
     detection_warning = None
 
-    # Ensure scripts dir is on sys.path (needed when called from backend)
+    # Ensure scripts dir is on sys.path (needed when called from other entry points)
     scripts_dir = str(Path(__file__).resolve().parent)
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)

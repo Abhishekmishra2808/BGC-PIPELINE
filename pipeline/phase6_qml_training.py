@@ -92,12 +92,23 @@ try:
 except ImportError:
     MPL_OK = False
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import (  # noqa: E402
+    MIBIG_DIR,
+    PHASE3_DIR,
+    PHASE4_DIR,
+    PHASE5_DIR,
+    PHASE6_DIR,
+    STAGE2_RESULTS_JSON,
+)
+
 # ─────────────────────────────────────────────────────────────────────────────
-MIBIG_DIR   = Path("mibig_gbk_4.0")
-OUTPUT_DIR  = Path("phase6_results")
-VBGC_FILE   = Path("phase3_results/virtual_bgcs.json")
-RANKING_FILE = Path("phase4_results/bgc_final_ranking.json")
-GCF_FILE    = Path("phase5_results/gcf_clusters.json")
+OUTPUT_DIR  = PHASE6_DIR
+VBGC_FILE   = PHASE3_DIR / "virtual_bgcs.json"
+RANKING_FILE = PHASE4_DIR / "bgc_final_ranking.json"
+GCF_FILE    = PHASE5_DIR / "gcf_clusters.json"
 
 N_QUBITS    = 6   # 6 qubits × 3 layers × 3 = 54 params — more expressive, still CPU-tractable
 N_LAYERS    = 3
@@ -1106,7 +1117,7 @@ def main() -> int:
     ranking  = json.loads(RANKING_FILE.read_text())
     gcf_data = json.loads(GCF_FILE.read_text()) if GCF_FILE.exists() else []
     bgcres   = json.loads(
-        Path("stage2_production_results/bgc_results.json").read_text())
+        STAGE2_RESULTS_JSON.read_text())
 
     rank_idx = {r["vbgc_id"]: r for r in ranking}
 

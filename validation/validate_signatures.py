@@ -6,8 +6,14 @@ Validates pipeline accuracy against reference architectures.
 """
 
 import json
+import sys
 from pathlib import Path
 from collections import defaultdict
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import STAGE2_RESULTS_JSON  # noqa: E402
 
 # Known BGC domain signatures (from antiSMASH/MIBiG)
 KNOWN_SIGNATURES = {
@@ -84,7 +90,7 @@ def validate_bgc_signature(bgc_data):
     return result
 
 def main():
-    results_file = Path("stage2_production_results/bgc_results.json")
+    results_file = STAGE2_RESULTS_JSON
     
     if not results_file.exists():
         print(f"❌ File not found: {results_file}")

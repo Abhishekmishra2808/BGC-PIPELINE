@@ -1,0 +1,784 @@
+{
+  "tool_versions": {
+    "antismash": "7.1.0",
+    "bgcqdr": "pipeline-v2"
+  },
+  "loci": [
+    {
+      "bgc_id": "BGC0000037",
+      "compound": "TPA_asm: Aspergillus nidulans FGSC A4 chromosome I",
+      "length_bp": 7821,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "PKS",
+            "confidence_score": 0.525,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0000037"
+      },
+      "antismash": {
+        "total_regions": 0,
+        "bgc_types": {},
+        "regions": [],
+        "source": "json"
+      },
+      "comparison": {
+        "bgc_id": "BGC0000037",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 0,
+        "count_agreement_pct": 0.0,
+        "both_detected": false,
+        "bgcqdr_only": true,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "PKS": 1
+        },
+        "antismash_types": {}
+      }
+    },
+    {
+      "bgc_id": "BGC0000038",
+      "compound": "Streptomyces coelicolor A3(2) complete genome",
+      "length_bp": 57887,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "PKS-NRPS",
+            "confidence_score": 0.45,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0000038"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "T1PKS": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "T1PKS",
+            "start": 0,
+            "end": 57887,
+            "length": 57887,
+            "genes": 26
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0000038",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "PKS-NRPS": 1
+        },
+        "antismash_types": {
+          "T1PKS": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0000578",
+      "compound": "Streptomyces filamentosus NRRL 15998 supercont3.1, whole gen",
+      "length_bp": 5005,
+      "bgcqdr": {
+        "n_regions": 0,
+        "predictions": [],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0000578"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "lassopeptide": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "lassopeptide",
+            "start": 0,
+            "end": 5005,
+            "length": 5005,
+            "genes": 5
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0000578",
+        "bgcqdr_regions": 0,
+        "antismash_regions": 1,
+        "count_agreement_pct": 0.0,
+        "both_detected": false,
+        "bgcqdr_only": false,
+        "antismash_only": true,
+        "neither": false,
+        "bgcqdr_types": {},
+        "antismash_types": {
+          "lassopeptide": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0001252",
+      "compound": "Alternaria alternata ACRTS2 gene for polyketide synthase, co",
+      "length_bp": 7958,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "PKS",
+            "confidence_score": 0.525,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0001252"
+      },
+      "antismash": {
+        "total_regions": 0,
+        "bgc_types": {},
+        "regions": [],
+        "source": "json"
+      },
+      "comparison": {
+        "bgc_id": "BGC0001252",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 0,
+        "count_agreement_pct": 0.0,
+        "both_detected": false,
+        "bgcqdr_only": true,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "PKS": 1
+        },
+        "antismash_types": {}
+      }
+    },
+    {
+      "bgc_id": "BGC0001802",
+      "compound": "Streptomyces malaysiense thioholgamide biosynthetic gene clu",
+      "length_bp": 11484,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "RiPP",
+            "confidence_score": 0.4666666666666667,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0001802"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "thioamitides": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "thioamitides",
+            "start": 0,
+            "end": 11484,
+            "length": 11484,
+            "genes": 12
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0001802",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "RiPP": 1
+        },
+        "antismash_types": {
+          "thioamitides": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0000498",
+      "compound": "Streptococcus equinus strain HJ50 bovicin biosynthesis gene ",
+      "length_bp": 14995,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "RiPP",
+            "confidence_score": 0.4,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0000498"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "lanthipeptide-class-ii": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "lanthipeptide-class-ii",
+            "start": 0,
+            "end": 14995,
+            "length": 14995,
+            "genes": 14
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0000498",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "RiPP": 1
+        },
+        "antismash_types": {
+          "lanthipeptide-class-ii": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0000140",
+      "compound": "Streptomyces sp. 88-682 putative dipeptidyl aminopeptidase g",
+      "length_bp": 15000,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "PKS-NRPS",
+            "confidence_score": 0.9500000000000001,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0000140"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "T1PKS": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "T1PKS",
+            "start": 0,
+            "end": 15000,
+            "length": 15000,
+            "genes": 12
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0000140",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "PKS-NRPS": 1
+        },
+        "antismash_types": {
+          "T1PKS": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0002691",
+      "compound": "Vibrio neptunius strain S2394 contig0001, whole genome shotg",
+      "length_bp": 25301,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "NRPS",
+            "confidence_score": 0.8833333333333334,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0002691"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "NRPS": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "NRPS",
+            "start": 0,
+            "end": 25301,
+            "length": 25301,
+            "genes": 8
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0002691",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "NRPS": 1
+        },
+        "antismash_types": {
+          "NRPS": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0001594",
+      "compound": "Fischerella muscicola UTEX 1829 fischerindole biosynthetic g",
+      "length_bp": 38842,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "Other",
+            "confidence_score": 0.3,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0001594"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "other": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "other",
+            "start": 0,
+            "end": 32881,
+            "length": 32881,
+            "genes": 30
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0001594",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "Other": 1
+        },
+        "antismash_types": {
+          "other": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0002370",
+      "compound": "Actinomadura graeca strain 32-07 chromosome, complete genome",
+      "length_bp": 59991,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "NRPS",
+            "confidence_score": 0.8666666666666667,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0002370"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "NRPS-like": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "NRPS-like",
+            "start": 0,
+            "end": 59991,
+            "length": 59991,
+            "genes": 30
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0002370",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "NRPS": 1
+        },
+        "antismash_types": {
+          "NRPS-like": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0001314",
+      "compound": "Arabidopsis thaliana chromosome 5, partial sequence",
+      "length_bp": 60001,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "Terpene",
+            "confidence_score": 0.4,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0001314"
+      },
+      "antismash": {
+        "total_regions": 0,
+        "bgc_types": {},
+        "regions": [],
+        "source": "json"
+      },
+      "comparison": {
+        "bgc_id": "BGC0001314",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 0,
+        "count_agreement_pct": 0.0,
+        "both_detected": false,
+        "bgcqdr_only": true,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "Terpene": 1
+        },
+        "antismash_types": {}
+      }
+    },
+    {
+      "bgc_id": "BGC0001909",
+      "compound": "Strobilurus tenacellus strobilurin gene cluster, partial seq",
+      "length_bp": 68361,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "NRPS",
+            "confidence_score": 0.31666666666666665,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0001909"
+      },
+      "antismash": {
+        "total_regions": 0,
+        "bgc_types": {},
+        "regions": [],
+        "source": "json"
+      },
+      "comparison": {
+        "bgc_id": "BGC0001909",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 0,
+        "count_agreement_pct": 0.0,
+        "both_detected": false,
+        "bgcqdr_only": true,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "NRPS": 1
+        },
+        "antismash_types": {}
+      }
+    },
+    {
+      "bgc_id": "BGC0001091",
+      "compound": "Corallococcus coralloides strain B035 antibiotic corallopyro",
+      "length_bp": 79373,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "PKS-NRPS",
+            "confidence_score": 0.8500000000000001,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0001091"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "transAT-PKS": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "transAT-PKS",
+            "start": 0,
+            "end": 79373,
+            "length": 79373,
+            "genes": 33
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0001091",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "PKS-NRPS": 1
+        },
+        "antismash_types": {
+          "transAT-PKS": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0000179",
+      "compound": "Sorangium cellulosum 'So ce 56' complete genome",
+      "length_bp": 95797,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "PKS",
+            "confidence_score": 0.45,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0000179"
+      },
+      "antismash": {
+        "total_regions": 1,
+        "bgc_types": {
+          "transAT-PKS": 1
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "transAT-PKS",
+            "start": 0,
+            "end": 95797,
+            "length": 95797,
+            "genes": 17
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0000179",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 1,
+        "count_agreement_pct": 100.0,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "PKS": 1
+        },
+        "antismash_types": {
+          "transAT-PKS": 1
+        }
+      }
+    },
+    {
+      "bgc_id": "BGC0001321",
+      "compound": "Solanum habrochaites isolate LA1778 chromosome 8 terpene bio",
+      "length_bp": 149366,
+      "bgcqdr": {
+        "n_regions": 1,
+        "predictions": [
+          {
+            "region_id": "",
+            "bgc_class": "Terpene",
+            "confidence_score": 0.4,
+            "completeness": "partial"
+          }
+        ],
+        "status": "cached"
+      },
+      "antismash_run": {
+        "status": "cached",
+        "output_dir": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/mibig_antismash_benchmark/antismash/BGC0001321"
+      },
+      "antismash": {
+        "total_regions": 3,
+        "bgc_types": {
+          "terpene": 3
+        },
+        "regions": [
+          {
+            "region_number": 1,
+            "bgc_type": "terpene",
+            "start": 0,
+            "end": 23445,
+            "length": 23445,
+            "genes": 18
+          },
+          {
+            "region_number": 2,
+            "bgc_type": "terpene",
+            "start": 0,
+            "end": 28576,
+            "length": 28576,
+            "genes": 20
+          },
+          {
+            "region_number": 3,
+            "bgc_type": "terpene",
+            "start": 0,
+            "end": 30217,
+            "length": 30217,
+            "genes": 23
+          }
+        ],
+        "source": "local_docker"
+      },
+      "comparison": {
+        "bgc_id": "BGC0001321",
+        "bgcqdr_regions": 1,
+        "antismash_regions": 3,
+        "count_agreement_pct": 33.3,
+        "both_detected": true,
+        "bgcqdr_only": false,
+        "antismash_only": false,
+        "neither": false,
+        "bgcqdr_types": {
+          "Terpene": 1
+        },
+        "antismash_types": {
+          "terpene": 3
+        }
+      }
+    }
+  ],
+  "summary": {
+    "n_loci": 15,
+    "total_bgcqdr_regions": 14,
+    "total_antismash_regions": 13,
+    "exact_count_match": 9,
+    "both_detected": 10,
+    "bgcqdr_only": 4,
+    "antismash_only": 1,
+    "neither": 0,
+    "mean_count_agreement_pct": 62.2
+  }
+}

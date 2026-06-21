@@ -1,7 +1,0 @@
-{
-  "status": "success",
-  "total_orfs_predicted": 9,
-  "input_hash": "14dca2f7ac05289a",
-  "proteins_faa": "pipeline_run_output3\\detection_work\\regions_proteins.faa",
-  "error": null
-}

@@ -1,0 +1,101 @@
+{
+  "input": "eDNA ≥5 kb subset (535 contigs, GCA_000205625.1)",
+  "bgcqdr": {
+    "n_regions": 121,
+    "by_class": {
+      "Other": 85,
+      "NRPS": 9,
+      "PKS-NRPS": 4,
+      "Terpene": 3,
+      "PKS": 4,
+      "RiPP": 16
+    },
+    "source": "/home/abhishek/projects/BGC-PIPELINE/results/runs/paper_edna_ge5kb_v2/detection_work/bgc_candidates.csv"
+  },
+  "antismash": {
+    "n_regions": 3,
+    "by_class": {
+      "RiPP-like": 1,
+      "NRPS-like": 1,
+      "redox-cofactor": 1
+    },
+    "source": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/antismash_edna_ge5kb",
+    "available": true
+  },
+  "deepbgc": {
+    "n_regions": 210,
+    "by_class": {
+      "no confident class": 156,
+      "Saccharide": 19,
+      "Polyketide": 16,
+      "RiPP": 8,
+      "Other": 6,
+      "Terpene": 4,
+      "NRP": 4
+    },
+    "by_activity": {
+      "antibacterial": 185,
+      "no confident class": 25,
+      "antifungal": 1
+    },
+    "source": "/home/abhishek/projects/BGC-PIPELINE/benchmark_results/deepbgc_ge5kb",
+    "available": true,
+    "runtime_min": 23.4,
+    "install": "conda env deepbgc (python 3.7, pip deepbgc 0.1.31, --prodigal-meta-mode)"
+  },
+  "vqc": {
+    "available": true,
+    "candidates_scored": 121,
+    "top_n": [
+      {
+        "region_id": "ENA|AERA01020052|AERA01020052.1",
+        "predicted_type": "Other",
+        "confidence_score": 0.6,
+        "confidence_level": "medium",
+        "completeness": "partial",
+        "quantum_score": 0.5342,
+        "final_score": 0.5737
+      },
+      {
+        "region_id": "ENA|AERA01007994|AERA01007994.1",
+        "predicted_type": "Other",
+        "confidence_score": 0.65,
+        "confidence_level": "medium",
+        "completeness": "partial",
+        "quantum_score": 0.4524,
+        "final_score": 0.571
+      },
+      {
+        "region_id": "ENA|AERA01006104|AERA01006104.1",
+        "predicted_type": "NRPS",
+        "confidence_score": 0.6,
+        "confidence_level": "medium",
+        "completeness": "partial",
+        "quantum_score": 0.4966,
+        "final_score": 0.5586
+      },
+      {
+        "region_id": "ENA|AERA01019973|AERA01019973.1",
+        "predicted_type": "Other",
+        "confidence_score": 0.6,
+        "confidence_level": "medium",
+        "completeness": "partial",
+        "quantum_score": 0.4892,
+        "final_score": 0.5557
+      },
+      {
+        "region_id": "ENA|AERA01021528|AERA01021528.1",
+        "predicted_type": "Other",
+        "confidence_score": 0.6,
+        "confidence_level": "medium",
+        "completeness": "partial",
+        "quantum_score": 0.4797,
+        "final_score": 0.5519
+      }
+    ]
+  },
+  "overlap_note": {
+    "bgcqdr_contigs_with_bgc": 121,
+    "note": "Coordinate overlap requires per-record antiSMASH JSON parsing; reporting region counts per tool."
+  }
+}

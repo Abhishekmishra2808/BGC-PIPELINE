@@ -10,6 +10,11 @@ import sys
 from pathlib import Path
 from collections import Counter
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import STAGE2_RESULTS_JSON  # noqa: E402
+
 def load_results(results_file):
     """Load BGC results JSON."""
     with open(results_file, 'r') as f:
@@ -130,7 +135,7 @@ def generate_report(results_file):
         print(f"    {comp}: {count}")
 
 if __name__ == "__main__":
-    results_file = "stage2_production_results/bgc_results.json"
+    results_file = str(STAGE2_RESULTS_JSON)
     
     if not Path(results_file).exists():
         print(f"❌ Results file not found: {results_file}")

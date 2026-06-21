@@ -22,12 +22,17 @@ from pathlib import Path
 import networkx as nx
 from networkx.algorithms.community import louvain_communities, greedy_modularity_communities
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import PHASE3_DIR, STAGE2_RESULTS_JSON  # noqa: E402
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Configuration
 # ──────────────────────────────────────────────────────────────────────────────
 
-INPUT_JSON   = Path("stage2_production_results/bgc_results.json")
-OUTPUT_DIR   = Path("phase3_results")
+INPUT_JSON   = STAGE2_RESULTS_JSON
+OUTPUT_DIR   = PHASE3_DIR
 
 # Minimum protein length (aa) to include in domains.fasta
 MIN_PROTEIN_LENGTH = 100  # lowered from 300 to avoid empty extraction if needed

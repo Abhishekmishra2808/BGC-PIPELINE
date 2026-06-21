@@ -1,34 +1,21 @@
-# Dockerfile for BGC-QDR pipeline testing
+# BGC-QDR pipeline image (Linux / Docker)
 FROM python:3.10-slim
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    wget \
-    git \
-    build-essential \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     prodigal \
     hmmer \
+    git \
+    build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
-COPY requirements.txt /tmp/
-RUN pip install --no-cache-dir -r /tmp/requirements.txt || \
-    pip install --no-cache-dir \
-    numpy \
-    torch \
-    pennylane \
-    scikit-learn \
-    xgboost \
-    biopython \
-    pyhmmer \
-    matplotlib \
-    pandas
-
-# Set working directory
 WORKDIR /workspace
 
-# Copy project files
+COPY requirements-docker.txt /tmp/requirements-docker.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-docker.txt \
+    && pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
 COPY . /workspace/
 
-# Run tests by default
-CMD ["python", "benchmark_bgcqdr.py"]
+RUN chmod +x docker/entrypoint.sh
+
+CMD ["bash", "docker/entrypoint.sh"]

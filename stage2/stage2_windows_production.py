@@ -35,10 +35,15 @@ except ImportError:
     PYHMMER_AVAILABLE = False
     print("WARNING: pyhmmer not available. Install with: pip install pyhmmer")
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import PFAM_HMM, STAGE2_DIR, STAGE2_INPUT_DIR  # noqa: E402
+
 # ================= CONFIGURATION =================
-INPUT_FASTA = "stage2_test_results/extracted_regions.fasta"
-OUTPUT_DIR = "stage2_production_results"
-PFAM_DB = "pfam_data/Pfam-A.hmm"
+INPUT_FASTA = str(STAGE2_INPUT_DIR / "extracted_regions.fasta")
+OUTPUT_DIR = str(STAGE2_DIR)
+PFAM_DB = str(PFAM_HMM)
 PRODIGAL_BIN = "tools/prodigal.exe"
 
 # Analysis parameters

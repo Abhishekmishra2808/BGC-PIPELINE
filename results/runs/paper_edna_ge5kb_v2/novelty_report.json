@@ -1,0 +1,3763 @@
+{
+  "input_hash": "122569ca015e7b82",
+  "mibig_version": "4.0",
+  "mibig_size": 2636,
+  "total_sequences": 535,
+  "novel_count": 530,
+  "novel_threshold": 40.0,
+  "novelty_percentage": 99.1,
+  "average_novelty": 52.26,
+  "average_confidence": 0.771,
+  "novelty_distribution": {
+    "high_novelty_70plus": 4,
+    "medium_novelty_40to70": 526,
+    "low_novelty_below40": 5
+  },
+  "per_sequence_novelty": [
+    {
+      "seq_id": "ENA|AERA01000062|AERA01000062.1",
+      "novelty_percentage": 45.86,
+      "confidence": 0.777,
+      "length": 12764,
+      "gc_content": 50.49
+    },
+    {
+      "seq_id": "ENA|AERA01000141|AERA01000141.1",
+      "novelty_percentage": 53.37,
+      "confidence": 0.732,
+      "length": 5374,
+      "gc_content": 48.03
+    },
+    {
+      "seq_id": "ENA|AERA01000157|AERA01000157.1",
+      "novelty_percentage": 47.83,
+      "confidence": 0.75,
+      "length": 8403,
+      "gc_content": 51.35
+    },
+    {
+      "seq_id": "ENA|AERA01000213|AERA01000213.1",
+      "novelty_percentage": 56.2,
+      "confidence": 0.797,
+      "length": 16104,
+      "gc_content": 46.69
+    },
+    {
+      "seq_id": "ENA|AERA01000222|AERA01000222.1",
+      "novelty_percentage": 58.22,
+      "confidence": 0.909,
+      "length": 34882,
+      "gc_content": 48.89
+    },
+    {
+      "seq_id": "ENA|AERA01000284|AERA01000284.1",
+      "novelty_percentage": 52.82,
+      "confidence": 0.772,
+      "length": 12064,
+      "gc_content": 40.17
+    },
+    {
+      "seq_id": "ENA|AERA01000285|AERA01000285.1",
+      "novelty_percentage": 47.83,
+      "confidence": 0.764,
+      "length": 10682,
+      "gc_content": 50.5
+    },
+    {
+      "seq_id": "ENA|AERA01000287|AERA01000287.1",
+      "novelty_percentage": 42.89,
+      "confidence": 0.735,
+      "length": 5805,
+      "gc_content": 52.2
+    },
+    {
+      "seq_id": "ENA|AERA01000329|AERA01000329.1",
+      "novelty_percentage": 60.7,
+      "confidence": 0.785,
+      "length": 14181,
+      "gc_content": 58.28
+    },
+    {
+      "seq_id": "ENA|AERA01000349|AERA01000349.1",
+      "novelty_percentage": 55.9,
+      "confidence": 0.81,
+      "length": 18383,
+      "gc_content": 56.33
+    },
+    {
+      "seq_id": "ENA|AERA01000360|AERA01000360.1",
+      "novelty_percentage": 47.9,
+      "confidence": 0.811,
+      "length": 18567,
+      "gc_content": 48.48
+    },
+    {
+      "seq_id": "ENA|AERA01000405|AERA01000405.1",
+      "novelty_percentage": 38.6,
+      "confidence": 0.782,
+      "length": 13680,
+      "gc_content": 35.31
+    },
+    {
+      "seq_id": "ENA|AERA01000515|AERA01000515.1",
+      "novelty_percentage": 56.98,
+      "confidence": 0.873,
+      "length": 28774,
+      "gc_content": 50.41
+    },
+    {
+      "seq_id": "ENA|AERA01000518|AERA01000518.1",
+      "novelty_percentage": 53.36,
+      "confidence": 0.853,
+      "length": 25520,
+      "gc_content": 50.28
+    },
+    {
+      "seq_id": "ENA|AERA01000568|AERA01000568.1",
+      "novelty_percentage": 45.49,
+      "confidence": 0.733,
+      "length": 5455,
+      "gc_content": 53.73
+    },
+    {
+      "seq_id": "ENA|AERA01000572|AERA01000572.1",
+      "novelty_percentage": 55.06,
+      "confidence": 0.771,
+      "length": 11803,
+      "gc_content": 56.87
+    },
+    {
+      "seq_id": "ENA|AERA01000606|AERA01000606.1",
+      "novelty_percentage": 50.21,
+      "confidence": 0.747,
+      "length": 7773,
+      "gc_content": 49.72
+    },
+    {
+      "seq_id": "ENA|AERA01000718|AERA01000718.1",
+      "novelty_percentage": 56.87,
+      "confidence": 0.775,
+      "length": 12582,
+      "gc_content": 49.4
+    },
+    {
+      "seq_id": "ENA|AERA01000749|AERA01000749.1",
+      "novelty_percentage": 47.99,
+      "confidence": 0.794,
+      "length": 15599,
+      "gc_content": 57.47
+    },
+    {
+      "seq_id": "ENA|AERA01000772|AERA01000772.1",
+      "novelty_percentage": 50.58,
+      "confidence": 0.822,
+      "length": 20409,
+      "gc_content": 50.65
+    },
+    {
+      "seq_id": "ENA|AERA01000773|AERA01000773.1",
+      "novelty_percentage": 58.69,
+      "confidence": 0.766,
+      "length": 11030,
+      "gc_content": 56.69
+    },
+    {
+      "seq_id": "ENA|AERA01000796|AERA01000796.1",
+      "novelty_percentage": 45.66,
+      "confidence": 0.798,
+      "length": 16264,
+      "gc_content": 45.06
+    },
+    {
+      "seq_id": "ENA|AERA01000824|AERA01000824.1",
+      "novelty_percentage": 54.12,
+      "confidence": 0.761,
+      "length": 10250,
+      "gc_content": 60.96
+    },
+    {
+      "seq_id": "ENA|AERA01000828|AERA01000828.1",
+      "novelty_percentage": 53.11,
+      "confidence": 0.743,
+      "length": 7107,
+      "gc_content": 57.06
+    },
+    {
+      "seq_id": "ENA|AERA01000833|AERA01000833.1",
+      "novelty_percentage": 70.91,
+      "confidence": 0.942,
+      "length": 40267,
+      "gc_content": 50.25
+    },
+    {
+      "seq_id": "ENA|AERA01000851|AERA01000851.1",
+      "novelty_percentage": 49.07,
+      "confidence": 0.746,
+      "length": 7602,
+      "gc_content": 50.28
+    },
+    {
+      "seq_id": "ENA|AERA01000899|AERA01000899.1",
+      "novelty_percentage": 56.86,
+      "confidence": 0.751,
+      "length": 8536,
+      "gc_content": 58.18
+    },
+    {
+      "seq_id": "ENA|AERA01000907|AERA01000907.1",
+      "novelty_percentage": 55.52,
+      "confidence": 0.833,
+      "length": 22109,
+      "gc_content": 58.53
+    },
+    {
+      "seq_id": "ENA|AERA01000983|AERA01000983.1",
+      "novelty_percentage": 57.55,
+      "confidence": 0.792,
+      "length": 15389,
+      "gc_content": 51.04
+    },
+    {
+      "seq_id": "ENA|AERA01000996|AERA01000996.1",
+      "novelty_percentage": 57.89,
+      "confidence": 0.749,
+      "length": 8122,
+      "gc_content": 55.76
+    },
+    {
+      "seq_id": "ENA|AERA01001009|AERA01001009.1",
+      "novelty_percentage": 50.28,
+      "confidence": 0.748,
+      "length": 7976,
+      "gc_content": 56.38
+    },
+    {
+      "seq_id": "ENA|AERA01001033|AERA01001033.1",
+      "novelty_percentage": 50.63,
+      "confidence": 0.741,
+      "length": 6819,
+      "gc_content": 56.94
+    },
+    {
+      "seq_id": "ENA|AERA01001048|AERA01001048.1",
+      "novelty_percentage": 67.95,
+      "confidence": 0.939,
+      "length": 39803,
+      "gc_content": 50.21
+    },
+    {
+      "seq_id": "ENA|AERA01001095|AERA01001095.1",
+      "novelty_percentage": 49.79,
+      "confidence": 0.84,
+      "length": 23378,
+      "gc_content": 49.41
+    },
+    {
+      "seq_id": "ENA|AERA01001112|AERA01001112.1",
+      "novelty_percentage": 59.58,
+      "confidence": 0.75,
+      "length": 8328,
+      "gc_content": 58.33
+    },
+    {
+      "seq_id": "ENA|AERA01001145|AERA01001145.1",
+      "novelty_percentage": 50.62,
+      "confidence": 0.741,
+      "length": 6771,
+      "gc_content": 56.67
+    },
+    {
+      "seq_id": "ENA|AERA01001239|AERA01001239.1",
+      "novelty_percentage": 44.94,
+      "confidence": 0.741,
+      "length": 6753,
+      "gc_content": 53.25
+    },
+    {
+      "seq_id": "ENA|AERA01001276|AERA01001276.1",
+      "novelty_percentage": 57.22,
+      "confidence": 0.737,
+      "length": 6206,
+      "gc_content": 50.82
+    },
+    {
+      "seq_id": "ENA|AERA01001279|AERA01001279.1",
+      "novelty_percentage": 59.73,
+      "confidence": 0.788,
+      "length": 14731,
+      "gc_content": 60.78
+    },
+    {
+      "seq_id": "ENA|AERA01001314|AERA01001314.1",
+      "novelty_percentage": 44.78,
+      "confidence": 0.731,
+      "length": 5182,
+      "gc_content": 60.0
+    },
+    {
+      "seq_id": "ENA|AERA01001345|AERA01001345.1",
+      "novelty_percentage": 48.1,
+      "confidence": 0.758,
+      "length": 9669,
+      "gc_content": 54.58
+    },
+    {
+      "seq_id": "ENA|AERA01001363|AERA01001363.1",
+      "novelty_percentage": 46.23,
+      "confidence": 0.739,
+      "length": 6427,
+      "gc_content": 55.34
+    },
+    {
+      "seq_id": "ENA|AERA01001393|AERA01001393.1",
+      "novelty_percentage": 40.89,
+      "confidence": 0.734,
+      "length": 5719,
+      "gc_content": 65.82
+    },
+    {
+      "seq_id": "ENA|AERA01001484|AERA01001484.1",
+      "novelty_percentage": 49.55,
+      "confidence": 0.745,
+      "length": 7474,
+      "gc_content": 57.75
+    },
+    {
+      "seq_id": "ENA|AERA01001487|AERA01001487.1",
+      "novelty_percentage": 45.58,
+      "confidence": 0.732,
+      "length": 5385,
+      "gc_content": 58.27
+    },
+    {
+      "seq_id": "ENA|AERA01001489|AERA01001489.1",
+      "novelty_percentage": 57.3,
+      "confidence": 0.748,
+      "length": 7940,
+      "gc_content": 50.19
+    },
+    {
+      "seq_id": "ENA|AERA01001491|AERA01001491.1",
+      "novelty_percentage": 54.96,
+      "confidence": 0.74,
+      "length": 6720,
+      "gc_content": 56.34
+    },
+    {
+      "seq_id": "ENA|AERA01001496|AERA01001496.1",
+      "novelty_percentage": 63.55,
+      "confidence": 0.897,
+      "length": 32880,
+      "gc_content": 54.7
+    },
+    {
+      "seq_id": "ENA|AERA01001502|AERA01001502.1",
+      "novelty_percentage": 54.98,
+      "confidence": 0.732,
+      "length": 5288,
+      "gc_content": 56.96
+    },
+    {
+      "seq_id": "ENA|AERA01001523|AERA01001523.1",
+      "novelty_percentage": 57.43,
+      "confidence": 0.801,
+      "length": 16860,
+      "gc_content": 59.92
+    },
+    {
+      "seq_id": "ENA|AERA01001560|AERA01001560.1",
+      "novelty_percentage": 61.37,
+      "confidence": 0.766,
+      "length": 10968,
+      "gc_content": 56.99
+    },
+    {
+      "seq_id": "ENA|AERA01001561|AERA01001561.1",
+      "novelty_percentage": 51.97,
+      "confidence": 0.751,
+      "length": 8529,
+      "gc_content": 49.31
+    },
+    {
+      "seq_id": "ENA|AERA01001568|AERA01001568.1",
+      "novelty_percentage": 56.43,
+      "confidence": 0.801,
+      "length": 16827,
+      "gc_content": 49.6
+    },
+    {
+      "seq_id": "ENA|AERA01001593|AERA01001593.1",
+      "novelty_percentage": 56.9,
+      "confidence": 0.78,
+      "length": 13280,
+      "gc_content": 49.99
+    },
+    {
+      "seq_id": "ENA|AERA01001598|AERA01001598.1",
+      "novelty_percentage": 55.73,
+      "confidence": 0.769,
+      "length": 11449,
+      "gc_content": 48.79
+    },
+    {
+      "seq_id": "ENA|AERA01001633|AERA01001633.1",
+      "novelty_percentage": 59.44,
+      "confidence": 0.775,
+      "length": 12534,
+      "gc_content": 56.74
+    },
+    {
+      "seq_id": "ENA|AERA01001652|AERA01001652.1",
+      "novelty_percentage": 56.38,
+      "confidence": 0.74,
+      "length": 6643,
+      "gc_content": 56.25
+    },
+    {
+      "seq_id": "ENA|AERA01001682|AERA01001682.1",
+      "novelty_percentage": 59.5,
+      "confidence": 0.735,
+      "length": 5768,
+      "gc_content": 58.65
+    },
+    {
+      "seq_id": "ENA|AERA01001710|AERA01001710.1",
+      "novelty_percentage": 49.98,
+      "confidence": 0.78,
+      "length": 13288,
+      "gc_content": 51.41
+    },
+    {
+      "seq_id": "ENA|AERA01001726|AERA01001726.1",
+      "novelty_percentage": 59.03,
+      "confidence": 0.731,
+      "length": 5104,
+      "gc_content": 58.03
+    },
+    {
+      "seq_id": "ENA|AERA01001732|AERA01001732.1",
+      "novelty_percentage": 44.85,
+      "confidence": 0.756,
+      "length": 9396,
+      "gc_content": 51.94
+    },
+    {
+      "seq_id": "ENA|AERA01001797|AERA01001797.1",
+      "novelty_percentage": 53.2,
+      "confidence": 0.732,
+      "length": 5343,
+      "gc_content": 46.19
+    },
+    {
+      "seq_id": "ENA|AERA01001806|AERA01001806.1",
+      "novelty_percentage": 49.87,
+      "confidence": 0.745,
+      "length": 7499,
+      "gc_content": 58.11
+    },
+    {
+      "seq_id": "ENA|AERA01001808|AERA01001808.1",
+      "novelty_percentage": 51.91,
+      "confidence": 0.735,
+      "length": 5863,
+      "gc_content": 57.38
+    },
+    {
+      "seq_id": "ENA|AERA01001814|AERA01001814.1",
+      "novelty_percentage": 51.41,
+      "confidence": 0.838,
+      "length": 22964,
+      "gc_content": 51.45
+    },
+    {
+      "seq_id": "ENA|AERA01001818|AERA01001818.1",
+      "novelty_percentage": 58.11,
+      "confidence": 0.767,
+      "length": 11250,
+      "gc_content": 55.48
+    },
+    {
+      "seq_id": "ENA|AERA01001950|AERA01001950.1",
+      "novelty_percentage": 59.6,
+      "confidence": 0.744,
+      "length": 7305,
+      "gc_content": 55.22
+    },
+    {
+      "seq_id": "ENA|AERA01002005|AERA01002005.1",
+      "novelty_percentage": 53.24,
+      "confidence": 0.731,
+      "length": 5175,
+      "gc_content": 44.93
+    },
+    {
+      "seq_id": "ENA|AERA01002032|AERA01002032.1",
+      "novelty_percentage": 43.55,
+      "confidence": 0.748,
+      "length": 8035,
+      "gc_content": 49.04
+    },
+    {
+      "seq_id": "ENA|AERA01002033|AERA01002033.1",
+      "novelty_percentage": 54.49,
+      "confidence": 0.753,
+      "length": 8809,
+      "gc_content": 57.5
+    },
+    {
+      "seq_id": "ENA|AERA01002078|AERA01002078.1",
+      "novelty_percentage": 42.22,
+      "confidence": 0.73,
+      "length": 5059,
+      "gc_content": 48.98
+    },
+    {
+      "seq_id": "ENA|AERA01002086|AERA01002086.1",
+      "novelty_percentage": 44.94,
+      "confidence": 0.754,
+      "length": 9023,
+      "gc_content": 57.11
+    },
+    {
+      "seq_id": "ENA|AERA01002166|AERA01002166.1",
+      "novelty_percentage": 48.89,
+      "confidence": 0.769,
+      "length": 11491,
+      "gc_content": 57.68
+    },
+    {
+      "seq_id": "ENA|AERA01002184|AERA01002184.1",
+      "novelty_percentage": 49.46,
+      "confidence": 0.736,
+      "length": 5930,
+      "gc_content": 58.09
+    },
+    {
+      "seq_id": "ENA|AERA01002203|AERA01002203.1",
+      "novelty_percentage": 54.97,
+      "confidence": 0.743,
+      "length": 7202,
+      "gc_content": 48.79
+    },
+    {
+      "seq_id": "ENA|AERA01002209|AERA01002209.1",
+      "novelty_percentage": 48.6,
+      "confidence": 0.812,
+      "length": 18646,
+      "gc_content": 49.67
+    },
+    {
+      "seq_id": "ENA|AERA01002210|AERA01002210.1",
+      "novelty_percentage": 52.21,
+      "confidence": 0.849,
+      "length": 24902,
+      "gc_content": 50.52
+    },
+    {
+      "seq_id": "ENA|AERA01002217|AERA01002217.1",
+      "novelty_percentage": 48.06,
+      "confidence": 0.779,
+      "length": 13248,
+      "gc_content": 55.26
+    },
+    {
+      "seq_id": "ENA|AERA01002224|AERA01002224.1",
+      "novelty_percentage": 60.75,
+      "confidence": 0.793,
+      "length": 15579,
+      "gc_content": 56.24
+    },
+    {
+      "seq_id": "ENA|AERA01002230|AERA01002230.1",
+      "novelty_percentage": 57.21,
+      "confidence": 0.745,
+      "length": 7505,
+      "gc_content": 52.83
+    },
+    {
+      "seq_id": "ENA|AERA01002246|AERA01002246.1",
+      "novelty_percentage": 47.63,
+      "confidence": 0.758,
+      "length": 9743,
+      "gc_content": 45.34
+    },
+    {
+      "seq_id": "ENA|AERA01002280|AERA01002280.1",
+      "novelty_percentage": 63.79,
+      "confidence": 0.915,
+      "length": 35796,
+      "gc_content": 47.79
+    },
+    {
+      "seq_id": "ENA|AERA01002299|AERA01002299.1",
+      "novelty_percentage": 56.53,
+      "confidence": 0.747,
+      "length": 7820,
+      "gc_content": 57.26
+    },
+    {
+      "seq_id": "ENA|AERA01002316|AERA01002316.1",
+      "novelty_percentage": 45.11,
+      "confidence": 0.749,
+      "length": 8084,
+      "gc_content": 57.63
+    },
+    {
+      "seq_id": "ENA|AERA01002326|AERA01002326.1",
+      "novelty_percentage": 46.06,
+      "confidence": 0.752,
+      "length": 8674,
+      "gc_content": 57.63
+    },
+    {
+      "seq_id": "ENA|AERA01002482|AERA01002482.1",
+      "novelty_percentage": 49.04,
+      "confidence": 0.763,
+      "length": 10420,
+      "gc_content": 53.94
+    },
+    {
+      "seq_id": "ENA|AERA01002485|AERA01002485.1",
+      "novelty_percentage": 59.86,
+      "confidence": 0.798,
+      "length": 16356,
+      "gc_content": 58.25
+    },
+    {
+      "seq_id": "ENA|AERA01002501|AERA01002501.1",
+      "novelty_percentage": 44.44,
+      "confidence": 0.736,
+      "length": 6031,
+      "gc_content": 58.68
+    },
+    {
+      "seq_id": "ENA|AERA01002523|AERA01002523.1",
+      "novelty_percentage": 47.41,
+      "confidence": 0.732,
+      "length": 5413,
+      "gc_content": 58.1
+    },
+    {
+      "seq_id": "ENA|AERA01002595|AERA01002595.1",
+      "novelty_percentage": 55.39,
+      "confidence": 0.798,
+      "length": 16276,
+      "gc_content": 51.15
+    },
+    {
+      "seq_id": "ENA|AERA01002616|AERA01002616.1",
+      "novelty_percentage": 45.23,
+      "confidence": 0.752,
+      "length": 8710,
+      "gc_content": 51.16
+    },
+    {
+      "seq_id": "ENA|AERA01002663|AERA01002663.1",
+      "novelty_percentage": 59.48,
+      "confidence": 0.779,
+      "length": 13135,
+      "gc_content": 51.32
+    },
+    {
+      "seq_id": "ENA|AERA01002679|AERA01002679.1",
+      "novelty_percentage": 48.2,
+      "confidence": 0.753,
+      "length": 8797,
+      "gc_content": 56.25
+    },
+    {
+      "seq_id": "ENA|AERA01002713|AERA01002713.1",
+      "novelty_percentage": 46.06,
+      "confidence": 0.765,
+      "length": 10853,
+      "gc_content": 50.31
+    },
+    {
+      "seq_id": "ENA|AERA01002800|AERA01002800.1",
+      "novelty_percentage": 54.47,
+      "confidence": 0.774,
+      "length": 12283,
+      "gc_content": 56.94
+    },
+    {
+      "seq_id": "ENA|AERA01002822|AERA01002822.1",
+      "novelty_percentage": 57.26,
+      "confidence": 0.737,
+      "length": 6147,
+      "gc_content": 57.35
+    },
+    {
+      "seq_id": "ENA|AERA01002856|AERA01002856.1",
+      "novelty_percentage": 55.92,
+      "confidence": 0.79,
+      "length": 14973,
+      "gc_content": 56.74
+    },
+    {
+      "seq_id": "ENA|AERA01002869|AERA01002869.1",
+      "novelty_percentage": 46.7,
+      "confidence": 0.764,
+      "length": 10674,
+      "gc_content": 50.07
+    },
+    {
+      "seq_id": "ENA|AERA01002893|AERA01002893.1",
+      "novelty_percentage": 48.03,
+      "confidence": 0.757,
+      "length": 9430,
+      "gc_content": 49.64
+    },
+    {
+      "seq_id": "ENA|AERA01002936|AERA01002936.1",
+      "novelty_percentage": 53.42,
+      "confidence": 0.757,
+      "length": 9457,
+      "gc_content": 56.78
+    },
+    {
+      "seq_id": "ENA|AERA01003038|AERA01003038.1",
+      "novelty_percentage": 63.82,
+      "confidence": 0.87,
+      "length": 28402,
+      "gc_content": 56.85
+    },
+    {
+      "seq_id": "ENA|AERA01003055|AERA01003055.1",
+      "novelty_percentage": 50.47,
+      "confidence": 0.737,
+      "length": 6148,
+      "gc_content": 56.88
+    },
+    {
+      "seq_id": "ENA|AERA01003067|AERA01003067.1",
+      "novelty_percentage": 54.48,
+      "confidence": 0.756,
+      "length": 9266,
+      "gc_content": 61.89
+    },
+    {
+      "seq_id": "ENA|AERA01003072|AERA01003072.1",
+      "novelty_percentage": 45.39,
+      "confidence": 0.737,
+      "length": 6147,
+      "gc_content": 54.99
+    },
+    {
+      "seq_id": "ENA|AERA01003076|AERA01003076.1",
+      "novelty_percentage": 56.62,
+      "confidence": 0.781,
+      "length": 13518,
+      "gc_content": 55.98
+    },
+    {
+      "seq_id": "ENA|AERA01003087|AERA01003087.1",
+      "novelty_percentage": 46.95,
+      "confidence": 0.745,
+      "length": 7464,
+      "gc_content": 57.52
+    },
+    {
+      "seq_id": "ENA|AERA01003170|AERA01003170.1",
+      "novelty_percentage": 52.76,
+      "confidence": 0.751,
+      "length": 8499,
+      "gc_content": 55.48
+    },
+    {
+      "seq_id": "ENA|AERA01003175|AERA01003175.1",
+      "novelty_percentage": 58.57,
+      "confidence": 0.742,
+      "length": 7024,
+      "gc_content": 57.72
+    },
+    {
+      "seq_id": "ENA|AERA01003247|AERA01003247.1",
+      "novelty_percentage": 47.5,
+      "confidence": 0.829,
+      "length": 21417,
+      "gc_content": 49.49
+    },
+    {
+      "seq_id": "ENA|AERA01003272|AERA01003272.1",
+      "novelty_percentage": 60.11,
+      "confidence": 0.776,
+      "length": 12674,
+      "gc_content": 58.67
+    },
+    {
+      "seq_id": "ENA|AERA01003289|AERA01003289.1",
+      "novelty_percentage": 45.73,
+      "confidence": 0.746,
+      "length": 7655,
+      "gc_content": 58.94
+    },
+    {
+      "seq_id": "ENA|AERA01003346|AERA01003346.1",
+      "novelty_percentage": 60.54,
+      "confidence": 0.793,
+      "length": 15444,
+      "gc_content": 57.38
+    },
+    {
+      "seq_id": "ENA|AERA01003378|AERA01003378.1",
+      "novelty_percentage": 46.73,
+      "confidence": 0.759,
+      "length": 9912,
+      "gc_content": 62.94
+    },
+    {
+      "seq_id": "ENA|AERA01003379|AERA01003379.1",
+      "novelty_percentage": 48.85,
+      "confidence": 0.74,
+      "length": 6733,
+      "gc_content": 55.07
+    },
+    {
+      "seq_id": "ENA|AERA01003420|AERA01003420.1",
+      "novelty_percentage": 50.04,
+      "confidence": 0.732,
+      "length": 5294,
+      "gc_content": 56.69
+    },
+    {
+      "seq_id": "ENA|AERA01003430|AERA01003430.1",
+      "novelty_percentage": 44.73,
+      "confidence": 0.735,
+      "length": 5884,
+      "gc_content": 55.0
+    },
+    {
+      "seq_id": "ENA|AERA01003523|AERA01003523.1",
+      "novelty_percentage": 48.45,
+      "confidence": 0.746,
+      "length": 7590,
+      "gc_content": 54.85
+    },
+    {
+      "seq_id": "ENA|AERA01003558|AERA01003558.1",
+      "novelty_percentage": 42.34,
+      "confidence": 0.738,
+      "length": 6400,
+      "gc_content": 51.06
+    },
+    {
+      "seq_id": "ENA|AERA01003611|AERA01003611.1",
+      "novelty_percentage": 44.71,
+      "confidence": 0.749,
+      "length": 8090,
+      "gc_content": 57.08
+    },
+    {
+      "seq_id": "ENA|AERA01003614|AERA01003614.1",
+      "novelty_percentage": 45.76,
+      "confidence": 0.748,
+      "length": 7979,
+      "gc_content": 58.69
+    },
+    {
+      "seq_id": "ENA|AERA01003633|AERA01003633.1",
+      "novelty_percentage": 50.04,
+      "confidence": 0.732,
+      "length": 5348,
+      "gc_content": 54.47
+    },
+    {
+      "seq_id": "ENA|AERA01003639|AERA01003639.1",
+      "novelty_percentage": 46.34,
+      "confidence": 0.739,
+      "length": 6469,
+      "gc_content": 56.47
+    },
+    {
+      "seq_id": "ENA|AERA01003717|AERA01003717.1",
+      "novelty_percentage": 57.34,
+      "confidence": 0.738,
+      "length": 6330,
+      "gc_content": 57.11
+    },
+    {
+      "seq_id": "ENA|AERA01003726|AERA01003726.1",
+      "novelty_percentage": 57.44,
+      "confidence": 0.734,
+      "length": 5612,
+      "gc_content": 58.77
+    },
+    {
+      "seq_id": "ENA|AERA01003735|AERA01003735.1",
+      "novelty_percentage": 49.72,
+      "confidence": 0.788,
+      "length": 14660,
+      "gc_content": 57.14
+    },
+    {
+      "seq_id": "ENA|AERA01003737|AERA01003737.1",
+      "novelty_percentage": 50.93,
+      "confidence": 0.783,
+      "length": 13849,
+      "gc_content": 57.61
+    },
+    {
+      "seq_id": "ENA|AERA01003739|AERA01003739.1",
+      "novelty_percentage": 45.8,
+      "confidence": 0.736,
+      "length": 6015,
+      "gc_content": 58.14
+    },
+    {
+      "seq_id": "ENA|AERA01003742|AERA01003742.1",
+      "novelty_percentage": 55.29,
+      "confidence": 0.749,
+      "length": 8244,
+      "gc_content": 56.33
+    },
+    {
+      "seq_id": "ENA|AERA01003774|AERA01003774.1",
+      "novelty_percentage": 47.62,
+      "confidence": 0.774,
+      "length": 12325,
+      "gc_content": 57.62
+    },
+    {
+      "seq_id": "ENA|AERA01003796|AERA01003796.1",
+      "novelty_percentage": 51.78,
+      "confidence": 0.739,
+      "length": 6488,
+      "gc_content": 58.45
+    },
+    {
+      "seq_id": "ENA|AERA01003827|AERA01003827.1",
+      "novelty_percentage": 45.84,
+      "confidence": 0.757,
+      "length": 9483,
+      "gc_content": 56.26
+    },
+    {
+      "seq_id": "ENA|AERA01003833|AERA01003833.1",
+      "novelty_percentage": 54.28,
+      "confidence": 0.78,
+      "length": 13333,
+      "gc_content": 45.17
+    },
+    {
+      "seq_id": "ENA|AERA01003834|AERA01003834.1",
+      "novelty_percentage": 53.75,
+      "confidence": 0.738,
+      "length": 6281,
+      "gc_content": 50.93
+    },
+    {
+      "seq_id": "ENA|AERA01003853|AERA01003853.1",
+      "novelty_percentage": 46.54,
+      "confidence": 0.76,
+      "length": 9981,
+      "gc_content": 55.99
+    },
+    {
+      "seq_id": "ENA|AERA01003878|AERA01003878.1",
+      "novelty_percentage": 53.7,
+      "confidence": 0.735,
+      "length": 5901,
+      "gc_content": 54.25
+    },
+    {
+      "seq_id": "ENA|AERA01003884|AERA01003884.1",
+      "novelty_percentage": 52.79,
+      "confidence": 0.748,
+      "length": 8027,
+      "gc_content": 60.26
+    },
+    {
+      "seq_id": "ENA|AERA01003910|AERA01003910.1",
+      "novelty_percentage": 47.93,
+      "confidence": 0.766,
+      "length": 11013,
+      "gc_content": 53.48
+    },
+    {
+      "seq_id": "ENA|AERA01003925|AERA01003925.1",
+      "novelty_percentage": 47.39,
+      "confidence": 0.732,
+      "length": 5411,
+      "gc_content": 57.33
+    },
+    {
+      "seq_id": "ENA|AERA01003936|AERA01003936.1",
+      "novelty_percentage": 54.49,
+      "confidence": 0.734,
+      "length": 5709,
+      "gc_content": 60.55
+    },
+    {
+      "seq_id": "ENA|AERA01003949|AERA01003949.1",
+      "novelty_percentage": 60.17,
+      "confidence": 0.748,
+      "length": 7961,
+      "gc_content": 57.58
+    },
+    {
+      "seq_id": "ENA|AERA01003982|AERA01003982.1",
+      "novelty_percentage": 51.46,
+      "confidence": 0.735,
+      "length": 5843,
+      "gc_content": 57.98
+    },
+    {
+      "seq_id": "ENA|AERA01003988|AERA01003988.1",
+      "novelty_percentage": 57.96,
+      "confidence": 0.74,
+      "length": 6645,
+      "gc_content": 58.3
+    },
+    {
+      "seq_id": "ENA|AERA01003989|AERA01003989.1",
+      "novelty_percentage": 56.11,
+      "confidence": 0.79,
+      "length": 15057,
+      "gc_content": 56.75
+    },
+    {
+      "seq_id": "ENA|AERA01003994|AERA01003994.1",
+      "novelty_percentage": 44.97,
+      "confidence": 0.731,
+      "length": 5188,
+      "gc_content": 55.53
+    },
+    {
+      "seq_id": "ENA|AERA01003997|AERA01003997.1",
+      "novelty_percentage": 54.23,
+      "confidence": 0.82,
+      "length": 19992,
+      "gc_content": 49.88
+    },
+    {
+      "seq_id": "ENA|AERA01003998|AERA01003998.1",
+      "novelty_percentage": 44.0,
+      "confidence": 0.737,
+      "length": 6164,
+      "gc_content": 59.41
+    },
+    {
+      "seq_id": "ENA|AERA01004024|AERA01004024.1",
+      "novelty_percentage": 49.17,
+      "confidence": 0.738,
+      "length": 6387,
+      "gc_content": 57.44
+    },
+    {
+      "seq_id": "ENA|AERA01004089|AERA01004089.1",
+      "novelty_percentage": 48.79,
+      "confidence": 0.749,
+      "length": 8183,
+      "gc_content": 57.72
+    },
+    {
+      "seq_id": "ENA|AERA01004098|AERA01004098.1",
+      "novelty_percentage": 50.86,
+      "confidence": 0.861,
+      "length": 26877,
+      "gc_content": 46.26
+    },
+    {
+      "seq_id": "ENA|AERA01004117|AERA01004117.1",
+      "novelty_percentage": 70.03,
+      "confidence": 0.931,
+      "length": 38466,
+      "gc_content": 49.41
+    },
+    {
+      "seq_id": "ENA|AERA01004160|AERA01004160.1",
+      "novelty_percentage": 54.77,
+      "confidence": 0.826,
+      "length": 21074,
+      "gc_content": 50.0
+    },
+    {
+      "seq_id": "ENA|AERA01004178|AERA01004178.1",
+      "novelty_percentage": 53.96,
+      "confidence": 0.73,
+      "length": 5018,
+      "gc_content": 55.18
+    },
+    {
+      "seq_id": "ENA|AERA01004179|AERA01004179.1",
+      "novelty_percentage": 51.58,
+      "confidence": 0.748,
+      "length": 8028,
+      "gc_content": 50.82
+    },
+    {
+      "seq_id": "ENA|AERA01004219|AERA01004219.1",
+      "novelty_percentage": 51.18,
+      "confidence": 0.741,
+      "length": 6759,
+      "gc_content": 57.23
+    },
+    {
+      "seq_id": "ENA|AERA01004267|AERA01004267.1",
+      "novelty_percentage": 50.49,
+      "confidence": 0.768,
+      "length": 11391,
+      "gc_content": 42.54
+    },
+    {
+      "seq_id": "ENA|AERA01004357|AERA01004357.1",
+      "novelty_percentage": 52.75,
+      "confidence": 0.759,
+      "length": 9763,
+      "gc_content": 59.22
+    },
+    {
+      "seq_id": "ENA|AERA01004427|AERA01004427.1",
+      "novelty_percentage": 52.94,
+      "confidence": 0.737,
+      "length": 6127,
+      "gc_content": 58.74
+    },
+    {
+      "seq_id": "ENA|AERA01004447|AERA01004447.1",
+      "novelty_percentage": 53.72,
+      "confidence": 0.745,
+      "length": 7449,
+      "gc_content": 59.43
+    },
+    {
+      "seq_id": "ENA|AERA01004479|AERA01004479.1",
+      "novelty_percentage": 64.34,
+      "confidence": 0.812,
+      "length": 18674,
+      "gc_content": 56.68
+    },
+    {
+      "seq_id": "ENA|AERA01004535|AERA01004535.1",
+      "novelty_percentage": 53.96,
+      "confidence": 0.834,
+      "length": 22357,
+      "gc_content": 47.47
+    },
+    {
+      "seq_id": "ENA|AERA01004642|AERA01004642.1",
+      "novelty_percentage": 53.46,
+      "confidence": 0.769,
+      "length": 11504,
+      "gc_content": 57.14
+    },
+    {
+      "seq_id": "ENA|AERA01004732|AERA01004732.1",
+      "novelty_percentage": 59.33,
+      "confidence": 0.74,
+      "length": 6696,
+      "gc_content": 58.92
+    },
+    {
+      "seq_id": "ENA|AERA01004796|AERA01004796.1",
+      "novelty_percentage": 43.57,
+      "confidence": 0.752,
+      "length": 8618,
+      "gc_content": 50.24
+    },
+    {
+      "seq_id": "ENA|AERA01004804|AERA01004804.1",
+      "novelty_percentage": 50.41,
+      "confidence": 0.75,
+      "length": 8293,
+      "gc_content": 58.47
+    },
+    {
+      "seq_id": "ENA|AERA01004809|AERA01004809.1",
+      "novelty_percentage": 50.63,
+      "confidence": 0.811,
+      "length": 18468,
+      "gc_content": 57.4
+    },
+    {
+      "seq_id": "ENA|AERA01004834|AERA01004834.1",
+      "novelty_percentage": 54.54,
+      "confidence": 0.8,
+      "length": 16738,
+      "gc_content": 50.55
+    },
+    {
+      "seq_id": "ENA|AERA01004839|AERA01004839.1",
+      "novelty_percentage": 48.87,
+      "confidence": 0.735,
+      "length": 5865,
+      "gc_content": 58.76
+    },
+    {
+      "seq_id": "ENA|AERA01004951|AERA01004951.1",
+      "novelty_percentage": 53.34,
+      "confidence": 0.758,
+      "length": 9712,
+      "gc_content": 55.62
+    },
+    {
+      "seq_id": "ENA|AERA01004990|AERA01004990.1",
+      "novelty_percentage": 54.72,
+      "confidence": 0.735,
+      "length": 5806,
+      "gc_content": 55.98
+    },
+    {
+      "seq_id": "ENA|AERA01005058|AERA01005058.1",
+      "novelty_percentage": 45.25,
+      "confidence": 0.741,
+      "length": 6825,
+      "gc_content": 58.9
+    },
+    {
+      "seq_id": "ENA|AERA01005101|AERA01005101.1",
+      "novelty_percentage": 45.25,
+      "confidence": 0.744,
+      "length": 7325,
+      "gc_content": 30.4
+    },
+    {
+      "seq_id": "ENA|AERA01005211|AERA01005211.1",
+      "novelty_percentage": 57.44,
+      "confidence": 0.736,
+      "length": 6015,
+      "gc_content": 56.24
+    },
+    {
+      "seq_id": "ENA|AERA01005227|AERA01005227.1",
+      "novelty_percentage": 48.02,
+      "confidence": 0.771,
+      "length": 11849,
+      "gc_content": 56.44
+    },
+    {
+      "seq_id": "ENA|AERA01005271|AERA01005271.1",
+      "novelty_percentage": 54.82,
+      "confidence": 0.762,
+      "length": 10285,
+      "gc_content": 57.18
+    },
+    {
+      "seq_id": "ENA|AERA01005454|AERA01005454.1",
+      "novelty_percentage": 46.94,
+      "confidence": 0.78,
+      "length": 13373,
+      "gc_content": 49.79
+    },
+    {
+      "seq_id": "ENA|AERA01005487|AERA01005487.1",
+      "novelty_percentage": 56.78,
+      "confidence": 0.787,
+      "length": 14552,
+      "gc_content": 57.3
+    },
+    {
+      "seq_id": "ENA|AERA01005493|AERA01005493.1",
+      "novelty_percentage": 46.81,
+      "confidence": 0.741,
+      "length": 6759,
+      "gc_content": 56.74
+    },
+    {
+      "seq_id": "ENA|AERA01005499|AERA01005499.1",
+      "novelty_percentage": 51.9,
+      "confidence": 0.731,
+      "length": 5186,
+      "gc_content": 55.69
+    },
+    {
+      "seq_id": "ENA|AERA01005568|AERA01005568.1",
+      "novelty_percentage": 43.34,
+      "confidence": 0.745,
+      "length": 7495,
+      "gc_content": 49.53
+    },
+    {
+      "seq_id": "ENA|AERA01005726|AERA01005726.1",
+      "novelty_percentage": 49.79,
+      "confidence": 0.737,
+      "length": 6179,
+      "gc_content": 53.57
+    },
+    {
+      "seq_id": "ENA|AERA01005798|AERA01005798.1",
+      "novelty_percentage": 55.85,
+      "confidence": 0.856,
+      "length": 26010,
+      "gc_content": 56.87
+    },
+    {
+      "seq_id": "ENA|AERA01005840|AERA01005840.1",
+      "novelty_percentage": 55.75,
+      "confidence": 0.76,
+      "length": 10076,
+      "gc_content": 53.4
+    },
+    {
+      "seq_id": "ENA|AERA01005867|AERA01005867.1",
+      "novelty_percentage": 52.7,
+      "confidence": 0.734,
+      "length": 5643,
+      "gc_content": 51.2
+    },
+    {
+      "seq_id": "ENA|AERA01006023|AERA01006023.1",
+      "novelty_percentage": 58.7,
+      "confidence": 0.817,
+      "length": 19507,
+      "gc_content": 54.18
+    },
+    {
+      "seq_id": "ENA|AERA01006033|AERA01006033.1",
+      "novelty_percentage": 56.6,
+      "confidence": 0.73,
+      "length": 5011,
+      "gc_content": 53.04
+    },
+    {
+      "seq_id": "ENA|AERA01006104|AERA01006104.1",
+      "novelty_percentage": 48.33,
+      "confidence": 0.762,
+      "length": 10278,
+      "gc_content": 54.67
+    },
+    {
+      "seq_id": "ENA|AERA01006156|AERA01006156.1",
+      "novelty_percentage": 53.83,
+      "confidence": 0.746,
+      "length": 7586,
+      "gc_content": 50.96
+    },
+    {
+      "seq_id": "ENA|AERA01006163|AERA01006163.1",
+      "novelty_percentage": 58.63,
+      "confidence": 0.805,
+      "length": 17458,
+      "gc_content": 60.01
+    },
+    {
+      "seq_id": "ENA|AERA01006210|AERA01006210.1",
+      "novelty_percentage": 41.95,
+      "confidence": 0.744,
+      "length": 7298,
+      "gc_content": 48.66
+    },
+    {
+      "seq_id": "ENA|AERA01006215|AERA01006215.1",
+      "novelty_percentage": 46.16,
+      "confidence": 0.777,
+      "length": 12904,
+      "gc_content": 56.02
+    },
+    {
+      "seq_id": "ENA|AERA01006227|AERA01006227.1",
+      "novelty_percentage": 58.65,
+      "confidence": 0.732,
+      "length": 5364,
+      "gc_content": 55.44
+    },
+    {
+      "seq_id": "ENA|AERA01006296|AERA01006296.1",
+      "novelty_percentage": 53.97,
+      "confidence": 0.807,
+      "length": 17769,
+      "gc_content": 48.89
+    },
+    {
+      "seq_id": "ENA|AERA01006315|AERA01006315.1",
+      "novelty_percentage": 60.22,
+      "confidence": 0.788,
+      "length": 14614,
+      "gc_content": 57.06
+    },
+    {
+      "seq_id": "ENA|AERA01006331|AERA01006331.1",
+      "novelty_percentage": 58.78,
+      "confidence": 0.743,
+      "length": 7220,
+      "gc_content": 54.49
+    },
+    {
+      "seq_id": "ENA|AERA01006335|AERA01006335.1",
+      "novelty_percentage": 49.0,
+      "confidence": 0.761,
+      "length": 10114,
+      "gc_content": 47.94
+    },
+    {
+      "seq_id": "ENA|AERA01006441|AERA01006441.1",
+      "novelty_percentage": 55.6,
+      "confidence": 0.763,
+      "length": 10458,
+      "gc_content": 57.63
+    },
+    {
+      "seq_id": "ENA|AERA01006461|AERA01006461.1",
+      "novelty_percentage": 50.64,
+      "confidence": 0.747,
+      "length": 7909,
+      "gc_content": 55.67
+    },
+    {
+      "seq_id": "ENA|AERA01006479|AERA01006479.1",
+      "novelty_percentage": 58.01,
+      "confidence": 0.738,
+      "length": 6297,
+      "gc_content": 57.63
+    },
+    {
+      "seq_id": "ENA|AERA01006499|AERA01006499.1",
+      "novelty_percentage": 44.3,
+      "confidence": 0.735,
+      "length": 5802,
+      "gc_content": 56.72
+    },
+    {
+      "seq_id": "ENA|AERA01006558|AERA01006558.1",
+      "novelty_percentage": 62.31,
+      "confidence": 0.782,
+      "length": 13692,
+      "gc_content": 58.17
+    },
+    {
+      "seq_id": "ENA|AERA01006671|AERA01006671.1",
+      "novelty_percentage": 53.95,
+      "confidence": 0.743,
+      "length": 7169,
+      "gc_content": 49.44
+    },
+    {
+      "seq_id": "ENA|AERA01006694|AERA01006694.1",
+      "novelty_percentage": 58.8,
+      "confidence": 0.745,
+      "length": 7583,
+      "gc_content": 58.21
+    },
+    {
+      "seq_id": "ENA|AERA01006774|AERA01006774.1",
+      "novelty_percentage": 56.32,
+      "confidence": 0.824,
+      "length": 20634,
+      "gc_content": 54.19
+    },
+    {
+      "seq_id": "ENA|AERA01006921|AERA01006921.1",
+      "novelty_percentage": 58.57,
+      "confidence": 0.817,
+      "length": 19526,
+      "gc_content": 58.08
+    },
+    {
+      "seq_id": "ENA|AERA01006930|AERA01006930.1",
+      "novelty_percentage": 49.84,
+      "confidence": 0.747,
+      "length": 7776,
+      "gc_content": 57.0
+    },
+    {
+      "seq_id": "ENA|AERA01006948|AERA01006948.1",
+      "novelty_percentage": 57.14,
+      "confidence": 0.732,
+      "length": 5373,
+      "gc_content": 58.89
+    },
+    {
+      "seq_id": "ENA|AERA01007170|AERA01007170.1",
+      "novelty_percentage": 52.93,
+      "confidence": 0.734,
+      "length": 5658,
+      "gc_content": 58.68
+    },
+    {
+      "seq_id": "ENA|AERA01007223|AERA01007223.1",
+      "novelty_percentage": 54.2,
+      "confidence": 0.731,
+      "length": 5213,
+      "gc_content": 58.32
+    },
+    {
+      "seq_id": "ENA|AERA01007288|AERA01007288.1",
+      "novelty_percentage": 48.41,
+      "confidence": 0.741,
+      "length": 6868,
+      "gc_content": 63.38
+    },
+    {
+      "seq_id": "ENA|AERA01007308|AERA01007308.1",
+      "novelty_percentage": 46.1,
+      "confidence": 0.759,
+      "length": 9769,
+      "gc_content": 55.08
+    },
+    {
+      "seq_id": "ENA|AERA01007310|AERA01007310.1",
+      "novelty_percentage": 48.48,
+      "confidence": 0.769,
+      "length": 11514,
+      "gc_content": 55.53
+    },
+    {
+      "seq_id": "ENA|AERA01007348|AERA01007348.1",
+      "novelty_percentage": 57.36,
+      "confidence": 0.764,
+      "length": 10648,
+      "gc_content": 59.28
+    },
+    {
+      "seq_id": "ENA|AERA01007350|AERA01007350.1",
+      "novelty_percentage": 52.76,
+      "confidence": 0.733,
+      "length": 5508,
+      "gc_content": 59.53
+    },
+    {
+      "seq_id": "ENA|AERA01007396|AERA01007396.1",
+      "novelty_percentage": 45.84,
+      "confidence": 0.749,
+      "length": 8110,
+      "gc_content": 50.25
+    },
+    {
+      "seq_id": "ENA|AERA01007399|AERA01007399.1",
+      "novelty_percentage": 59.07,
+      "confidence": 0.807,
+      "length": 17905,
+      "gc_content": 49.85
+    },
+    {
+      "seq_id": "ENA|AERA01007553|AERA01007553.1",
+      "novelty_percentage": 56.72,
+      "confidence": 0.746,
+      "length": 7714,
+      "gc_content": 57.61
+    },
+    {
+      "seq_id": "ENA|AERA01007576|AERA01007576.1",
+      "novelty_percentage": 47.93,
+      "confidence": 0.747,
+      "length": 7904,
+      "gc_content": 54.2
+    },
+    {
+      "seq_id": "ENA|AERA01007593|AERA01007593.1",
+      "novelty_percentage": 58.73,
+      "confidence": 0.758,
+      "length": 9729,
+      "gc_content": 58.71
+    },
+    {
+      "seq_id": "ENA|AERA01007597|AERA01007597.1",
+      "novelty_percentage": 42.5,
+      "confidence": 0.733,
+      "length": 5475,
+      "gc_content": 31.07
+    },
+    {
+      "seq_id": "ENA|AERA01007661|AERA01007661.1",
+      "novelty_percentage": 44.84,
+      "confidence": 0.743,
+      "length": 7219,
+      "gc_content": 56.02
+    },
+    {
+      "seq_id": "ENA|AERA01007693|AERA01007693.1",
+      "novelty_percentage": 39.09,
+      "confidence": 0.733,
+      "length": 5496,
+      "gc_content": 43.72
+    },
+    {
+      "seq_id": "ENA|AERA01007716|AERA01007716.1",
+      "novelty_percentage": 53.73,
+      "confidence": 0.733,
+      "length": 5475,
+      "gc_content": 62.34
+    },
+    {
+      "seq_id": "ENA|AERA01007765|AERA01007765.1",
+      "novelty_percentage": 54.2,
+      "confidence": 0.753,
+      "length": 8774,
+      "gc_content": 57.2
+    },
+    {
+      "seq_id": "ENA|AERA01007900|AERA01007900.1",
+      "novelty_percentage": 47.02,
+      "confidence": 0.748,
+      "length": 8038,
+      "gc_content": 58.02
+    },
+    {
+      "seq_id": "ENA|AERA01007994|AERA01007994.1",
+      "novelty_percentage": 60.8,
+      "confidence": 0.858,
+      "length": 26402,
+      "gc_content": 50.67
+    },
+    {
+      "seq_id": "ENA|AERA01008009|AERA01008009.1",
+      "novelty_percentage": 60.39,
+      "confidence": 0.911,
+      "length": 35161,
+      "gc_content": 49.94
+    },
+    {
+      "seq_id": "ENA|AERA01008066|AERA01008066.1",
+      "novelty_percentage": 47.63,
+      "confidence": 0.733,
+      "length": 5477,
+      "gc_content": 59.05
+    },
+    {
+      "seq_id": "ENA|AERA01008136|AERA01008136.1",
+      "novelty_percentage": 48.23,
+      "confidence": 0.749,
+      "length": 8092,
+      "gc_content": 57.88
+    },
+    {
+      "seq_id": "ENA|AERA01008173|AERA01008173.1",
+      "novelty_percentage": 46.04,
+      "confidence": 0.75,
+      "length": 8342,
+      "gc_content": 55.57
+    },
+    {
+      "seq_id": "ENA|AERA01008225|AERA01008225.1",
+      "novelty_percentage": 59.08,
+      "confidence": 0.767,
+      "length": 11137,
+      "gc_content": 56.35
+    },
+    {
+      "seq_id": "ENA|AERA01008233|AERA01008233.1",
+      "novelty_percentage": 49.48,
+      "confidence": 0.737,
+      "length": 6107,
+      "gc_content": 56.87
+    },
+    {
+      "seq_id": "ENA|AERA01008305|AERA01008305.1",
+      "novelty_percentage": 53.11,
+      "confidence": 0.732,
+      "length": 5347,
+      "gc_content": 57.68
+    },
+    {
+      "seq_id": "ENA|AERA01008399|AERA01008399.1",
+      "novelty_percentage": 44.67,
+      "confidence": 0.741,
+      "length": 6766,
+      "gc_content": 55.32
+    },
+    {
+      "seq_id": "ENA|AERA01008451|AERA01008451.1",
+      "novelty_percentage": 55.56,
+      "confidence": 0.74,
+      "length": 6674,
+      "gc_content": 54.66
+    },
+    {
+      "seq_id": "ENA|AERA01008483|AERA01008483.1",
+      "novelty_percentage": 47.59,
+      "confidence": 0.747,
+      "length": 7814,
+      "gc_content": 57.69
+    },
+    {
+      "seq_id": "ENA|AERA01008625|AERA01008625.1",
+      "novelty_percentage": 58.39,
+      "confidence": 0.789,
+      "length": 14826,
+      "gc_content": 56.29
+    },
+    {
+      "seq_id": "ENA|AERA01008722|AERA01008722.1",
+      "novelty_percentage": 49.16,
+      "confidence": 0.739,
+      "length": 6543,
+      "gc_content": 57.51
+    },
+    {
+      "seq_id": "ENA|AERA01008838|AERA01008838.1",
+      "novelty_percentage": 52.85,
+      "confidence": 0.734,
+      "length": 5746,
+      "gc_content": 55.67
+    },
+    {
+      "seq_id": "ENA|AERA01008851|AERA01008851.1",
+      "novelty_percentage": 48.24,
+      "confidence": 0.753,
+      "length": 8799,
+      "gc_content": 57.11
+    },
+    {
+      "seq_id": "ENA|AERA01008875|AERA01008875.1",
+      "novelty_percentage": 50.49,
+      "confidence": 0.74,
+      "length": 6630,
+      "gc_content": 54.37
+    },
+    {
+      "seq_id": "ENA|AERA01008956|AERA01008956.1",
+      "novelty_percentage": 60.03,
+      "confidence": 0.797,
+      "length": 16198,
+      "gc_content": 57.67
+    },
+    {
+      "seq_id": "ENA|AERA01008967|AERA01008967.1",
+      "novelty_percentage": 45.72,
+      "confidence": 0.739,
+      "length": 6515,
+      "gc_content": 56.53
+    },
+    {
+      "seq_id": "ENA|AERA01009155|AERA01009155.1",
+      "novelty_percentage": 47.58,
+      "confidence": 0.778,
+      "length": 13061,
+      "gc_content": 56.6
+    },
+    {
+      "seq_id": "ENA|AERA01009163|AERA01009163.1",
+      "novelty_percentage": 48.93,
+      "confidence": 0.759,
+      "length": 9842,
+      "gc_content": 49.59
+    },
+    {
+      "seq_id": "ENA|AERA01009206|AERA01009206.1",
+      "novelty_percentage": 52.55,
+      "confidence": 0.751,
+      "length": 8490,
+      "gc_content": 57.27
+    },
+    {
+      "seq_id": "ENA|AERA01009269|AERA01009269.1",
+      "novelty_percentage": 56.86,
+      "confidence": 0.738,
+      "length": 6368,
+      "gc_content": 58.15
+    },
+    {
+      "seq_id": "ENA|AERA01009283|AERA01009283.1",
+      "novelty_percentage": 38.52,
+      "confidence": 0.734,
+      "length": 5694,
+      "gc_content": 39.5
+    },
+    {
+      "seq_id": "ENA|AERA01009301|AERA01009301.1",
+      "novelty_percentage": 54.72,
+      "confidence": 0.737,
+      "length": 6210,
+      "gc_content": 50.58
+    },
+    {
+      "seq_id": "ENA|AERA01009345|AERA01009345.1",
+      "novelty_percentage": 60.39,
+      "confidence": 0.743,
+      "length": 7207,
+      "gc_content": 57.24
+    },
+    {
+      "seq_id": "ENA|AERA01009353|AERA01009353.1",
+      "novelty_percentage": 51.73,
+      "confidence": 0.78,
+      "length": 13281,
+      "gc_content": 49.48
+    },
+    {
+      "seq_id": "ENA|AERA01009438|AERA01009438.1",
+      "novelty_percentage": 52.41,
+      "confidence": 0.741,
+      "length": 6822,
+      "gc_content": 55.58
+    },
+    {
+      "seq_id": "ENA|AERA01009460|AERA01009460.1",
+      "novelty_percentage": 56.04,
+      "confidence": 0.76,
+      "length": 9977,
+      "gc_content": 57.65
+    },
+    {
+      "seq_id": "ENA|AERA01009474|AERA01009474.1",
+      "novelty_percentage": 51.51,
+      "confidence": 0.768,
+      "length": 11252,
+      "gc_content": 49.22
+    },
+    {
+      "seq_id": "ENA|AERA01009487|AERA01009487.1",
+      "novelty_percentage": 64.04,
+      "confidence": 0.827,
+      "length": 21162,
+      "gc_content": 57.18
+    },
+    {
+      "seq_id": "ENA|AERA01009612|AERA01009612.1",
+      "novelty_percentage": 47.74,
+      "confidence": 0.746,
+      "length": 7747,
+      "gc_content": 56.53
+    },
+    {
+      "seq_id": "ENA|AERA01009744|AERA01009744.1",
+      "novelty_percentage": 54.5,
+      "confidence": 0.779,
+      "length": 13151,
+      "gc_content": 57.02
+    },
+    {
+      "seq_id": "ENA|AERA01009770|AERA01009770.1",
+      "novelty_percentage": 58.95,
+      "confidence": 0.741,
+      "length": 6773,
+      "gc_content": 56.99
+    },
+    {
+      "seq_id": "ENA|AERA01010084|AERA01010084.1",
+      "novelty_percentage": 55.43,
+      "confidence": 0.738,
+      "length": 6294,
+      "gc_content": 56.48
+    },
+    {
+      "seq_id": "ENA|AERA01010122|AERA01010122.1",
+      "novelty_percentage": 57.03,
+      "confidence": 0.739,
+      "length": 6531,
+      "gc_content": 51.05
+    },
+    {
+      "seq_id": "ENA|AERA01010176|AERA01010176.1",
+      "novelty_percentage": 45.18,
+      "confidence": 0.785,
+      "length": 14091,
+      "gc_content": 50.27
+    },
+    {
+      "seq_id": "ENA|AERA01010336|AERA01010336.1",
+      "novelty_percentage": 46.64,
+      "confidence": 0.744,
+      "length": 7351,
+      "gc_content": 54.44
+    },
+    {
+      "seq_id": "ENA|AERA01010418|AERA01010418.1",
+      "novelty_percentage": 51.84,
+      "confidence": 0.758,
+      "length": 9730,
+      "gc_content": 60.51
+    },
+    {
+      "seq_id": "ENA|AERA01010465|AERA01010465.1",
+      "novelty_percentage": 50.07,
+      "confidence": 0.761,
+      "length": 10126,
+      "gc_content": 63.16
+    },
+    {
+      "seq_id": "ENA|AERA01010500|AERA01010500.1",
+      "novelty_percentage": 56.28,
+      "confidence": 0.764,
+      "length": 10588,
+      "gc_content": 56.23
+    },
+    {
+      "seq_id": "ENA|AERA01010509|AERA01010509.1",
+      "novelty_percentage": 48.02,
+      "confidence": 0.736,
+      "length": 6046,
+      "gc_content": 57.51
+    },
+    {
+      "seq_id": "ENA|AERA01010523|AERA01010523.1",
+      "novelty_percentage": 43.37,
+      "confidence": 0.737,
+      "length": 6097,
+      "gc_content": 51.4
+    },
+    {
+      "seq_id": "ENA|AERA01010565|AERA01010565.1",
+      "novelty_percentage": 40.25,
+      "confidence": 0.74,
+      "length": 6690,
+      "gc_content": 45.14
+    },
+    {
+      "seq_id": "ENA|AERA01010607|AERA01010607.1",
+      "novelty_percentage": 50.69,
+      "confidence": 0.732,
+      "length": 5261,
+      "gc_content": 48.95
+    },
+    {
+      "seq_id": "ENA|AERA01010688|AERA01010688.1",
+      "novelty_percentage": 44.94,
+      "confidence": 0.73,
+      "length": 5038,
+      "gc_content": 57.09
+    },
+    {
+      "seq_id": "ENA|AERA01010743|AERA01010743.1",
+      "novelty_percentage": 55.47,
+      "confidence": 0.737,
+      "length": 6130,
+      "gc_content": 57.52
+    },
+    {
+      "seq_id": "ENA|AERA01010794|AERA01010794.1",
+      "novelty_percentage": 42.09,
+      "confidence": 0.743,
+      "length": 7084,
+      "gc_content": 38.4
+    },
+    {
+      "seq_id": "ENA|AERA01010885|AERA01010885.1",
+      "novelty_percentage": 50.85,
+      "confidence": 0.734,
+      "length": 5609,
+      "gc_content": 56.34
+    },
+    {
+      "seq_id": "ENA|AERA01011034|AERA01011034.1",
+      "novelty_percentage": 61.73,
+      "confidence": 0.835,
+      "length": 22555,
+      "gc_content": 49.39
+    },
+    {
+      "seq_id": "ENA|AERA01011059|AERA01011059.1",
+      "novelty_percentage": 56.63,
+      "confidence": 0.765,
+      "length": 10887,
+      "gc_content": 57.22
+    },
+    {
+      "seq_id": "ENA|AERA01011112|AERA01011112.1",
+      "novelty_percentage": 56.45,
+      "confidence": 0.797,
+      "length": 16087,
+      "gc_content": 56.15
+    },
+    {
+      "seq_id": "ENA|AERA01011203|AERA01011203.1",
+      "novelty_percentage": 47.52,
+      "confidence": 0.738,
+      "length": 6318,
+      "gc_content": 59.99
+    },
+    {
+      "seq_id": "ENA|AERA01011205|AERA01011205.1",
+      "novelty_percentage": 45.71,
+      "confidence": 0.738,
+      "length": 6376,
+      "gc_content": 58.47
+    },
+    {
+      "seq_id": "ENA|AERA01011268|AERA01011268.1",
+      "novelty_percentage": 45.26,
+      "confidence": 0.731,
+      "length": 5144,
+      "gc_content": 58.71
+    },
+    {
+      "seq_id": "ENA|AERA01011289|AERA01011289.1",
+      "novelty_percentage": 50.46,
+      "confidence": 0.809,
+      "length": 18151,
+      "gc_content": 57.32
+    },
+    {
+      "seq_id": "ENA|AERA01011399|AERA01011399.1",
+      "novelty_percentage": 54.77,
+      "confidence": 0.771,
+      "length": 11853,
+      "gc_content": 47.69
+    },
+    {
+      "seq_id": "ENA|AERA01011425|AERA01011425.1",
+      "novelty_percentage": 59.73,
+      "confidence": 0.846,
+      "length": 24413,
+      "gc_content": 50.26
+    },
+    {
+      "seq_id": "ENA|AERA01011438|AERA01011438.1",
+      "novelty_percentage": 49.55,
+      "confidence": 0.732,
+      "length": 5285,
+      "gc_content": 57.67
+    },
+    {
+      "seq_id": "ENA|AERA01011452|AERA01011452.1",
+      "novelty_percentage": 51.26,
+      "confidence": 0.771,
+      "length": 11779,
+      "gc_content": 55.45
+    },
+    {
+      "seq_id": "ENA|AERA01011460|AERA01011460.1",
+      "novelty_percentage": 44.32,
+      "confidence": 0.754,
+      "length": 9062,
+      "gc_content": 51.74
+    },
+    {
+      "seq_id": "ENA|AERA01011575|AERA01011575.1",
+      "novelty_percentage": 44.15,
+      "confidence": 0.746,
+      "length": 7745,
+      "gc_content": 56.04
+    },
+    {
+      "seq_id": "ENA|AERA01011646|AERA01011646.1",
+      "novelty_percentage": 56.23,
+      "confidence": 0.739,
+      "length": 6580,
+      "gc_content": 57.86
+    },
+    {
+      "seq_id": "ENA|AERA01011727|AERA01011727.1",
+      "novelty_percentage": 51.58,
+      "confidence": 0.79,
+      "length": 14944,
+      "gc_content": 50.21
+    },
+    {
+      "seq_id": "ENA|AERA01011775|AERA01011775.1",
+      "novelty_percentage": 55.21,
+      "confidence": 0.745,
+      "length": 7502,
+      "gc_content": 49.64
+    },
+    {
+      "seq_id": "ENA|AERA01011822|AERA01011822.1",
+      "novelty_percentage": 47.55,
+      "confidence": 0.757,
+      "length": 9481,
+      "gc_content": 56.52
+    },
+    {
+      "seq_id": "ENA|AERA01011829|AERA01011829.1",
+      "novelty_percentage": 44.79,
+      "confidence": 0.751,
+      "length": 8446,
+      "gc_content": 57.1
+    },
+    {
+      "seq_id": "ENA|AERA01011998|AERA01011998.1",
+      "novelty_percentage": 52.21,
+      "confidence": 0.732,
+      "length": 5405,
+      "gc_content": 59.13
+    },
+    {
+      "seq_id": "ENA|AERA01012064|AERA01012064.1",
+      "novelty_percentage": 46.18,
+      "confidence": 0.737,
+      "length": 6198,
+      "gc_content": 59.57
+    },
+    {
+      "seq_id": "ENA|AERA01012174|AERA01012174.1",
+      "novelty_percentage": 57.36,
+      "confidence": 0.838,
+      "length": 23067,
+      "gc_content": 47.96
+    },
+    {
+      "seq_id": "ENA|AERA01012218|AERA01012218.1",
+      "novelty_percentage": 52.58,
+      "confidence": 0.804,
+      "length": 17312,
+      "gc_content": 56.75
+    },
+    {
+      "seq_id": "ENA|AERA01012297|AERA01012297.1",
+      "novelty_percentage": 48.81,
+      "confidence": 0.746,
+      "length": 7689,
+      "gc_content": 56.87
+    },
+    {
+      "seq_id": "ENA|AERA01012315|AERA01012315.1",
+      "novelty_percentage": 52.51,
+      "confidence": 0.843,
+      "length": 23890,
+      "gc_content": 56.54
+    },
+    {
+      "seq_id": "ENA|AERA01012680|AERA01012680.1",
+      "novelty_percentage": 57.88,
+      "confidence": 0.752,
+      "length": 8727,
+      "gc_content": 56.12
+    },
+    {
+      "seq_id": "ENA|AERA01012737|AERA01012737.1",
+      "novelty_percentage": 47.03,
+      "confidence": 0.737,
+      "length": 6131,
+      "gc_content": 57.02
+    },
+    {
+      "seq_id": "ENA|AERA01012781|AERA01012781.1",
+      "novelty_percentage": 49.84,
+      "confidence": 0.733,
+      "length": 5484,
+      "gc_content": 38.27
+    },
+    {
+      "seq_id": "ENA|AERA01013209|AERA01013209.1",
+      "novelty_percentage": 63.84,
+      "confidence": 0.979,
+      "length": 46525,
+      "gc_content": 46.56
+    },
+    {
+      "seq_id": "ENA|AERA01013336|AERA01013336.1",
+      "novelty_percentage": 54.16,
+      "confidence": 0.73,
+      "length": 5012,
+      "gc_content": 52.13
+    },
+    {
+      "seq_id": "ENA|AERA01013359|AERA01013359.1",
+      "novelty_percentage": 48.56,
+      "confidence": 0.747,
+      "length": 7906,
+      "gc_content": 45.67
+    },
+    {
+      "seq_id": "ENA|AERA01013481|AERA01013481.1",
+      "novelty_percentage": 48.08,
+      "confidence": 0.765,
+      "length": 10845,
+      "gc_content": 57.46
+    },
+    {
+      "seq_id": "ENA|AERA01013709|AERA01013709.1",
+      "novelty_percentage": 51.77,
+      "confidence": 0.752,
+      "length": 8685,
+      "gc_content": 55.69
+    },
+    {
+      "seq_id": "ENA|AERA01013763|AERA01013763.1",
+      "novelty_percentage": 53.4,
+      "confidence": 0.817,
+      "length": 19467,
+      "gc_content": 48.82
+    },
+    {
+      "seq_id": "ENA|AERA01013766|AERA01013766.1",
+      "novelty_percentage": 43.71,
+      "confidence": 0.736,
+      "length": 6064,
+      "gc_content": 54.5
+    },
+    {
+      "seq_id": "ENA|AERA01013793|AERA01013793.1",
+      "novelty_percentage": 50.61,
+      "confidence": 0.74,
+      "length": 6734,
+      "gc_content": 55.44
+    },
+    {
+      "seq_id": "ENA|AERA01014015|AERA01014015.1",
+      "novelty_percentage": 54.4,
+      "confidence": 0.762,
+      "length": 10390,
+      "gc_content": 56.86
+    },
+    {
+      "seq_id": "ENA|AERA01014027|AERA01014027.1",
+      "novelty_percentage": 48.54,
+      "confidence": 0.75,
+      "length": 8334,
+      "gc_content": 58.36
+    },
+    {
+      "seq_id": "ENA|AERA01014109|AERA01014109.1",
+      "novelty_percentage": 44.81,
+      "confidence": 0.764,
+      "length": 10608,
+      "gc_content": 52.48
+    },
+    {
+      "seq_id": "ENA|AERA01014129|AERA01014129.1",
+      "novelty_percentage": 50.1,
+      "confidence": 0.735,
+      "length": 5890,
+      "gc_content": 58.54
+    },
+    {
+      "seq_id": "ENA|AERA01014295|AERA01014295.1",
+      "novelty_percentage": 50.23,
+      "confidence": 0.748,
+      "length": 7944,
+      "gc_content": 57.93
+    },
+    {
+      "seq_id": "ENA|AERA01014527|AERA01014527.1",
+      "novelty_percentage": 53.1,
+      "confidence": 0.739,
+      "length": 6503,
+      "gc_content": 56.22
+    },
+    {
+      "seq_id": "ENA|AERA01014649|AERA01014649.1",
+      "novelty_percentage": 56.91,
+      "confidence": 0.899,
+      "length": 33239,
+      "gc_content": 50.67
+    },
+    {
+      "seq_id": "ENA|AERA01014747|AERA01014747.1",
+      "novelty_percentage": 46.88,
+      "confidence": 0.735,
+      "length": 5840,
+      "gc_content": 57.17
+    },
+    {
+      "seq_id": "ENA|AERA01014782|AERA01014782.1",
+      "novelty_percentage": 50.11,
+      "confidence": 0.735,
+      "length": 5752,
+      "gc_content": 51.03
+    },
+    {
+      "seq_id": "ENA|AERA01015545|AERA01015545.1",
+      "novelty_percentage": 70.46,
+      "confidence": 0.979,
+      "length": 46511,
+      "gc_content": 50.18
+    },
+    {
+      "seq_id": "ENA|AERA01015758|AERA01015758.1",
+      "novelty_percentage": 52.64,
+      "confidence": 0.738,
+      "length": 6315,
+      "gc_content": 59.48
+    },
+    {
+      "seq_id": "ENA|AERA01016000|AERA01016000.1",
+      "novelty_percentage": 54.54,
+      "confidence": 0.805,
+      "length": 17551,
+      "gc_content": 50.86
+    },
+    {
+      "seq_id": "ENA|AERA01016125|AERA01016125.1",
+      "novelty_percentage": 56.33,
+      "confidence": 0.772,
+      "length": 11939,
+      "gc_content": 44.84
+    },
+    {
+      "seq_id": "ENA|AERA01016219|AERA01016219.1",
+      "novelty_percentage": 58.61,
+      "confidence": 0.746,
+      "length": 7692,
+      "gc_content": 54.19
+    },
+    {
+      "seq_id": "ENA|AERA01016331|AERA01016331.1",
+      "novelty_percentage": 55.72,
+      "confidence": 0.748,
+      "length": 8003,
+      "gc_content": 57.48
+    },
+    {
+      "seq_id": "ENA|AERA01016733|AERA01016733.1",
+      "novelty_percentage": 55.01,
+      "confidence": 0.768,
+      "length": 11360,
+      "gc_content": 55.96
+    },
+    {
+      "seq_id": "ENA|AERA01016790|AERA01016790.1",
+      "novelty_percentage": 51.23,
+      "confidence": 0.753,
+      "length": 8916,
+      "gc_content": 55.71
+    },
+    {
+      "seq_id": "ENA|AERA01016832|AERA01016832.1",
+      "novelty_percentage": 56.44,
+      "confidence": 0.741,
+      "length": 6910,
+      "gc_content": 56.71
+    },
+    {
+      "seq_id": "ENA|AERA01016895|AERA01016895.1",
+      "novelty_percentage": 47.46,
+      "confidence": 0.832,
+      "length": 22082,
+      "gc_content": 49.84
+    },
+    {
+      "seq_id": "ENA|AERA01016912|AERA01016912.1",
+      "novelty_percentage": 56.08,
+      "confidence": 0.825,
+      "length": 20811,
+      "gc_content": 49.99
+    },
+    {
+      "seq_id": "ENA|AERA01016939|AERA01016939.1",
+      "novelty_percentage": 50.17,
+      "confidence": 0.79,
+      "length": 15010,
+      "gc_content": 50.99
+    },
+    {
+      "seq_id": "ENA|AERA01016955|AERA01016955.1",
+      "novelty_percentage": 45.27,
+      "confidence": 0.745,
+      "length": 7534,
+      "gc_content": 57.66
+    },
+    {
+      "seq_id": "ENA|AERA01016979|AERA01016979.1",
+      "novelty_percentage": 56.14,
+      "confidence": 0.782,
+      "length": 13678,
+      "gc_content": 57.38
+    },
+    {
+      "seq_id": "ENA|AERA01017234|AERA01017234.1",
+      "novelty_percentage": 45.55,
+      "confidence": 0.735,
+      "length": 5809,
+      "gc_content": 55.84
+    },
+    {
+      "seq_id": "ENA|AERA01017244|AERA01017244.1",
+      "novelty_percentage": 54.82,
+      "confidence": 0.763,
+      "length": 10452,
+      "gc_content": 55.91
+    },
+    {
+      "seq_id": "ENA|AERA01017279|AERA01017279.1",
+      "novelty_percentage": 49.1,
+      "confidence": 0.732,
+      "length": 5382,
+      "gc_content": 47.1
+    },
+    {
+      "seq_id": "ENA|AERA01017589|AERA01017589.1",
+      "novelty_percentage": 56.08,
+      "confidence": 0.775,
+      "length": 12559,
+      "gc_content": 59.77
+    },
+    {
+      "seq_id": "ENA|AERA01017651|AERA01017651.1",
+      "novelty_percentage": 48.83,
+      "confidence": 0.779,
+      "length": 13193,
+      "gc_content": 56.8
+    },
+    {
+      "seq_id": "ENA|AERA01017736|AERA01017736.1",
+      "novelty_percentage": 49.93,
+      "confidence": 0.78,
+      "length": 13324,
+      "gc_content": 49.74
+    },
+    {
+      "seq_id": "ENA|AERA01017815|AERA01017815.1",
+      "novelty_percentage": 57.56,
+      "confidence": 0.78,
+      "length": 13317,
+      "gc_content": 57.73
+    },
+    {
+      "seq_id": "ENA|AERA01018028|AERA01018028.1",
+      "novelty_percentage": 46.28,
+      "confidence": 0.738,
+      "length": 6386,
+      "gc_content": 50.55
+    },
+    {
+      "seq_id": "ENA|AERA01018118|AERA01018118.1",
+      "novelty_percentage": 55.1,
+      "confidence": 0.746,
+      "length": 7714,
+      "gc_content": 56.59
+    },
+    {
+      "seq_id": "ENA|AERA01018139|AERA01018139.1",
+      "novelty_percentage": 47.83,
+      "confidence": 0.755,
+      "length": 9221,
+      "gc_content": 49.29
+    },
+    {
+      "seq_id": "ENA|AERA01018249|AERA01018249.1",
+      "novelty_percentage": 46.9,
+      "confidence": 0.733,
+      "length": 5511,
+      "gc_content": 56.36
+    },
+    {
+      "seq_id": "ENA|AERA01018282|AERA01018282.1",
+      "novelty_percentage": 46.17,
+      "confidence": 0.777,
+      "length": 12823,
+      "gc_content": 48.44
+    },
+    {
+      "seq_id": "ENA|AERA01018297|AERA01018297.1",
+      "novelty_percentage": 52.64,
+      "confidence": 0.836,
+      "length": 22748,
+      "gc_content": 49.66
+    },
+    {
+      "seq_id": "ENA|AERA01018319|AERA01018319.1",
+      "novelty_percentage": 40.98,
+      "confidence": 0.731,
+      "length": 5200,
+      "gc_content": 47.85
+    },
+    {
+      "seq_id": "ENA|AERA01018324|AERA01018324.1",
+      "novelty_percentage": 48.71,
+      "confidence": 0.777,
+      "length": 12800,
+      "gc_content": 50.75
+    },
+    {
+      "seq_id": "ENA|AERA01018330|AERA01018330.1",
+      "novelty_percentage": 55.9,
+      "confidence": 0.747,
+      "length": 7913,
+      "gc_content": 47.16
+    },
+    {
+      "seq_id": "ENA|AERA01018343|AERA01018343.1",
+      "novelty_percentage": 56.05,
+      "confidence": 0.787,
+      "length": 14451,
+      "gc_content": 49.13
+    },
+    {
+      "seq_id": "ENA|AERA01018344|AERA01018344.1",
+      "novelty_percentage": 59.0,
+      "confidence": 0.791,
+      "length": 15143,
+      "gc_content": 50.14
+    },
+    {
+      "seq_id": "ENA|AERA01018347|AERA01018347.1",
+      "novelty_percentage": 48.55,
+      "confidence": 0.75,
+      "length": 8391,
+      "gc_content": 48.48
+    },
+    {
+      "seq_id": "ENA|AERA01018348|AERA01018348.1",
+      "novelty_percentage": 52.78,
+      "confidence": 0.753,
+      "length": 8817,
+      "gc_content": 50.29
+    },
+    {
+      "seq_id": "ENA|AERA01018453|AERA01018453.1",
+      "novelty_percentage": 49.21,
+      "confidence": 0.787,
+      "length": 14421,
+      "gc_content": 49.65
+    },
+    {
+      "seq_id": "ENA|AERA01018846|AERA01018846.1",
+      "novelty_percentage": 62.92,
+      "confidence": 0.851,
+      "length": 25098,
+      "gc_content": 50.67
+    },
+    {
+      "seq_id": "ENA|AERA01018914|AERA01018914.1",
+      "novelty_percentage": 55.43,
+      "confidence": 0.779,
+      "length": 13182,
+      "gc_content": 50.77
+    },
+    {
+      "seq_id": "ENA|AERA01018934|AERA01018934.1",
+      "novelty_percentage": 42.84,
+      "confidence": 0.748,
+      "length": 8080,
+      "gc_content": 29.65
+    },
+    {
+      "seq_id": "ENA|AERA01018962|AERA01018962.1",
+      "novelty_percentage": 46.52,
+      "confidence": 0.753,
+      "length": 8892,
+      "gc_content": 48.3
+    },
+    {
+      "seq_id": "ENA|AERA01018983|AERA01018983.1",
+      "novelty_percentage": 50.37,
+      "confidence": 0.851,
+      "length": 25084,
+      "gc_content": 50.51
+    },
+    {
+      "seq_id": "ENA|AERA01019113|AERA01019113.1",
+      "novelty_percentage": 59.23,
+      "confidence": 0.85,
+      "length": 25069,
+      "gc_content": 49.89
+    },
+    {
+      "seq_id": "ENA|AERA01019228|AERA01019228.1",
+      "novelty_percentage": 37.66,
+      "confidence": 0.735,
+      "length": 5787,
+      "gc_content": 37.96
+    },
+    {
+      "seq_id": "ENA|AERA01019453|AERA01019453.1",
+      "novelty_percentage": 59.87,
+      "confidence": 0.817,
+      "length": 19553,
+      "gc_content": 47.74
+    },
+    {
+      "seq_id": "ENA|AERA01019459|AERA01019459.1",
+      "novelty_percentage": 57.09,
+      "confidence": 0.779,
+      "length": 13230,
+      "gc_content": 46.24
+    },
+    {
+      "seq_id": "ENA|AERA01019484|AERA01019484.1",
+      "novelty_percentage": 55.51,
+      "confidence": 0.739,
+      "length": 6432,
+      "gc_content": 50.82
+    },
+    {
+      "seq_id": "ENA|AERA01019485|AERA01019485.1",
+      "novelty_percentage": 48.9,
+      "confidence": 0.831,
+      "length": 21879,
+      "gc_content": 51.21
+    },
+    {
+      "seq_id": "ENA|AERA01019494|AERA01019494.1",
+      "novelty_percentage": 49.28,
+      "confidence": 0.823,
+      "length": 20547,
+      "gc_content": 49.69
+    },
+    {
+      "seq_id": "ENA|AERA01019539|AERA01019539.1",
+      "novelty_percentage": 48.51,
+      "confidence": 0.735,
+      "length": 5878,
+      "gc_content": 38.75
+    },
+    {
+      "seq_id": "ENA|AERA01019542|AERA01019542.1",
+      "novelty_percentage": 53.5,
+      "confidence": 0.739,
+      "length": 6564,
+      "gc_content": 49.33
+    },
+    {
+      "seq_id": "ENA|AERA01019549|AERA01019549.1",
+      "novelty_percentage": 48.41,
+      "confidence": 0.759,
+      "length": 9866,
+      "gc_content": 51.81
+    },
+    {
+      "seq_id": "ENA|AERA01019612|AERA01019612.1",
+      "novelty_percentage": 51.23,
+      "confidence": 0.737,
+      "length": 6148,
+      "gc_content": 52.13
+    },
+    {
+      "seq_id": "ENA|AERA01019648|AERA01019648.1",
+      "novelty_percentage": 43.29,
+      "confidence": 0.733,
+      "length": 5446,
+      "gc_content": 50.35
+    },
+    {
+      "seq_id": "ENA|AERA01019870|AERA01019870.1",
+      "novelty_percentage": 54.3,
+      "confidence": 0.788,
+      "length": 14655,
+      "gc_content": 56.23
+    },
+    {
+      "seq_id": "ENA|AERA01019957|AERA01019957.1",
+      "novelty_percentage": 57.86,
+      "confidence": 0.78,
+      "length": 13386,
+      "gc_content": 46.8
+    },
+    {
+      "seq_id": "ENA|AERA01019964|AERA01019964.1",
+      "novelty_percentage": 44.82,
+      "confidence": 0.737,
+      "length": 6220,
+      "gc_content": 46.99
+    },
+    {
+      "seq_id": "ENA|AERA01019973|AERA01019973.1",
+      "novelty_percentage": 50.63,
+      "confidence": 0.761,
+      "length": 10146,
+      "gc_content": 47.63
+    },
+    {
+      "seq_id": "ENA|AERA01020000|AERA01020000.1",
+      "novelty_percentage": 56.27,
+      "confidence": 0.774,
+      "length": 12364,
+      "gc_content": 50.06
+    },
+    {
+      "seq_id": "ENA|AERA01020052|AERA01020052.1",
+      "novelty_percentage": 66.76,
+      "confidence": 0.934,
+      "length": 38999,
+      "gc_content": 50.94
+    },
+    {
+      "seq_id": "ENA|AERA01020180|AERA01020180.1",
+      "novelty_percentage": 51.97,
+      "confidence": 0.753,
+      "length": 8788,
+      "gc_content": 45.68
+    },
+    {
+      "seq_id": "ENA|AERA01020182|AERA01020182.1",
+      "novelty_percentage": 48.9,
+      "confidence": 0.794,
+      "length": 15604,
+      "gc_content": 49.66
+    },
+    {
+      "seq_id": "ENA|AERA01020187|AERA01020187.1",
+      "novelty_percentage": 56.0,
+      "confidence": 0.737,
+      "length": 6193,
+      "gc_content": 49.72
+    },
+    {
+      "seq_id": "ENA|AERA01020265|AERA01020265.1",
+      "novelty_percentage": 56.74,
+      "confidence": 0.734,
+      "length": 5606,
+      "gc_content": 60.06
+    },
+    {
+      "seq_id": "ENA|AERA01020445|AERA01020445.1",
+      "novelty_percentage": 54.28,
+      "confidence": 0.736,
+      "length": 6069,
+      "gc_content": 50.67
+    },
+    {
+      "seq_id": "ENA|AERA01020504|AERA01020504.1",
+      "novelty_percentage": 45.22,
+      "confidence": 0.746,
+      "length": 7703,
+      "gc_content": 42.05
+    },
+    {
+      "seq_id": "ENA|AERA01020525|AERA01020525.1",
+      "novelty_percentage": 65.6,
+      "confidence": 0.926,
+      "length": 37746,
+      "gc_content": 50.72
+    },
+    {
+      "seq_id": "ENA|AERA01020547|AERA01020547.1",
+      "novelty_percentage": 51.74,
+      "confidence": 0.738,
+      "length": 6268,
+      "gc_content": 39.76
+    },
+    {
+      "seq_id": "ENA|AERA01020659|AERA01020659.1",
+      "novelty_percentage": 41.94,
+      "confidence": 0.738,
+      "length": 6348,
+      "gc_content": 49.78
+    },
+    {
+      "seq_id": "ENA|AERA01020660|AERA01020660.1",
+      "novelty_percentage": 51.91,
+      "confidence": 0.734,
+      "length": 5629,
+      "gc_content": 48.04
+    },
+    {
+      "seq_id": "ENA|AERA01020719|AERA01020719.1",
+      "novelty_percentage": 46.07,
+      "confidence": 0.752,
+      "length": 8648,
+      "gc_content": 57.33
+    },
+    {
+      "seq_id": "ENA|AERA01021080|AERA01021080.1",
+      "novelty_percentage": 41.71,
+      "confidence": 0.735,
+      "length": 5883,
+      "gc_content": 50.65
+    },
+    {
+      "seq_id": "ENA|AERA01021124|AERA01021124.1",
+      "novelty_percentage": 57.17,
+      "confidence": 0.735,
+      "length": 5823,
+      "gc_content": 50.7
+    },
+    {
+      "seq_id": "ENA|AERA01021385|AERA01021385.1",
+      "novelty_percentage": 58.87,
+      "confidence": 0.788,
+      "length": 14682,
+      "gc_content": 51.06
+    },
+    {
+      "seq_id": "ENA|AERA01021408|AERA01021408.1",
+      "novelty_percentage": 44.46,
+      "confidence": 0.74,
+      "length": 6714,
+      "gc_content": 51.12
+    },
+    {
+      "seq_id": "ENA|AERA01021457|AERA01021457.1",
+      "novelty_percentage": 52.1,
+      "confidence": 0.771,
+      "length": 11791,
+      "gc_content": 48.27
+    },
+    {
+      "seq_id": "ENA|AERA01021503|AERA01021503.1",
+      "novelty_percentage": 50.82,
+      "confidence": 0.737,
+      "length": 6129,
+      "gc_content": 43.71
+    },
+    {
+      "seq_id": "ENA|AERA01021528|AERA01021528.1",
+      "novelty_percentage": 45.78,
+      "confidence": 0.777,
+      "length": 12814,
+      "gc_content": 32.27
+    },
+    {
+      "seq_id": "ENA|AERA01021665|AERA01021665.1",
+      "novelty_percentage": 50.39,
+      "confidence": 0.734,
+      "length": 5743,
+      "gc_content": 56.33
+    },
+    {
+      "seq_id": "ENA|AERA01021927|AERA01021927.1",
+      "novelty_percentage": 55.0,
+      "confidence": 0.756,
+      "length": 9267,
+      "gc_content": 47.62
+    },
+    {
+      "seq_id": "ENA|AERA01021928|AERA01021928.1",
+      "novelty_percentage": 51.69,
+      "confidence": 0.893,
+      "length": 32216,
+      "gc_content": 49.26
+    },
+    {
+      "seq_id": "ENA|AERA01021954|AERA01021954.1",
+      "novelty_percentage": 54.92,
+      "confidence": 0.83,
+      "length": 21607,
+      "gc_content": 50.21
+    },
+    {
+      "seq_id": "ENA|AERA01021970|AERA01021970.1",
+      "novelty_percentage": 56.11,
+      "confidence": 0.746,
+      "length": 7662,
+      "gc_content": 50.18
+    },
+    {
+      "seq_id": "ENA|AERA01021972|AERA01021972.1",
+      "novelty_percentage": 53.43,
+      "confidence": 0.766,
+      "length": 11040,
+      "gc_content": 47.12
+    },
+    {
+      "seq_id": "ENA|AERA01022001|AERA01022001.1",
+      "novelty_percentage": 47.02,
+      "confidence": 0.735,
+      "length": 5888,
+      "gc_content": 57.78
+    },
+    {
+      "seq_id": "ENA|AERA01022117|AERA01022117.1",
+      "novelty_percentage": 44.35,
+      "confidence": 0.734,
+      "length": 5709,
+      "gc_content": 49.5
+    },
+    {
+      "seq_id": "ENA|AERA01022209|AERA01022209.1",
+      "novelty_percentage": 62.25,
+      "confidence": 0.964,
+      "length": 43960,
+      "gc_content": 49.88
+    },
+    {
+      "seq_id": "ENA|AERA01022239|AERA01022239.1",
+      "novelty_percentage": 48.47,
+      "confidence": 0.755,
+      "length": 9152,
+      "gc_content": 57.39
+    },
+    {
+      "seq_id": "ENA|AERA01022262|AERA01022262.1",
+      "novelty_percentage": 53.53,
+      "confidence": 0.758,
+      "length": 9727,
+      "gc_content": 61.91
+    },
+    {
+      "seq_id": "ENA|AERA01022320|AERA01022320.1",
+      "novelty_percentage": 57.72,
+      "confidence": 0.782,
+      "length": 13701,
+      "gc_content": 58.84
+    },
+    {
+      "seq_id": "ENA|AERA01022420|AERA01022420.1",
+      "novelty_percentage": 47.79,
+      "confidence": 0.843,
+      "length": 23823,
+      "gc_content": 47.59
+    },
+    {
+      "seq_id": "ENA|AERA01022572|AERA01022572.1",
+      "novelty_percentage": 57.38,
+      "confidence": 0.743,
+      "length": 7223,
+      "gc_content": 50.81
+    },
+    {
+      "seq_id": "ENA|AERA01022777|AERA01022777.1",
+      "novelty_percentage": 52.15,
+      "confidence": 0.739,
+      "length": 6463,
+      "gc_content": 58.64
+    },
+    {
+      "seq_id": "ENA|AERA01022886|AERA01022886.1",
+      "novelty_percentage": 56.97,
+      "confidence": 0.901,
+      "length": 33530,
+      "gc_content": 33.62
+    },
+    {
+      "seq_id": "ENA|AERA01022941|AERA01022941.1",
+      "novelty_percentage": 49.08,
+      "confidence": 0.855,
+      "length": 25803,
+      "gc_content": 50.09
+    },
+    {
+      "seq_id": "ENA|AERA01022997|AERA01022997.1",
+      "novelty_percentage": 61.16,
+      "confidence": 0.766,
+      "length": 10986,
+      "gc_content": 57.25
+    },
+    {
+      "seq_id": "ENA|AERA01023045|AERA01023045.1",
+      "novelty_percentage": 50.26,
+      "confidence": 0.833,
+      "length": 22138,
+      "gc_content": 49.98
+    },
+    {
+      "seq_id": "ENA|AERA01023133|AERA01023133.1",
+      "novelty_percentage": 52.87,
+      "confidence": 0.741,
+      "length": 6793,
+      "gc_content": 47.77
+    },
+    {
+      "seq_id": "ENA|AERA01023195|AERA01023195.1",
+      "novelty_percentage": 46.51,
+      "confidence": 0.74,
+      "length": 6625,
+      "gc_content": 48.74
+    },
+    {
+      "seq_id": "ENA|AERA01023263|AERA01023263.1",
+      "novelty_percentage": 46.0,
+      "confidence": 0.797,
+      "length": 16189,
+      "gc_content": 50.95
+    },
+    {
+      "seq_id": "ENA|AERA01023316|AERA01023316.1",
+      "novelty_percentage": 50.63,
+      "confidence": 0.784,
+      "length": 13972,
+      "gc_content": 49.26
+    },
+    {
+      "seq_id": "ENA|AERA01023321|AERA01023321.1",
+      "novelty_percentage": 59.89,
+      "confidence": 0.731,
+      "length": 5148,
+      "gc_content": 56.93
+    },
+    {
+      "seq_id": "ENA|AERA01023610|AERA01023610.1",
+      "novelty_percentage": 44.79,
+      "confidence": 0.755,
+      "length": 9186,
+      "gc_content": 55.88
+    },
+    {
+      "seq_id": "ENA|AERA01023615|AERA01023615.1",
+      "novelty_percentage": 65.24,
+      "confidence": 0.944,
+      "length": 40656,
+      "gc_content": 44.27
+    },
+    {
+      "seq_id": "ENA|AERA01023795|AERA01023795.1",
+      "novelty_percentage": 48.1,
+      "confidence": 0.735,
+      "length": 5876,
+      "gc_content": 56.96
+    },
+    {
+      "seq_id": "ENA|AERA01023906|AERA01023906.1",
+      "novelty_percentage": 55.42,
+      "confidence": 0.819,
+      "length": 19809,
+      "gc_content": 49.49
+    },
+    {
+      "seq_id": "ENA|AERA01023976|AERA01023976.1",
+      "novelty_percentage": 57.35,
+      "confidence": 0.772,
+      "length": 12016,
+      "gc_content": 51.82
+    },
+    {
+      "seq_id": "ENA|AERA01024062|AERA01024062.1",
+      "novelty_percentage": 65.27,
+      "confidence": 0.95,
+      "length": 41733,
+      "gc_content": 49.65
+    },
+    {
+      "seq_id": "ENA|AERA01024063|AERA01024063.1",
+      "novelty_percentage": 70.57,
+      "confidence": 1.0,
+      "length": 85801,
+      "gc_content": 46.05
+    },
+    {
+      "seq_id": "ENA|AERA01024116|AERA01024116.1",
+      "novelty_percentage": 56.13,
+      "confidence": 0.742,
+      "length": 6997,
+      "gc_content": 49.05
+    },
+    {
+      "seq_id": "ENA|AERA01024170|AERA01024170.1",
+      "novelty_percentage": 57.64,
+      "confidence": 0.761,
+      "length": 10173,
+      "gc_content": 50.62
+    },
+    {
+      "seq_id": "ENA|AERA01024184|AERA01024184.1",
+      "novelty_percentage": 63.82,
+      "confidence": 1.0,
+      "length": 51728,
+      "gc_content": 48.75
+    },
+    {
+      "seq_id": "ENA|AERA01024260|AERA01024260.1",
+      "novelty_percentage": 55.13,
+      "confidence": 0.742,
+      "length": 7081,
+      "gc_content": 59.53
+    },
+    {
+      "seq_id": "ENA|AERA01024385|AERA01024385.1",
+      "novelty_percentage": 57.87,
+      "confidence": 0.87,
+      "length": 28304,
+      "gc_content": 55.75
+    },
+    {
+      "seq_id": "ENA|AERA01024570|AERA01024570.1",
+      "novelty_percentage": 47.89,
+      "confidence": 0.731,
+      "length": 5206,
+      "gc_content": 30.5
+    },
+    {
+      "seq_id": "ENA|AERA01024719|AERA01024719.1",
+      "novelty_percentage": 54.96,
+      "confidence": 0.763,
+      "length": 10486,
+      "gc_content": 50.49
+    },
+    {
+      "seq_id": "ENA|AERA01024853|AERA01024853.1",
+      "novelty_percentage": 43.65,
+      "confidence": 0.734,
+      "length": 5656,
+      "gc_content": 47.68
+    },
+    {
+      "seq_id": "ENA|AERA01024921|AERA01024921.1",
+      "novelty_percentage": 57.34,
+      "confidence": 0.735,
+      "length": 5878,
+      "gc_content": 50.77
+    },
+    {
+      "seq_id": "ENA|AERA01024935|AERA01024935.1",
+      "novelty_percentage": 47.63,
+      "confidence": 0.739,
+      "length": 6443,
+      "gc_content": 56.5
+    },
+    {
+      "seq_id": "ENA|AERA01024940|AERA01024940.1",
+      "novelty_percentage": 57.04,
+      "confidence": 0.778,
+      "length": 12996,
+      "gc_content": 50.21
+    },
+    {
+      "seq_id": "ENA|AERA01024957|AERA01024957.1",
+      "novelty_percentage": 51.29,
+      "confidence": 0.784,
+      "length": 14058,
+      "gc_content": 48.46
+    },
+    {
+      "seq_id": "ENA|AERA01024987|AERA01024987.1",
+      "novelty_percentage": 55.24,
+      "confidence": 0.804,
+      "length": 17339,
+      "gc_content": 57.64
+    },
+    {
+      "seq_id": "ENA|AERA01024992|AERA01024992.1",
+      "novelty_percentage": 45.71,
+      "confidence": 0.736,
+      "length": 5940,
+      "gc_content": 50.07
+    },
+    {
+      "seq_id": "ENA|AERA01024994|AERA01024994.1",
+      "novelty_percentage": 51.89,
+      "confidence": 0.747,
+      "length": 7781,
+      "gc_content": 48.09
+    },
+    {
+      "seq_id": "ENA|AERA01025101|AERA01025101.1",
+      "novelty_percentage": 49.49,
+      "confidence": 0.731,
+      "length": 5117,
+      "gc_content": 55.4
+    },
+    {
+      "seq_id": "ENA|AERA01025259|AERA01025259.1",
+      "novelty_percentage": 43.68,
+      "confidence": 0.735,
+      "length": 5829,
+      "gc_content": 48.84
+    },
+    {
+      "seq_id": "ENA|AERA01025263|AERA01025263.1",
+      "novelty_percentage": 47.21,
+      "confidence": 0.738,
+      "length": 6415,
+      "gc_content": 33.22
+    },
+    {
+      "seq_id": "ENA|AERA01025405|AERA01025405.1",
+      "novelty_percentage": 44.9,
+      "confidence": 0.775,
+      "length": 12503,
+      "gc_content": 46.45
+    },
+    {
+      "seq_id": "ENA|AERA01025428|AERA01025428.1",
+      "novelty_percentage": 51.79,
+      "confidence": 0.742,
+      "length": 7078,
+      "gc_content": 56.61
+    },
+    {
+      "seq_id": "ENA|AERA01025517|AERA01025517.1",
+      "novelty_percentage": 58.4,
+      "confidence": 0.811,
+      "length": 18519,
+      "gc_content": 50.67
+    },
+    {
+      "seq_id": "ENA|AERA01025564|AERA01025564.1",
+      "novelty_percentage": 57.17,
+      "confidence": 0.75,
+      "length": 8332,
+      "gc_content": 56.17
+    },
+    {
+      "seq_id": "ENA|AERA01025610|AERA01025610.1",
+      "novelty_percentage": 54.9,
+      "confidence": 0.769,
+      "length": 11570,
+      "gc_content": 49.81
+    },
+    {
+      "seq_id": "ENA|AERA01025620|AERA01025620.1",
+      "novelty_percentage": 58.66,
+      "confidence": 0.826,
+      "length": 21061,
+      "gc_content": 50.93
+    },
+    {
+      "seq_id": "ENA|AERA01025886|AERA01025886.1",
+      "novelty_percentage": 53.84,
+      "confidence": 0.739,
+      "length": 6530,
+      "gc_content": 58.16
+    },
+    {
+      "seq_id": "ENA|AERA01025929|AERA01025929.1",
+      "novelty_percentage": 52.5,
+      "confidence": 0.739,
+      "length": 6546,
+      "gc_content": 59.5
+    },
+    {
+      "seq_id": "ENA|AERA01026374|AERA01026374.1",
+      "novelty_percentage": 51.68,
+      "confidence": 0.733,
+      "length": 5524,
+      "gc_content": 57.1
+    },
+    {
+      "seq_id": "ENA|AERA01026412|AERA01026412.1",
+      "novelty_percentage": 45.28,
+      "confidence": 0.755,
+      "length": 9248,
+      "gc_content": 50.92
+    },
+    {
+      "seq_id": "ENA|AERA01026566|AERA01026566.1",
+      "novelty_percentage": 56.45,
+      "confidence": 0.74,
+      "length": 6666,
+      "gc_content": 48.36
+    },
+    {
+      "seq_id": "ENA|AERA01026580|AERA01026580.1",
+      "novelty_percentage": 49.91,
+      "confidence": 0.731,
+      "length": 5155,
+      "gc_content": 57.73
+    },
+    {
+      "seq_id": "ENA|AERA01026641|AERA01026641.1",
+      "novelty_percentage": 43.07,
+      "confidence": 0.752,
+      "length": 8599,
+      "gc_content": 51.31
+    },
+    {
+      "seq_id": "ENA|AERA01026752|AERA01026752.1",
+      "novelty_percentage": 57.08,
+      "confidence": 0.735,
+      "length": 5797,
+      "gc_content": 55.46
+    },
+    {
+      "seq_id": "ENA|AERA01026762|AERA01026762.1",
+      "novelty_percentage": 50.57,
+      "confidence": 0.778,
+      "length": 12999,
+      "gc_content": 52.7
+    },
+    {
+      "seq_id": "ENA|AERA01026994|AERA01026994.1",
+      "novelty_percentage": 48.75,
+      "confidence": 0.79,
+      "length": 14984,
+      "gc_content": 57.8
+    },
+    {
+      "seq_id": "ENA|AERA01027135|AERA01027135.1",
+      "novelty_percentage": 54.77,
+      "confidence": 0.731,
+      "length": 5145,
+      "gc_content": 49.93
+    },
+    {
+      "seq_id": "ENA|AERA01027146|AERA01027146.1",
+      "novelty_percentage": 50.45,
+      "confidence": 0.764,
+      "length": 10596,
+      "gc_content": 49.92
+    },
+    {
+      "seq_id": "ENA|AERA01027178|AERA01027178.1",
+      "novelty_percentage": 50.05,
+      "confidence": 0.736,
+      "length": 6041,
+      "gc_content": 57.44
+    },
+    {
+      "seq_id": "ENA|AERA01027295|AERA01027295.1",
+      "novelty_percentage": 48.85,
+      "confidence": 0.772,
+      "length": 12052,
+      "gc_content": 48.29
+    },
+    {
+      "seq_id": "ENA|AERA01027331|AERA01027331.1",
+      "novelty_percentage": 56.51,
+      "confidence": 0.816,
+      "length": 19368,
+      "gc_content": 47.16
+    },
+    {
+      "seq_id": "ENA|AERA01027413|AERA01027413.1",
+      "novelty_percentage": 56.23,
+      "confidence": 0.754,
+      "length": 9068,
+      "gc_content": 48.81
+    },
+    {
+      "seq_id": "ENA|AERA01027423|AERA01027423.1",
+      "novelty_percentage": 54.54,
+      "confidence": 0.776,
+      "length": 12690,
+      "gc_content": 50.62
+    },
+    {
+      "seq_id": "ENA|AERA01027611|AERA01027611.1",
+      "novelty_percentage": 56.69,
+      "confidence": 0.759,
+      "length": 9811,
+      "gc_content": 50.96
+    },
+    {
+      "seq_id": "ENA|AERA01027623|AERA01027623.1",
+      "novelty_percentage": 49.92,
+      "confidence": 0.74,
+      "length": 6685,
+      "gc_content": 58.1
+    },
+    {
+      "seq_id": "ENA|AERA01027669|AERA01027669.1",
+      "novelty_percentage": 53.94,
+      "confidence": 0.796,
+      "length": 15976,
+      "gc_content": 50.64
+    },
+    {
+      "seq_id": "ENA|AERA01027729|AERA01027729.1",
+      "novelty_percentage": 49.19,
+      "confidence": 0.759,
+      "length": 9791,
+      "gc_content": 30.83
+    },
+    {
+      "seq_id": "ENA|AERA01027839|AERA01027839.1",
+      "novelty_percentage": 45.01,
+      "confidence": 0.733,
+      "length": 5550,
+      "gc_content": 46.76
+    },
+    {
+      "seq_id": "ENA|AERA01027882|AERA01027882.1",
+      "novelty_percentage": 56.06,
+      "confidence": 0.746,
+      "length": 7727,
+      "gc_content": 57.68
+    },
+    {
+      "seq_id": "ENA|AERA01027905|AERA01027905.1",
+      "novelty_percentage": 46.2,
+      "confidence": 0.763,
+      "length": 10573,
+      "gc_content": 50.87
+    },
+    {
+      "seq_id": "ENA|AERA01028023|AERA01028023.1",
+      "novelty_percentage": 43.36,
+      "confidence": 0.747,
+      "length": 7772,
+      "gc_content": 52.64
+    },
+    {
+      "seq_id": "ENA|AERA01028076|AERA01028076.1",
+      "novelty_percentage": 48.83,
+      "confidence": 0.734,
+      "length": 5634,
+      "gc_content": 48.35
+    },
+    {
+      "seq_id": "ENA|AERA01028138|AERA01028138.1",
+      "novelty_percentage": 55.48,
+      "confidence": 0.757,
+      "length": 9542,
+      "gc_content": 56.29
+    },
+    {
+      "seq_id": "ENA|AERA01028162|AERA01028162.1",
+      "novelty_percentage": 46.07,
+      "confidence": 0.731,
+      "length": 5234,
+      "gc_content": 52.08
+    },
+    {
+      "seq_id": "ENA|AERA01028208|AERA01028208.1",
+      "novelty_percentage": 60.25,
+      "confidence": 0.778,
+      "length": 12979,
+      "gc_content": 58.24
+    },
+    {
+      "seq_id": "ENA|AERA01028213|AERA01028213.1",
+      "novelty_percentage": 47.69,
+      "confidence": 0.734,
+      "length": 5617,
+      "gc_content": 57.11
+    },
+    {
+      "seq_id": "ENA|AERA01028216|AERA01028216.1",
+      "novelty_percentage": 42.01,
+      "confidence": 0.737,
+      "length": 6170,
+      "gc_content": 47.21
+    },
+    {
+      "seq_id": "ENA|AERA01028493|AERA01028493.1",
+      "novelty_percentage": 62.32,
+      "confidence": 0.851,
+      "length": 25149,
+      "gc_content": 48.39
+    },
+    {
+      "seq_id": "ENA|AERA01028730|AERA01028730.1",
+      "novelty_percentage": 69.83,
+      "confidence": 0.943,
+      "length": 40473,
+      "gc_content": 50.89
+    },
+    {
+      "seq_id": "ENA|AERA01028769|AERA01028769.1",
+      "novelty_percentage": 59.41,
+      "confidence": 0.744,
+      "length": 7288,
+      "gc_content": 57.79
+    },
+    {
+      "seq_id": "ENA|AERA01028777|AERA01028777.1",
+      "novelty_percentage": 37.46,
+      "confidence": 0.752,
+      "length": 8593,
+      "gc_content": 30.79
+    },
+    {
+      "seq_id": "ENA|AERA01028857|AERA01028857.1",
+      "novelty_percentage": 57.14,
+      "confidence": 0.773,
+      "length": 12210,
+      "gc_content": 49.6
+    },
+    {
+      "seq_id": "ENA|AERA01028938|AERA01028938.1",
+      "novelty_percentage": 51.44,
+      "confidence": 0.766,
+      "length": 10977,
+      "gc_content": 59.52
+    },
+    {
+      "seq_id": "ENA|AERA01028944|AERA01028944.1",
+      "novelty_percentage": 61.99,
+      "confidence": 0.904,
+      "length": 34065,
+      "gc_content": 49.64
+    },
+    {
+      "seq_id": "ENA|AERA01029007|AERA01029007.1",
+      "novelty_percentage": 57.33,
+      "confidence": 0.789,
+      "length": 14818,
+      "gc_content": 50.7
+    },
+    {
+      "seq_id": "ENA|AERA01029011|AERA01029011.1",
+      "novelty_percentage": 58.35,
+      "confidence": 0.788,
+      "length": 14612,
+      "gc_content": 49.89
+    },
+    {
+      "seq_id": "ENA|AERA01029014|AERA01029014.1",
+      "novelty_percentage": 53.72,
+      "confidence": 0.743,
+      "length": 7086,
+      "gc_content": 57.37
+    },
+    {
+      "seq_id": "ENA|AERA01029031|AERA01029031.1",
+      "novelty_percentage": 49.11,
+      "confidence": 0.75,
+      "length": 8397,
+      "gc_content": 56.07
+    },
+    {
+      "seq_id": "ENA|AERA01029158|AERA01029158.1",
+      "novelty_percentage": 49.91,
+      "confidence": 0.758,
+      "length": 9647,
+      "gc_content": 50.58
+    },
+    {
+      "seq_id": "ENA|AERA01029385|AERA01029385.1",
+      "novelty_percentage": 42.13,
+      "confidence": 0.763,
+      "length": 10442,
+      "gc_content": 49.26
+    },
+    {
+      "seq_id": "ENA|AERA01029582|AERA01029582.1",
+      "novelty_percentage": 55.47,
+      "confidence": 0.742,
+      "length": 7074,
+      "gc_content": 55.09
+    },
+    {
+      "seq_id": "ENA|AERA01029645|AERA01029645.1",
+      "novelty_percentage": 65.26,
+      "confidence": 0.903,
+      "length": 33802,
+      "gc_content": 47.02
+    },
+    {
+      "seq_id": "ENA|AERA01029738|AERA01029738.1",
+      "novelty_percentage": 51.51,
+      "confidence": 0.752,
+      "length": 8710,
+      "gc_content": 55.43
+    },
+    {
+      "seq_id": "ENA|AERA01030282|AERA01030282.1",
+      "novelty_percentage": 52.12,
+      "confidence": 0.741,
+      "length": 6765,
+      "gc_content": 62.37
+    },
+    {
+      "seq_id": "ENA|AERA01030309|AERA01030309.1",
+      "novelty_percentage": 55.65,
+      "confidence": 0.743,
+      "length": 7217,
+      "gc_content": 48.57
+    },
+    {
+      "seq_id": "ENA|AERA01030587|AERA01030587.1",
+      "novelty_percentage": 55.84,
+      "confidence": 0.782,
+      "length": 13695,
+      "gc_content": 48.99
+    },
+    {
+      "seq_id": "ENA|AERA01030931|AERA01030931.1",
+      "novelty_percentage": 51.12,
+      "confidence": 0.744,
+      "length": 7366,
+      "gc_content": 45.6
+    },
+    {
+      "seq_id": "ENA|AERA01031143|AERA01031143.1",
+      "novelty_percentage": 54.43,
+      "confidence": 0.745,
+      "length": 7549,
+      "gc_content": 56.23
+    },
+    {
+      "seq_id": "ENA|AERA01031313|AERA01031313.1",
+      "novelty_percentage": 54.48,
+      "confidence": 0.772,
+      "length": 11994,
+      "gc_content": 52.03
+    },
+    {
+      "seq_id": "ENA|AERA01031314|AERA01031314.1",
+      "novelty_percentage": 46.24,
+      "confidence": 0.747,
+      "length": 7792,
+      "gc_content": 52.44
+    },
+    {
+      "seq_id": "ENA|AERA01031360|AERA01031360.1",
+      "novelty_percentage": 57.75,
+      "confidence": 0.87,
+      "length": 28313,
+      "gc_content": 50.86
+    },
+    {
+      "seq_id": "ENA|AERA01031576|AERA01031576.1",
+      "novelty_percentage": 60.89,
+      "confidence": 1.0,
+      "length": 50452,
+      "gc_content": 48.22
+    },
+    {
+      "seq_id": "ENA|AERA01031702|AERA01031702.1",
+      "novelty_percentage": 60.98,
+      "confidence": 0.899,
+      "length": 33140,
+      "gc_content": 50.17
+    },
+    {
+      "seq_id": "ENA|AERA01032211|AERA01032211.1",
+      "novelty_percentage": 49.01,
+      "confidence": 0.767,
+      "length": 11094,
+      "gc_content": 49.52
+    },
+    {
+      "seq_id": "ENA|AERA01033028|AERA01033028.1",
+      "novelty_percentage": 46.54,
+      "confidence": 0.736,
+      "length": 5969,
+      "gc_content": 49.64
+    },
+    {
+      "seq_id": "ENA|AERA01033462|AERA01033462.1",
+      "novelty_percentage": 40.36,
+      "confidence": 0.736,
+      "length": 6057,
+      "gc_content": 45.65
+    },
+    {
+      "seq_id": "ENA|AERA01033475|AERA01033475.1",
+      "novelty_percentage": 44.59,
+      "confidence": 0.764,
+      "length": 10697,
+      "gc_content": 50.74
+    },
+    {
+      "seq_id": "ENA|AERA01033492|AERA01033492.1",
+      "novelty_percentage": 59.08,
+      "confidence": 0.798,
+      "length": 16256,
+      "gc_content": 48.87
+    },
+    {
+      "seq_id": "ENA|AERA01033767|AERA01033767.1",
+      "novelty_percentage": 58.61,
+      "confidence": 0.771,
+      "length": 11872,
+      "gc_content": 58.08
+    },
+    {
+      "seq_id": "ENA|AERA01034437|AERA01034437.1",
+      "novelty_percentage": 53.44,
+      "confidence": 0.743,
+      "length": 7230,
+      "gc_content": 50.93
+    },
+    {
+      "seq_id": "ENA|AERA01034480|AERA01034480.1",
+      "novelty_percentage": 49.54,
+      "confidence": 0.749,
+      "length": 8132,
+      "gc_content": 49.93
+    },
+    {
+      "seq_id": "ENA|AERA01034542|AERA01034542.1",
+      "novelty_percentage": 49.95,
+      "confidence": 0.76,
+      "length": 10052,
+      "gc_content": 44.14
+    },
+    {
+      "seq_id": "ENA|AERA01034581|AERA01034581.1",
+      "novelty_percentage": 59.73,
+      "confidence": 0.787,
+      "length": 14423,
+      "gc_content": 51.47
+    },
+    {
+      "seq_id": "ENA|AERA01034652|AERA01034652.1",
+      "novelty_percentage": 55.58,
+      "confidence": 0.901,
+      "length": 33471,
+      "gc_content": 50.66
+    },
+    {
+      "seq_id": "ENA|AERA01034942|AERA01034942.1",
+      "novelty_percentage": 47.39,
+      "confidence": 0.735,
+      "length": 5834,
+      "gc_content": 50.02
+    },
+    {
+      "seq_id": "ENA|AERA01034962|AERA01034962.1",
+      "novelty_percentage": 58.75,
+      "confidence": 0.933,
+      "length": 38841,
+      "gc_content": 48.02
+    },
+    {
+      "seq_id": "ENA|AERA01035029|AERA01035029.1",
+      "novelty_percentage": 55.76,
+      "confidence": 0.748,
+      "length": 7923,
+      "gc_content": 48.02
+    },
+    {
+      "seq_id": "ENA|AERA01035096|AERA01035096.1",
+      "novelty_percentage": 54.3,
+      "confidence": 0.733,
+      "length": 5478,
+      "gc_content": 49.91
+    },
+    {
+      "seq_id": "ENA|AERA01035116|AERA01035116.1",
+      "novelty_percentage": 53.96,
+      "confidence": 0.742,
+      "length": 7032,
+      "gc_content": 50.3
+    },
+    {
+      "seq_id": "ENA|AERA01035291|AERA01035291.1",
+      "novelty_percentage": 53.75,
+      "confidence": 0.747,
+      "length": 7805,
+      "gc_content": 49.93
+    },
+    {
+      "seq_id": "ENA|AERA01035297|AERA01035297.1",
+      "novelty_percentage": 46.04,
+      "confidence": 0.775,
+      "length": 12436,
+      "gc_content": 49.27
+    },
+    {
+      "seq_id": "ENA|AERA01035309|AERA01035309.1",
+      "novelty_percentage": 46.13,
+      "confidence": 0.754,
+      "length": 8939,
+      "gc_content": 49.26
+    },
+    {
+      "seq_id": "ENA|AERA01035354|AERA01035354.1",
+      "novelty_percentage": 53.18,
+      "confidence": 0.737,
+      "length": 6179,
+      "gc_content": 51.11
+    },
+    {
+      "seq_id": "ENA|AERA01035444|AERA01035444.1",
+      "novelty_percentage": 49.22,
+      "confidence": 0.752,
+      "length": 8728,
+      "gc_content": 50.29
+    },
+    {
+      "seq_id": "ENA|AERA01035496|AERA01035496.1",
+      "novelty_percentage": 68.95,
+      "confidence": 0.965,
+      "length": 44244,
+      "gc_content": 44.9
+    },
+    {
+      "seq_id": "ENA|AERA01035511|AERA01035511.1",
+      "novelty_percentage": 48.83,
+      "confidence": 0.732,
+      "length": 5265,
+      "gc_content": 49.97
+    },
+    {
+      "seq_id": "ENA|AERA01035665|AERA01035665.1",
+      "novelty_percentage": 61.49,
+      "confidence": 0.823,
+      "length": 20538,
+      "gc_content": 48.68
+    },
+    {
+      "seq_id": "ENA|AERA01035711|AERA01035711.1",
+      "novelty_percentage": 43.62,
+      "confidence": 0.733,
+      "length": 5495,
+      "gc_content": 50.05
+    },
+    {
+      "seq_id": "ENA|AERA01035795|AERA01035795.1",
+      "novelty_percentage": 52.11,
+      "confidence": 0.791,
+      "length": 15236,
+      "gc_content": 48.89
+    },
+    {
+      "seq_id": "ENA|AERA01035867|AERA01035867.1",
+      "novelty_percentage": 49.9,
+      "confidence": 0.812,
+      "length": 18618,
+      "gc_content": 49.37
+    },
+    {
+      "seq_id": "ENA|AERA01035929|AERA01035929.1",
+      "novelty_percentage": 45.42,
+      "confidence": 0.774,
+      "length": 12359,
+      "gc_content": 50.15
+    },
+    {
+      "seq_id": "ENA|AERA01035976|AERA01035976.1",
+      "novelty_percentage": 48.05,
+      "confidence": 0.745,
+      "length": 7511,
+      "gc_content": 50.1
+    },
+    {
+      "seq_id": "ENA|AERA01035977|AERA01035977.1",
+      "novelty_percentage": 51.04,
+      "confidence": 0.741,
+      "length": 6875,
+      "gc_content": 49.59
+    },
+    {
+      "seq_id": "ENA|AERA01036028|AERA01036028.1",
+      "novelty_percentage": 53.89,
+      "confidence": 0.801,
+      "length": 16854,
+      "gc_content": 47.33
+    }
+  ]
+}

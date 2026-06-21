@@ -21,11 +21,15 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 from Bio import SeqIO
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import PFAM_HMM, STAGE2_DIR, STAGE2_INPUT_DIR  # noqa: E402
+
 # ================= CONFIGURATION =================
-# Update these paths for your environment
-INPUT_FASTA = "stage2_test_results/extracted_regions.fasta"
-OUTPUT_DIR = "stage2_full_results"
-PFAM_DB = f"/home/{os.getenv('USER', 'ansh7')}/data/Pfam-A.hmm"  # WSL path to Pfam database
+INPUT_FASTA = str(STAGE2_INPUT_DIR / "extracted_regions.fasta")
+OUTPUT_DIR = str(STAGE2_DIR)
+PFAM_DB = str(PFAM_HMM)
 
 # Tool binaries (assumes WSL/Linux PATH or provide full paths)
 PRODIGAL_BIN = "prodigal"
@@ -411,7 +415,7 @@ def main():
     # Check input
     if not os.path.exists(INPUT_FASTA):
         print(f"\n❌ Input FASTA not found: {INPUT_FASTA}")
-        print("   Run stage2_simple.py first to extract regions")
+        print("   Provide a FASTA of candidate regions (e.g. from run_pipeline QC output)")
         sys.exit(1)
     
     try:

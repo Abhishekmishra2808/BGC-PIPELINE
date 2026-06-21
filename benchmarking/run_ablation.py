@@ -11,9 +11,9 @@ Runs all experiments needed for publication:
   6. Statistical significance testing (Wilcoxon)
 
 Usage:
-    python benchmarking/run_ablation.py --mibig-dir mibig_gbk_4.0 --output ablation_results
-    python benchmarking/run_ablation.py --mibig-dir mibig_gbk_4.0 --output ablation_results --skip-vqc-ablation
-    python benchmarking/run_ablation.py --mibig-dir mibig_gbk_4.0 --output ablation_results --cv-only
+    python benchmarking/run_ablation.py --mibig-dir data/mibig_gbk_4.0 --output results/ablation
+    python benchmarking/run_ablation.py --mibig-dir data/mibig_gbk_4.0 --output results/ablation --skip-vqc-ablation
+    python benchmarking/run_ablation.py --mibig-dir data/mibig_gbk_4.0 --output results/ablation --cv-only
 
 Outputs (in --output dir):
     gpu_benchmark.json
@@ -465,73 +465,71 @@ def run_architecture_ablation(
     X_tr: np.ndarray, y_tr: np.ndarray,
     X_val: np.ndarray, y_val: np.ndarray,
     output_dir: Path,
+    configs: list[tuple[int, int]] | None = None,
 ) -> dict:
     """
     Grid search over (n_qubits, n_layers) to find the config that
     maximises ROC-AUC rather than accuracy.
+
+    configs: optional list of (n_qubits, n_layers) pairs. Default is the
+    full 3×3 grid; pass paper configs e.g. [(4,2),(4,3),(6,2),(6,3),(8,2)].
     """
     if not PENNYLANE_OK:
         print("  [ABL] PennyLane not available — skipping ablation")
         return {}
 
-    qubit_configs = [4, 6, 8]
-    layer_configs = [2, 3, 4]
-    results       = []
+    if configs is None:
+        configs = [(q, l) for q in [4, 6, 8] for l in [2, 3, 4]]
+    results = []
 
-    print(f"\n  [ABL] Architecture ablation: "
-          f"{len(qubit_configs)} × {len(layer_configs)} = "
-          f"{len(qubit_configs)*len(layer_configs)} configs")
+    print(f"\n  [ABL] Architecture ablation: {len(configs)} config(s)")
+    for n_q, n_l in configs:
+        n_params = n_q * n_l * 3
+        print(f"\n  [ABL] Config: {n_q}q × {n_l}L ({n_params} params) ...")
 
-    for n_q in qubit_configs:
-        for n_l in layer_configs:
-            n_params = n_q * n_l * 3
-            print(f"\n  [ABL] Config: {n_q}q × {n_l}L ({n_params} params) ...")
+        scaler_pca = StandardScaler()
+        scaler_pca.fit(X_tr)
+        pca = PCA(n_components=n_q, random_state=RANDOM_SEED)
+        pca.fit(scaler_pca.transform(X_tr))
 
-            # PCA to n_q dimensions
-            scaler_pca = StandardScaler()
-            scaler_pca.fit(X_tr)
-            pca = PCA(n_components=n_q, random_state=RANDOM_SEED)
-            pca.fit(scaler_pca.transform(X_tr))
+        (X_tr_n, X_va_n), _, _ = _normalise(
+            pca.transform(scaler_pca.transform(X_tr)),
+            pca.transform(scaler_pca.transform(X_val)),
+        )
+        pca_var = float(pca.explained_variance_ratio_.sum())
 
-            (X_tr_n, X_va_n), _, _ = _normalise(
-                pca.transform(scaler_pca.transform(X_tr)),
-                pca.transform(scaler_pca.transform(X_val)),
-            )
-            pca_var = float(pca.explained_variance_ratio_.sum())
+        try:
+            circuit, weights = _build_vqc_config(n_q, n_l)
+            t0 = time.time()
+            best_w, tl, vl = _train_vqc_config(
+                circuit, weights, X_tr_n, y_tr, X_va_n, y_val,
+                n_q, n_l)
+            elapsed = round(time.time() - t0, 2)
+            metrics = _evaluate_vqc(circuit, best_w, X_va_n, y_val)
 
-            # Build circuit for this config
-            try:
-                circuit, weights = _build_vqc_config(n_q, n_l)
-                t0 = time.time()
-                best_w, tl, vl = _train_vqc_config(
-                    circuit, weights, X_tr_n, y_tr, X_va_n, y_val,
-                    n_q, n_l)
-                elapsed = round(time.time() - t0, 2)
-                metrics = _evaluate_vqc(circuit, best_w, X_va_n, y_val)
-
-                entry = {
-                    "n_qubits":    n_q,
-                    "n_layers":    n_l,
-                    "n_params":    n_params,
-                    "pca_variance": round(pca_var, 4),
-                    "accuracy":    round(metrics["accuracy"], 4),
-                    "roc_auc":     round(metrics["roc_auc"], 4),
-                    "precision":   round(metrics["precision"], 4),
-                    "recall":      round(metrics["recall"], 4),
-                    "time_s":      elapsed,
-                    "final_train_loss": round(float(tl[-1]), 4) if tl else None,
-                    "final_val_loss":   round(float(vl[-1]), 4) if vl else None,
-                }
-                results.append(entry)
-                print(f"  [ABL] {n_q}q × {n_l}L  "
-                      f"auc={metrics['roc_auc']:.3f}  "
-                      f"acc={metrics['accuracy']:.3f}  "
-                      f"t={elapsed}s")
-            except Exception as exc:
-                print(f"  [ABL] {n_q}q × {n_l}L FAILED: {exc}")
-                results.append({
-                    "n_qubits": n_q, "n_layers": n_l,
-                    "error": str(exc)})
+            entry = {
+                "n_qubits":    n_q,
+                "n_layers":    n_l,
+                "n_params":    n_params,
+                "pca_variance": round(pca_var, 4),
+                "accuracy":    round(metrics["accuracy"], 4),
+                "roc_auc":     round(metrics["roc_auc"], 4),
+                "precision":   round(metrics["precision"], 4),
+                "recall":      round(metrics["recall"], 4),
+                "time_s":      elapsed,
+                "final_train_loss": round(float(tl[-1]), 4) if tl else None,
+                "final_val_loss":   round(float(vl[-1]), 4) if vl else None,
+            }
+            results.append(entry)
+            print(f"  [ABL] {n_q}q × {n_l}L  "
+                  f"auc={metrics['roc_auc']:.3f}  "
+                  f"acc={metrics['accuracy']:.3f}  "
+                  f"t={elapsed}s")
+        except Exception as exc:
+            print(f"  [ABL] {n_q}q × {n_l}L FAILED: {exc}")
+            results.append({
+                "n_qubits": n_q, "n_layers": n_l,
+                "error": str(exc)})
 
     # Sort by ROC-AUC descending
     valid   = [r for r in results if "roc_auc" in r]
@@ -859,6 +857,12 @@ def main() -> int:
     parser.add_argument("--cv-only",    action="store_true",
                         help="Run only 5-fold CV, skip ablation and GPU bench")
     parser.add_argument("--seed",       type=int, default=42)
+    parser.add_argument(
+        "--ablation-configs",
+        default="4:2,4:3,6:2,6:3,8:2",
+        help="Comma-separated qubit:layer pairs for architecture ablation "
+             "(default: paper grid 4q×2L … 8q×2L). Use 'full' for 3×3 grid.",
+    )
     args = parser.parse_args()
 
     global RANDOM_SEED
@@ -929,8 +933,16 @@ def main() -> int:
     # ── 3. Architecture ablation ─────────────────────────────────────────────
     if not args.cv_only and not args.skip_vqc_ablation:
         print("\n[4/5] Architecture ablation ...")
+        if args.ablation_configs.lower() == "full":
+            ablation_configs = None
+        else:
+            ablation_configs = []
+            for pair in args.ablation_configs.split(","):
+                q, l = pair.strip().split(":")
+                ablation_configs.append((int(q), int(l)))
         ablation_result = run_architecture_ablation(
-            X_qml_tr, y_qml_tr, X_qml_val, y_qml_val, output_dir)
+            X_qml_tr, y_qml_tr, X_qml_val, y_qml_val, output_dir,
+            configs=ablation_configs)
     else:
         print("\n[4/5] Architecture ablation SKIPPED")
 

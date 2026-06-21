@@ -1,0 +1,64 @@
+========================================================================
+  BGC-QDR Research Ablation Report
+  Generated: 2026-06-21 09:35:43
+========================================================================
+
+── 1. Hardware & Environment ──────────────────────────────────────
+  CUDA available : None
+  GPU            : None
+  PyTorch        : None
+  PennyLane      : None
+
+── 2. Stratified 10-Fold Cross-Validation ──────────────────────────
+  Dataset: 2636 MiBIG BGCs  active=2162  inactive=474
+
+  Model                            Accuracy        ROC-AUC         F1    Precision     Recall
+  ────────────────────────────────────────────────────────────────────────────────────────
+  LogisticRegression            0.726±0.024    0.874±0.020 0.805±0.021  0.969±0.012 0.689±0.032
+  MLP                           0.857±0.015    0.872±0.024 0.918±0.010  0.867±0.011 0.976±0.024
+  RandomForest                  0.759±0.031    0.898±0.032 0.832±0.025  0.967±0.013 0.731±0.037
+  VQC_PennyLane                 0.789±0.076    0.835±0.057 0.860±0.067  0.910±0.051 0.831±0.134
+
+  Statistical significance (Wilcoxon signed-rank on AUC):
+    VQC_vs_LogisticRegression                 p=0.0371  p<0.05 ✓
+    VQC_vs_RandomForest                       p=0.0098  p<0.05 ✓
+    VQC_vs_MLP                                p=0.0645  n.s.
+
+── 4. Feature Importance (RandomForest, averaged over folds) ────
+  PP-binding                    0.16794 ± 0.00555
+  cluster_length_kb             0.14190 ± 0.00502
+  module_count                  0.12244 ± 0.00334
+  domain_entropy                0.09046 ± 0.00194
+  Condensation                  0.08772 ± 0.00478
+  PKS_AT                        0.07986 ± 0.00364
+  adh_short                     0.05900 ± 0.00189
+  Glycos_transf_1               0.04129 ± 0.00217
+  AMP-binding                   0.03697 ± 0.00197
+  tailoring_count               0.03543 ± 0.00053
+
+── 5. Recommendations for Paper ────────────────────────────────
+
+  CRITICAL (must fix before submission):
+  • Replace single-split results with 5-fold CV mean±std
+  • Report ROC-AUC as primary metric (not accuracy, due to 82% imbalance)
+  • Add statistical significance tests vs best classical baseline
+  • Add confusion matrices as supplementary figure
+
+  HIGH IMPACT:
+  • Use best qubit/layer config found in ablation (Section 3 above)
+  • Add LogisticRegression as baseline (reveals if problem is linearly separable)
+  • Report F1 score alongside AUC
+
+  MEDIUM IMPACT:
+  • Add domain entropy feature (captures BGC diversity)
+  • Add resistance gene count feature
+  • Add tailoring enzyme count (P450, glycosyltransferase, methyltransferase)
+
+  PIPELINE STRUCTURE FOR PAPER:
+  Recommended for IEEE TCBB / Bioinformatics:
+    QC → ORF Calling → Domain Annotation → Novelty Assessment → VQC Ranking
+  Graph reconstruction + GCF clustering → frame as future work
+  This is cleaner and more reviewable in 8–10 pages
+
+  Total ablation runtime: 3489.0s
+========================================================================

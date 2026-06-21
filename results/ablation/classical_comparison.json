@@ -1,0 +1,222 @@
+{
+  "n_folds": 10,
+  "models": {
+    "LogisticRegression": {
+      "metrics": {
+        "accuracy": {
+          "mean": 0.7264,
+          "std": 0.0239,
+          "ci_lo": 0.7117,
+          "ci_hi": 0.7412
+        },
+        "precision": {
+          "mean": 0.9685,
+          "std": 0.0121,
+          "ci_lo": 0.9611,
+          "ci_hi": 0.976
+        },
+        "recall": {
+          "mean": 0.6892,
+          "std": 0.032,
+          "ci_lo": 0.6693,
+          "ci_hi": 0.709
+        },
+        "f1": {
+          "mean": 0.8048,
+          "std": 0.0209,
+          "ci_lo": 0.7918,
+          "ci_hi": 0.8177
+        },
+        "roc_auc": {
+          "mean": 0.8735,
+          "std": 0.0204,
+          "ci_lo": 0.8608,
+          "ci_hi": 0.8861
+        }
+      },
+      "avg_confusion_matrix": [
+        [
+          42.5,
+          4.9
+        ],
+        [
+          67.2,
+          149.0
+        ]
+      ],
+      "n_folds": 10
+    },
+    "RandomForest": {
+      "metrics": {
+        "accuracy": {
+          "mean": 0.8072,
+          "std": 0.0341,
+          "ci_lo": 0.7861,
+          "ci_hi": 0.8284
+        },
+        "precision": {
+          "mean": 0.9599,
+          "std": 0.0137,
+          "ci_lo": 0.9514,
+          "ci_hi": 0.9684
+        },
+        "recall": {
+          "mean": 0.7983,
+          "std": 0.0369,
+          "ci_lo": 0.7755,
+          "ci_hi": 0.8212
+        },
+        "f1": {
+          "mean": 0.8713,
+          "std": 0.025,
+          "ci_lo": 0.8558,
+          "ci_hi": 0.8867
+        },
+        "roc_auc": {
+          "mean": 0.8981,
+          "std": 0.0326,
+          "ci_lo": 0.8779,
+          "ci_hi": 0.9183
+        }
+      },
+      "avg_confusion_matrix": [
+        [
+          40.2,
+          7.2
+        ],
+        [
+          43.6,
+          172.6
+        ]
+      ],
+      "n_folds": 10
+    },
+    "MLP": {
+      "metrics": {
+        "accuracy": {
+          "mean": 0.857,
+          "std": 0.0154,
+          "ci_lo": 0.8474,
+          "ci_hi": 0.8665
+        },
+        "precision": {
+          "mean": 0.8668,
+          "std": 0.0107,
+          "ci_lo": 0.8601,
+          "ci_hi": 0.8734
+        },
+        "recall": {
+          "mean": 0.9759,
+          "std": 0.0235,
+          "ci_lo": 0.9614,
+          "ci_hi": 0.9905
+        },
+        "f1": {
+          "mean": 0.9179,
+          "std": 0.0098,
+          "ci_lo": 0.9118,
+          "ci_hi": 0.9239
+        },
+        "roc_auc": {
+          "mean": 0.8722,
+          "std": 0.0239,
+          "ci_lo": 0.8574,
+          "ci_hi": 0.887
+        }
+      },
+      "avg_confusion_matrix": [
+        [
+          14.9,
+          32.5
+        ],
+        [
+          5.2,
+          211.0
+        ]
+      ],
+      "n_folds": 10
+    }
+  },
+  "feature_importance": {
+    "PP-binding": {
+      "mean": 0.16794,
+      "std": 0.00555
+    },
+    "cluster_length_kb": {
+      "mean": 0.1419,
+      "std": 0.00502
+    },
+    "module_count": {
+      "mean": 0.12244,
+      "std": 0.00334
+    },
+    "domain_entropy": {
+      "mean": 0.09046,
+      "std": 0.00194
+    },
+    "Condensation": {
+      "mean": 0.08772,
+      "std": 0.00478
+    },
+    "PKS_AT": {
+      "mean": 0.07986,
+      "std": 0.00364
+    },
+    "adh_short": {
+      "mean": 0.059,
+      "std": 0.00189
+    },
+    "Glycos_transf_1": {
+      "mean": 0.04129,
+      "std": 0.00217
+    },
+    "AMP-binding": {
+      "mean": 0.03697,
+      "std": 0.00197
+    },
+    "tailoring_count": {
+      "mean": 0.03543,
+      "std": 0.00053
+    },
+    "p450": {
+      "mean": 0.0331,
+      "std": 0.00163
+    },
+    "RmlD_sub_bind": {
+      "mean": 0.02361,
+      "std": 0.00183
+    },
+    "itr_KS": {
+      "mean": 0.02096,
+      "std": 0.00096
+    },
+    "resistance_count": {
+      "mean": 0.01112,
+      "std": 0.00065
+    },
+    "Abhydrolase_6": {
+      "mean": 0.01056,
+      "std": 0.0005
+    },
+    "MGT": {
+      "mean": 0.0103,
+      "std": 0.00072
+    },
+    "ADH_zinc_N": {
+      "mean": 0.00985,
+      "std": 0.00063
+    },
+    "mod_KS": {
+      "mean": 0.00674,
+      "std": 0.00076
+    },
+    "PKS_KS": {
+      "mean": 0.00642,
+      "std": 0.00096
+    },
+    "hyb_KS": {
+      "mean": 0.00434,
+      "std": 0.00059
+    }
+  }
+}

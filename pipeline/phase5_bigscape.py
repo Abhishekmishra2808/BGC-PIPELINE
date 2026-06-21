@@ -43,16 +43,26 @@ try:
 except ImportError:
     sys.exit("biopython is required.  Run:  pip install biopython")
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import (  # noqa: E402
+    PHASE3_DIR,
+    PHASE4_DIR,
+    PHASE5_DIR,
+    STAGE2_RESULTS_JSON,
+)
+
 # ─────────────────────────────────────────────────────────────────────────────
 SIMILARITY_CUTOFF = 0.30     # edge threshold (lower = broader families)
 WEIGHTS = (0.4, 0.3, 0.3)   # Jaccard, order, sequence
-OUTPUT_DIR = Path("phase5_results")
+OUTPUT_DIR = PHASE5_DIR
 
 # Input files
-VBGC_FILE   = Path("phase3_results/virtual_bgcs.json")
-RANKING_FILE = Path("phase4_results/bgc_final_ranking.json")
-NOVELTY_FILE = Path("phase3_results/bgc_novelty_scores.json")
-BGCRES_FILE  = Path("stage2_production_results/bgc_results.json")
+VBGC_FILE   = PHASE3_DIR / "virtual_bgcs.json"
+RANKING_FILE = PHASE4_DIR / "bgc_final_ranking.json"
+NOVELTY_FILE = PHASE3_DIR / "bgc_novelty_scores.json"
+BGCRES_FILE  = STAGE2_RESULTS_JSON
 
 
 # ─────────────────────────────────────────────────────────────────────────────

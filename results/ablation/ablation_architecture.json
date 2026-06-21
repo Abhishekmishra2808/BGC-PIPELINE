@@ -1,0 +1,82 @@
+{
+  "best_config_by_roc_auc": {
+    "n_qubits": 4,
+    "n_layers": 3,
+    "n_params": 36,
+    "pca_variance": 0.6676,
+    "accuracy": 0.7875,
+    "roc_auc": 0.737,
+    "precision": 0.8769,
+    "recall": 0.8636,
+    "time_s": 186.92,
+    "final_train_loss": 0.6173,
+    "final_val_loss": 0.6447
+  },
+  "all_configs": [
+    {
+      "n_qubits": 4,
+      "n_layers": 3,
+      "n_params": 36,
+      "pca_variance": 0.6676,
+      "accuracy": 0.7875,
+      "roc_auc": 0.737,
+      "precision": 0.8769,
+      "recall": 0.8636,
+      "time_s": 186.92,
+      "final_train_loss": 0.6173,
+      "final_val_loss": 0.6447
+    },
+    {
+      "n_qubits": 6,
+      "n_layers": 3,
+      "n_params": 54,
+      "pca_variance": 0.7836,
+      "accuracy": 0.7875,
+      "roc_auc": 0.7348,
+      "precision": 0.9016,
+      "recall": 0.8333,
+      "time_s": 257.0,
+      "final_train_loss": 0.621,
+      "final_val_loss": 0.6532
+    },
+    {
+      "n_qubits": 8,
+      "n_layers": 2,
+      "n_params": 48,
+      "pca_variance": 0.8738,
+      "accuracy": 0.825,
+      "roc_auc": 0.6732,
+      "precision": 0.825,
+      "recall": 1.0,
+      "time_s": 231.52,
+      "final_train_loss": 0.628,
+      "final_val_loss": 0.667
+    },
+    {
+      "n_qubits": 4,
+      "n_layers": 2,
+      "n_params": 24,
+      "pca_variance": 0.6676,
+      "accuracy": 0.825,
+      "roc_auc": 0.6688,
+      "precision": 0.825,
+      "recall": 1.0,
+      "time_s": 144.88,
+      "final_train_loss": 0.6303,
+      "final_val_loss": 0.6659
+    },
+    {
+      "n_qubits": 6,
+      "n_layers": 2,
+      "n_params": 36,
+      "pca_variance": 0.7836,
+      "accuracy": 0.825,
+      "roc_auc": 0.5,
+      "precision": 0.825,
+      "recall": 1.0,
+      "time_s": 190.49,
+      "final_train_loss": 0.6304,
+      "final_val_loss": 0.6762
+    }
+  ]
+}

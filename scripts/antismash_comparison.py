@@ -71,7 +71,7 @@ class AntiSMASHComparator:
                 files = {'seq': f}
                 data = {
                     'email': email,
-                    'jobtype': 'antismash6',
+                    'jobtype': 'antismash7',
                     'taxon': 'bacteria',
                     'all_orfs': 'on',
                     'smcogs': 'on',
@@ -278,6 +278,77 @@ class AntiSMASHComparator:
         
         return comparison
     
+    def parse_local_output(self, output_dir: str) -> Dict:
+        """Parse antiSMASH 7.x Docker/CLI output directory."""
+        from Bio import SeqIO
+
+        out = Path(output_dir)
+        region_gbks = sorted(out.rglob("*.region*.gbk"))
+        parsed = {
+            'total_regions': 0,
+            'bgc_types': {},
+            'regions': [],
+            'source': 'local_docker',
+        }
+        for gbk in region_gbks:
+            parsed['total_regions'] += 1
+            try:
+                rec = SeqIO.read(gbk, "genbank")
+                bgc_type = "Unknown"
+                start = end = 0
+                for feat in rec.features:
+                    if feat.type in ("region", "cluster", "protocluster"):
+                        bgc_type = feat.qualifiers.get("product", ["Unknown"])[0]
+                        start = int(feat.location.start)
+                        end = int(feat.location.end)
+                        break
+                parsed['bgc_types'][bgc_type] = parsed['bgc_types'].get(bgc_type, 0) + 1
+                parsed['regions'].append({
+                    'region_number': len(parsed['regions']) + 1,
+                    'bgc_type': bgc_type,
+                    'start': start,
+                    'end': end,
+                    'length': end - start,
+                    'genes': sum(1 for f in rec.features if f.type == "CDS"),
+                })
+            except Exception as e:
+                print(f"  [WARN] Could not parse {gbk.name}: {e}")
+        return parsed
+
+    def run_local_comparison(self, our_predictions: List[Dict],
+                             output_dir: str) -> Dict:
+        """Compare predictions against local antiSMASH output (Docker/CLI)."""
+        print("=" * 60)
+        print("antiSMASH Comparison (local output)")
+        print("=" * 60)
+        print(f"  Parsing: {output_dir}")
+        antismash_results = self.parse_local_output(output_dir)
+        if antismash_results['total_regions'] == 0:
+            return {
+                'status': 'failed',
+                'error': f'No antiSMASH regions found in {output_dir}',
+                'our_predictions': our_predictions,
+            }
+        comparison = self.compare_predictions(our_predictions, antismash_results)
+        result = {
+            'status': 'completed',
+            'source': 'local_docker',
+            'our_predictions': our_predictions,
+            'antismash_results': antismash_results,
+            'comparison': comparison,
+            'validation_summary': {
+                'our_bgc_count': comparison['our_count'],
+                'antismash_bgc_count': comparison['antismash_count'],
+                'agreement_rate': comparison['agreement_rate'],
+                'validation_status': comparison['validation_status'],
+            },
+        }
+        print(f"Our predictions: {comparison['our_count']} BGCs")
+        print(f"antiSMASH found: {comparison['antismash_count']} BGCs")
+        print(f"Agreement rate: {comparison['agreement_rate']}%")
+        print(f"Validation status: {comparison['validation_status'].upper()}")
+        return result
+
     def run_comparison(self, fasta_file: str, our_predictions: List[Dict], 
                       use_cache: bool = True) -> Dict:
         """
@@ -382,18 +453,21 @@ def main():
     parser = argparse.ArgumentParser(
         description="Compare BGC predictions with antiSMASH"
     )
-    parser.add_argument("--input", "-i", required=True,
-                       help="Input FASTA file")
+    parser.add_argument("--input", "-i",
+                       help="Input FASTA file (required for REST API mode)")
     parser.add_argument("--predictions", "-p", required=True,
                        help="JSON file with our BGC predictions")
     parser.add_argument("--output", "-o", required=True,
                        help="Output JSON file for comparison results")
     parser.add_argument("--no-cache", action="store_true",
                        help="Disable caching (force new antiSMASH submission)")
-    parser.add_argument("--email", default="bgcqdr@example.com",
-                       help="Email for antiSMASH notifications")
+    parser.add_argument("--local-dir", "-l", default=None,
+                       help="Parse local antiSMASH output dir (Docker/CLI) instead of REST API")
     
     args = parser.parse_args()
+
+    if not args.local_dir and not args.input:
+        parser.error("--input is required unless --local-dir is provided")
     
     # Load our predictions
     with open(args.predictions) as f:
@@ -407,11 +481,14 @@ def main():
     
     # Run comparison
     comparator = AntiSMASHComparator()
-    results = comparator.run_comparison(
-        args.input,
-        our_predictions,
-        use_cache=not args.no_cache
-    )
+    if args.local_dir:
+        results = comparator.run_local_comparison(our_predictions, args.local_dir)
+    else:
+        results = comparator.run_comparison(
+            args.input,
+            our_predictions,
+            use_cache=not args.no_cache
+        )
     
     # Save results
     with open(args.output, 'w') as f:

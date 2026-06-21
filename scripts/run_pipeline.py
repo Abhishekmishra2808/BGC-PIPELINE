@@ -29,14 +29,17 @@ from typing import Optional
 
 # Ensure the scripts directory is importable when called from other locations
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+_PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
 
 from bgc_detection import count_fasta_sequences, run_bgc_detection  # noqa: E402
 
-# MiBIG directory is at the project root (one level up from scripts/)
-_PROJECT_ROOT  = Path(__file__).resolve().parents[1]
-_DEFAULT_MIBIG = _PROJECT_ROOT / "mibig_gbk_4.0"
+from config.paths import MIBIG_DIR  # noqa: E402
+
+_DEFAULT_MIBIG = MIBIG_DIR
 
 
 class PipelineRunner:

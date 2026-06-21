@@ -17,14 +17,19 @@ Usage:
 import argparse
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path
 from collections import Counter
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import BENCHMARK_RESULTS_DIR, EDNA_DIR, STAGE2_RESULTS_JSON  # noqa: E402
+
 # Paths
-EDNA_DIR = Path("edna_fasta")
-BGC_QDR_RESULTS = Path("stage2_production_results/bgc_results.json")
-OUTPUT_DIR = Path("benchmark_results")
+BGC_QDR_RESULTS = STAGE2_RESULTS_JSON
+OUTPUT_DIR = BENCHMARK_RESULTS_DIR
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 def run_deepbgc(fasta_file: Path, output_dir: Path) -> dict:
@@ -194,7 +199,7 @@ def main():
         
         fasta_files = list(EDNA_DIR.glob("*.fasta"))
         if not fasta_files:
-            print("  ❌ No FASTA files found in edna_fasta/")
+            print("  ❌ No FASTA files found in data/edna_fasta/")
             return
         
         all_deepbgc_results = []

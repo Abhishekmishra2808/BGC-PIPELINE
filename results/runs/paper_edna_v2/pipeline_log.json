@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "sequences_input": 36270,
+  "bgc_count": 537,
+  "steps": [
+    {
+      "step": "input_qc",
+      "status": "success"
+    },
+    {
+      "step": "orf_calling",
+      "status": "success"
+    },
+    {
+      "step": "domain_annotation",
+      "status": "success"
+    },
+    {
+      "step": "bgc_classification",
+      "status": "success"
+    },
+    {
+      "step": "novelty_assessment",
+      "status": "success"
+    },
+    {
+      "step": "vqc_ranking",
+      "status": "skipped"
+    }
+  ],
+  "duration_seconds": 21113.07,
+  "detection_meta": {
+    "bgc_count": 537,
+    "bgc_log": "results/runs/paper_edna_v2/detection_work/bgc_classification.log.json",
+    "bgc_csv": "results/runs/paper_edna_v2/detection_work/bgc_candidates.csv",
+    "orf_log": "results/runs/paper_edna_v2/detection_work/orf_calling.log.json",
+    "domain_table": "results/runs/paper_edna_v2/detection_work/domains/domain_table.csv",
+    "detection_status": "completed",
+    "detection_error": null,
+    "detection_warning": null
+  },
+  "vqc_summary": {
+    "vqc_available": false,
+    "vqc_accuracy": null,
+    "vqc_roc_auc": null,
+    "vqc_precision": null,
+    "vqc_recall": null,
+    "architecture": null,
+    "train_samples": null,
+    "mibig_bgcs_used": null,
+    "training_time_s": null,
+    "fallback_reason": "skipped by user",
+    "candidates": []
+  }
+}

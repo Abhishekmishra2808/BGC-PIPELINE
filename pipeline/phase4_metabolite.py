@@ -24,14 +24,23 @@ import numpy as np
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from config.paths import (  # noqa: E402
+    PHASE3_DIR,
+    PHASE4_DIR,
+    STAGE2_RESULTS_JSON,
+)
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Paths
 # ──────────────────────────────────────────────────────────────────────────────
 
-VIRTUAL_BGCS_JSON   = Path("phase3_results/virtual_bgcs.json")
-NOVELTY_SCORES_JSON = Path("phase3_results/bgc_novelty_scores.json")
-BGC_RESULTS_JSON    = Path("stage2_production_results/bgc_results.json")
-OUTPUT_DIR          = Path("phase4_results")
+VIRTUAL_BGCS_JSON   = PHASE3_DIR / "virtual_bgcs.json"
+NOVELTY_SCORES_JSON = PHASE3_DIR / "bgc_novelty_scores.json"
+BGC_RESULTS_JSON    = STAGE2_RESULTS_JSON
+OUTPUT_DIR          = PHASE4_DIR
 
 # ──────────────────────────────────────────────────────────────────────────────
 # A-domain substrate prediction motifs
@@ -772,7 +781,7 @@ def main() -> int:
 
     print("\n  Pipeline:")
     print("    DNA")
-    print("    ↓  AI detection (Phase 1)")
+    print("    ↓  BGC detection (Prodigal + Pfam)")
     print("    ↓  domain annotation (Phase 2)")
     print("    ↓  biosynthetic architecture reconstruction (Phase 3)")
     print("    ↓  metabolite prediction (Phase 4)")

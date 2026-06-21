@@ -1,80 +1,38 @@
-# Python
+# Python / env
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-*.egg-info/
-dist/
-build/
-*.egg
-
-# Virtual Environment
 .venv/
 venv/
-ENV/
-env/
 
-# IDEs
+# IDEs / OS
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-
-# OS
 .DS_Store
-Thumbs.db
 
-# Data files (large datasets)
-*.fasta.gz
-*.tar.gz
-mibig_gbk_4.0/
-pfam_data/
+# Large data — download separately (see README)
+data/mibig_gbk_4.0/
+data/pfam_data/
+data/*.tar.gz
+data/edna_fasta/
 
-# Results and outputs
-results/
-*_results/
-*_output/
+# Scratch only (not paper outputs)
+cache/
 uploads/
-validation_sco/
+antismash_cache/
+.pytest_cache/
 
-# Logs
+# Logs and temp
 *.log
-
-# Temporary files
 *.tmp
 *.bak
-validation_report.html
-test_genome_results.tsv
+*.pt
+*.npy
 
-# Compiled binaries
-biotools/*.exe
-tools/*.exe
-
-# Node modules (if any remain)
-node_modules/
-
-# Environment variables
+# Secrets
 .env
 .env.local
 
-# Miniconda/Conda installations (accidentally included)
+# Accidental paths
 CUsersansh7/
 C:Usersansh7/
-
-# Temporary null files
-$null
-
-# Downloaded installers and large binaries
-*.zip
-*.exe
-*.mp4
-*.tar.bz2
-
-# New folder with downloads
 New folder/
-
-preprocessed_data/
-edna_fasta/*.fasta
-*.pt

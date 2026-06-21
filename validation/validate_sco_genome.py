@@ -41,7 +41,11 @@ from collections import defaultdict
 from pathlib import Path
 
 # ── Pipeline imports ──────────────────────────────────────────────────────────
-sys.path.insert(0, str(Path(__file__).parent))
+_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_ROOT))
+sys.path.insert(0, str(_ROOT / "stage2"))
+
+from config.paths import EDNA_DIR, MIBIG_DIR, PFAM_HMM  # noqa: E402
 
 # We re-use the domain-scanning machinery from stage2_windows_production.py
 # by instantiating BGCPipeline directly.
@@ -49,8 +53,7 @@ from stage2_windows_production import ProductionStage2Pipeline as BGCPipeline, G
 
 # ─────────────────────────────────────────────────────────────────────────────
 
-MIBIG_DIR = Path("mibig_gbk_4.0")
-OUTPUT_DIR = Path("validation_sco")
+OUTPUT_DIR = _ROOT / "validation_sco"
 
 # Ground-truth: MiBIG ID → antiSMASH class (coarse-grained to our 8 classes)
 GROUND_TRUTH = {
@@ -174,9 +177,9 @@ def main() -> int:
     # Initialise pipeline (loads 47 BGC HMMs)
     print("\n📚 Loading BGC domain scanner...")
     pipeline = BGCPipeline(
-        input_fasta="edna_fasta/GCA_000205625.1.fasta",
+        input_fasta=str(EDNA_DIR / "GCA_000205625.1.fasta"),
         output_dir=str(OUTPUT_DIR),
-        pfam_db="pfam_data/Pfam-A.hmm",
+        pfam_db=str(PFAM_HMM),
         prodigal_bin="prodigal",
     )
     ok = pipeline.load_pfam_database()
