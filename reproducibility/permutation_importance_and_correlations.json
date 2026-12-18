@@ -1,0 +1,468 @@
+{
+  "n_folds": 10,
+  "permutation_scoring": "roc_auc",
+  "permutation_repeats_per_fold": 20,
+  "mdi_vs_perm_rank_spearman_rho": 0.9053,
+  "mdi_vs_perm_rank_p_value": 0.0,
+  "ranked_by_permutation_importance": [
+    {
+      "feature": "PP-binding",
+      "mdi_mean": 0.18691,
+      "mdi_std": 0.0078,
+      "perm_auc_mean": 0.05596,
+      "perm_auc_std": 0.00971
+    },
+    {
+      "feature": "Condensation",
+      "mdi_mean": 0.09501,
+      "mdi_std": 0.00628,
+      "perm_auc_mean": 0.02883,
+      "perm_auc_std": 0.01285
+    },
+    {
+      "feature": "cluster_length_kb",
+      "mdi_mean": 0.11339,
+      "mdi_std": 0.00309,
+      "perm_auc_mean": 0.02717,
+      "perm_auc_std": 0.00905
+    },
+    {
+      "feature": "PKS_AT",
+      "mdi_mean": 0.08656,
+      "mdi_std": 0.00433,
+      "perm_auc_mean": 0.02183,
+      "perm_auc_std": 0.0049
+    },
+    {
+      "feature": "domain_entropy",
+      "mdi_mean": 0.07558,
+      "mdi_std": 0.00256,
+      "perm_auc_mean": 0.02056,
+      "perm_auc_std": 0.00936
+    },
+    {
+      "feature": "tailoring_count",
+      "mdi_mean": 0.03194,
+      "mdi_std": 0.00103,
+      "perm_auc_mean": 0.01666,
+      "perm_auc_std": 0.00443
+    },
+    {
+      "feature": "p450",
+      "mdi_mean": 0.0306,
+      "mdi_std": 0.00162,
+      "perm_auc_mean": 0.01606,
+      "perm_auc_std": 0.00975
+    },
+    {
+      "feature": "adh_short",
+      "mdi_mean": 0.05887,
+      "mdi_std": 0.00273,
+      "perm_auc_mean": 0.01285,
+      "perm_auc_std": 0.00534
+    },
+    {
+      "feature": "module_count",
+      "mdi_mean": 0.13411,
+      "mdi_std": 0.0043,
+      "perm_auc_mean": 0.01256,
+      "perm_auc_std": 0.00806
+    },
+    {
+      "feature": "Glycos_transf_1",
+      "mdi_mean": 0.04452,
+      "mdi_std": 0.00236,
+      "perm_auc_mean": 0.011,
+      "perm_auc_std": 0.00646
+    },
+    {
+      "feature": "RmlD_sub_bind",
+      "mdi_mean": 0.02362,
+      "mdi_std": 0.00227,
+      "perm_auc_mean": 0.00978,
+      "perm_auc_std": 0.00509
+    },
+    {
+      "feature": "AMP-binding",
+      "mdi_mean": 0.04017,
+      "mdi_std": 0.00158,
+      "perm_auc_mean": 0.00685,
+      "perm_auc_std": 0.00569
+    },
+    {
+      "feature": "itr_KS",
+      "mdi_mean": 0.02187,
+      "mdi_std": 0.00169,
+      "perm_auc_mean": 0.00637,
+      "perm_auc_std": 0.00236
+    },
+    {
+      "feature": "ADH_zinc_N",
+      "mdi_mean": 0.00932,
+      "mdi_std": 0.00061,
+      "perm_auc_mean": 0.00286,
+      "perm_auc_std": 0.00164
+    },
+    {
+      "feature": "MGT",
+      "mdi_mean": 0.01026,
+      "mdi_std": 0.00053,
+      "perm_auc_mean": 0.0011,
+      "perm_auc_std": 0.00126
+    },
+    {
+      "feature": "PKS_KS",
+      "mdi_mean": 0.00638,
+      "mdi_std": 0.00107,
+      "perm_auc_mean": 0.00084,
+      "perm_auc_std": 0.00063
+    },
+    {
+      "feature": "resistance_count",
+      "mdi_mean": 0.01,
+      "mdi_std": 0.00085,
+      "perm_auc_mean": 0.00037,
+      "perm_auc_std": 0.0021
+    },
+    {
+      "feature": "Abhydrolase_6",
+      "mdi_mean": 0.00913,
+      "mdi_std": 0.00037,
+      "perm_auc_mean": 0.00029,
+      "perm_auc_std": 0.00218
+    },
+    {
+      "feature": "hyb_KS",
+      "mdi_mean": 0.00402,
+      "mdi_std": 0.00052,
+      "perm_auc_mean": 4e-05,
+      "perm_auc_std": 0.00055
+    },
+    {
+      "feature": "mod_KS",
+      "mdi_mean": 0.00774,
+      "mdi_std": 0.00092,
+      "perm_auc_mean": -0.00077,
+      "perm_auc_std": 0.00257
+    }
+  ],
+  "ranked_by_mdi_importance": [
+    {
+      "feature": "PP-binding",
+      "mdi_mean": 0.18691,
+      "mdi_std": 0.0078,
+      "perm_auc_mean": 0.05596,
+      "perm_auc_std": 0.00971
+    },
+    {
+      "feature": "module_count",
+      "mdi_mean": 0.13411,
+      "mdi_std": 0.0043,
+      "perm_auc_mean": 0.01256,
+      "perm_auc_std": 0.00806
+    },
+    {
+      "feature": "cluster_length_kb",
+      "mdi_mean": 0.11339,
+      "mdi_std": 0.00309,
+      "perm_auc_mean": 0.02717,
+      "perm_auc_std": 0.00905
+    },
+    {
+      "feature": "Condensation",
+      "mdi_mean": 0.09501,
+      "mdi_std": 0.00628,
+      "perm_auc_mean": 0.02883,
+      "perm_auc_std": 0.01285
+    },
+    {
+      "feature": "PKS_AT",
+      "mdi_mean": 0.08656,
+      "mdi_std": 0.00433,
+      "perm_auc_mean": 0.02183,
+      "perm_auc_std": 0.0049
+    },
+    {
+      "feature": "domain_entropy",
+      "mdi_mean": 0.07558,
+      "mdi_std": 0.00256,
+      "perm_auc_mean": 0.02056,
+      "perm_auc_std": 0.00936
+    },
+    {
+      "feature": "adh_short",
+      "mdi_mean": 0.05887,
+      "mdi_std": 0.00273,
+      "perm_auc_mean": 0.01285,
+      "perm_auc_std": 0.00534
+    },
+    {
+      "feature": "Glycos_transf_1",
+      "mdi_mean": 0.04452,
+      "mdi_std": 0.00236,
+      "perm_auc_mean": 0.011,
+      "perm_auc_std": 0.00646
+    },
+    {
+      "feature": "AMP-binding",
+      "mdi_mean": 0.04017,
+      "mdi_std": 0.00158,
+      "perm_auc_mean": 0.00685,
+      "perm_auc_std": 0.00569
+    },
+    {
+      "feature": "tailoring_count",
+      "mdi_mean": 0.03194,
+      "mdi_std": 0.00103,
+      "perm_auc_mean": 0.01666,
+      "perm_auc_std": 0.00443
+    },
+    {
+      "feature": "p450",
+      "mdi_mean": 0.0306,
+      "mdi_std": 0.00162,
+      "perm_auc_mean": 0.01606,
+      "perm_auc_std": 0.00975
+    },
+    {
+      "feature": "RmlD_sub_bind",
+      "mdi_mean": 0.02362,
+      "mdi_std": 0.00227,
+      "perm_auc_mean": 0.00978,
+      "perm_auc_std": 0.00509
+    },
+    {
+      "feature": "itr_KS",
+      "mdi_mean": 0.02187,
+      "mdi_std": 0.00169,
+      "perm_auc_mean": 0.00637,
+      "perm_auc_std": 0.00236
+    },
+    {
+      "feature": "MGT",
+      "mdi_mean": 0.01026,
+      "mdi_std": 0.00053,
+      "perm_auc_mean": 0.0011,
+      "perm_auc_std": 0.00126
+    },
+    {
+      "feature": "resistance_count",
+      "mdi_mean": 0.01,
+      "mdi_std": 0.00085,
+      "perm_auc_mean": 0.00037,
+      "perm_auc_std": 0.0021
+    },
+    {
+      "feature": "ADH_zinc_N",
+      "mdi_mean": 0.00932,
+      "mdi_std": 0.00061,
+      "perm_auc_mean": 0.00286,
+      "perm_auc_std": 0.00164
+    },
+    {
+      "feature": "Abhydrolase_6",
+      "mdi_mean": 0.00913,
+      "mdi_std": 0.00037,
+      "perm_auc_mean": 0.00029,
+      "perm_auc_std": 0.00218
+    },
+    {
+      "feature": "mod_KS",
+      "mdi_mean": 0.00774,
+      "mdi_std": 0.00092,
+      "perm_auc_mean": -0.00077,
+      "perm_auc_std": 0.00257
+    },
+    {
+      "feature": "PKS_KS",
+      "mdi_mean": 0.00638,
+      "mdi_std": 0.00107,
+      "perm_auc_mean": 0.00084,
+      "perm_auc_std": 0.00063
+    },
+    {
+      "feature": "hyb_KS",
+      "mdi_mean": 0.00402,
+      "mdi_std": 0.00052,
+      "perm_auc_mean": 4e-05,
+      "perm_auc_std": 0.00055
+    }
+  ],
+  "collinear_pairs_abs_rho_ge_045": [
+    {
+      "feature_1": "Abhydrolase_6",
+      "feature_2": "resistance_count",
+      "spearman_rho": 1.0
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "module_count",
+      "spearman_rho": 0.9234
+    },
+    {
+      "feature_1": "AMP-binding",
+      "feature_2": "Condensation",
+      "spearman_rho": 0.815
+    },
+    {
+      "feature_1": "p450",
+      "feature_2": "tailoring_count",
+      "spearman_rho": 0.782
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "adh_short",
+      "spearman_rho": 0.7632
+    },
+    {
+      "feature_1": "AMP-binding",
+      "feature_2": "module_count",
+      "spearman_rho": 0.7413
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "cluster_length_kb",
+      "spearman_rho": 0.7036
+    },
+    {
+      "feature_1": "cluster_length_kb",
+      "feature_2": "module_count",
+      "spearman_rho": 0.6966
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "AMP-binding",
+      "spearman_rho": 0.6751
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "module_count",
+      "spearman_rho": 0.655
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "PP-binding",
+      "spearman_rho": 0.6347
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "adh_short",
+      "spearman_rho": 0.6303
+    },
+    {
+      "feature_1": "cluster_length_kb",
+      "feature_2": "domain_entropy",
+      "spearman_rho": 0.6254
+    },
+    {
+      "feature_1": "adh_short",
+      "feature_2": "module_count",
+      "spearman_rho": 0.6057
+    },
+    {
+      "feature_1": "Condensation",
+      "feature_2": "module_count",
+      "spearman_rho": 0.5915
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "mod_KS",
+      "spearman_rho": 0.5911
+    },
+    {
+      "feature_1": "MGT",
+      "feature_2": "RmlD_sub_bind",
+      "spearman_rho": 0.5858
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "Condensation",
+      "spearman_rho": 0.5846
+    },
+    {
+      "feature_1": "adh_short",
+      "feature_2": "domain_entropy",
+      "spearman_rho": 0.5763
+    },
+    {
+      "feature_1": "adh_short",
+      "feature_2": "cluster_length_kb",
+      "spearman_rho": 0.572
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "domain_entropy",
+      "spearman_rho": 0.5558
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "ADH_zinc_N",
+      "spearman_rho": 0.5501
+    },
+    {
+      "feature_1": "mod_KS",
+      "feature_2": "adh_short",
+      "spearman_rho": 0.5463
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "cluster_length_kb",
+      "spearman_rho": 0.5391
+    },
+    {
+      "feature_1": "adh_short",
+      "feature_2": "ADH_zinc_N",
+      "spearman_rho": 0.5378
+    },
+    {
+      "feature_1": "module_count",
+      "feature_2": "domain_entropy",
+      "spearman_rho": 0.5295
+    },
+    {
+      "feature_1": "mod_KS",
+      "feature_2": "ADH_zinc_N",
+      "spearman_rho": 0.5193
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "domain_entropy",
+      "spearman_rho": 0.5044
+    },
+    {
+      "feature_1": "PKS_AT",
+      "feature_2": "hyb_KS",
+      "spearman_rho": 0.4926
+    },
+    {
+      "feature_1": "mod_KS",
+      "feature_2": "module_count",
+      "spearman_rho": 0.4853
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "Abhydrolase_6",
+      "spearman_rho": 0.4624
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "resistance_count",
+      "spearman_rho": 0.4624
+    },
+    {
+      "feature_1": "hyb_KS",
+      "feature_2": "module_count",
+      "spearman_rho": 0.4605
+    },
+    {
+      "feature_1": "PP-binding",
+      "feature_2": "mod_KS",
+      "spearman_rho": 0.456
+    },
+    {
+      "feature_1": "AMP-binding",
+      "feature_2": "cluster_length_kb",
+      "spearman_rho": 0.4508
+    }
+  ]
+}

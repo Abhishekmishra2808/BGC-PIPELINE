@@ -1,0 +1,63 @@
+{
+  "mibig_version": "4.0",
+  "n_gbk_files": 2636,
+  "n_parsed": 2636,
+  "n_skipped": 0,
+  "n_missing_feature_values": 0,
+  "missing_value_policy": "Absent Pfam/sec_met_domain annotations receive exact count 0; records with zero sec_met_domains receive domain_entropy=0.0; no statistical imputation is performed.",
+  "class_balance": {
+    "active_proxy_1": 2162,
+    "inactive_proxy_0": 474,
+    "active_pct": 82.02
+  },
+  "label_rules": {
+    "ACTIVE_CLASSES": [
+      "NRPS",
+      "PKS",
+      "ribosomal",
+      "terpene"
+    ],
+    "INACTIVE_CLASSES": [
+      "other",
+      "saccharide"
+    ],
+    "KNOWN_ACTIVE_STEMS": [
+      "antibiotic",
+      "anticancer",
+      "antifungal",
+      "antimicrobial",
+      "antitumor",
+      "antiviral",
+      "cytotoxic",
+      "herbicidal"
+    ]
+  },
+  "rule_trigger_counts": {
+    "active_class_match": 2162,
+    "inactive_class_match": 474
+  },
+  "top_20_subregion_labels": {
+    "PKS": 654,
+    "NRPS": 510,
+    "ribosomal": 356,
+    "other": 336,
+    "NRPS, PKS": 329,
+    "terpene": 158,
+    "saccharide": 130,
+    "PKS, saccharide": 30,
+    "PKS, NRPS": 29,
+    "PKS, terpene": 14,
+    "NRPS, saccharide": 13,
+    "NRPS, PKS, saccharide": 9,
+    "NRPS, other": 8,
+    "terpene, PKS": 6,
+    "PKS, other": 5,
+    "saccharide, NRPS": 5,
+    "other, saccharide": 4,
+    "saccharide, other": 4,
+    "other, PKS": 4,
+    "terpene, saccharide": 3
+  },
+  "n_records_zero_sec_met_domains": 45,
+  "dataset_csv": "reproducibility/mibig_4.0_dataset.csv"
+}

@@ -1,0 +1,16 @@
+bgc_id,organism,length_bp,mibig_reference_class,mibig_coarse_class,bgcqdr_regions,bgcqdr_class,bgcqdr_confidence,bgcqdr_class_concordant,antismash_regions,antismash_types,antismash_coordinates_bp,antismash_class_concordant,exact_region_count_match
+BGC0000037,Aspergillus nidulans FGSC A4,7821,PKS,PKS,1,PKS,0.525,True,0,None,None,False,False
+BGC0000038,Streptomyces coelicolor A3(2),57887,PKS,PKS,1,PKS-NRPS,0.45,True,1,T1PKS,0-57887,True,True
+BGC0000578,Streptomyces filamentosus NRRL 15998,5005,ribosomal,RiPP,0,None,0.0,False,1,lassopeptide,0-5005,True,False
+BGC0001252,Alternaria alternata,7958,PKS,PKS,1,PKS,0.525,True,0,None,None,False,False
+BGC0001802,Streptomyces malaysiense,11484,ribosomal,RiPP,1,RiPP,0.467,True,1,thioamitides,0-11484,True,True
+BGC0000498,Streptococcus equinus,14995,ribosomal,RiPP,1,RiPP,0.4,True,1,lanthipeptide-class-ii,0-14995,True,True
+BGC0000140,Streptomyces sp. 88-682,15000,PKS,PKS,1,PKS-NRPS,0.95,True,1,T1PKS,0-15000,True,True
+BGC0002691,Vibrio neptunius,25301,NRPS,NRPS,1,NRPS,0.883,True,1,NRPS,0-25301,True,True
+BGC0001594,Fischerella muscicola UTEX 1829,38842,other,Other,1,Other,0.3,True,1,other,0-32881,True,True
+BGC0002370,Actinomadura graeca,59991,NRPS,NRPS,1,NRPS,0.867,True,1,NRPS-like,0-59991,True,True
+BGC0001314,Arabidopsis thaliana,60001,terpene,Terpene,1,Terpene,0.4,True,0,None,None,False,False
+BGC0001909,Strobilurus tenacellus,68361,PKS,PKS,1,NRPS,0.317,False,0,None,None,False,False
+BGC0001091,Corallococcus coralloides,79373,"NRPS, PKS",PKS-NRPS,1,PKS-NRPS,0.85,True,1,transAT-PKS,0-79373,True,True
+BGC0000179,Sorangium cellulosum So ce56,95797,PKS,PKS,1,PKS,0.45,True,1,transAT-PKS,0-95797,True,True
+BGC0001321,Solanum habrochaites,149366,terpene,Terpene,1,Terpene,0.4,True,3,terpene; terpene; terpene,0-23445; 0-28576; 0-30217,True,False

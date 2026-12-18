@@ -1,0 +1,215 @@
+{
+  "ranking_sensitivity": {
+    "n_candidates": 121,
+    "primary_component": "confidence_score",
+    "activity_component": "quantum_score",
+    "baseline_w_activity": 0.4,
+    "primary_vs_activity_spearman_rho": 0.2635,
+    "primary_vs_activity_p_value": 0.003498,
+    "sensitivity_table": [
+      {
+        "w_activity": 0.0,
+        "w_primary": 1.0,
+        "spearman_vs_default": 0.9225,
+        "p_value": 0.0,
+        "top10_overlap": 9,
+        "top10_jaccard": 0.8182,
+        "top20_overlap": 17,
+        "top20_jaccard": 0.7391,
+        "top1_region": "ENA|AERA01007994|AERA01007994.1",
+        "top1_score": 0.65
+      },
+      {
+        "w_activity": 0.2,
+        "w_primary": 0.8,
+        "spearman_vs_default": 0.9934,
+        "p_value": 0.0,
+        "top10_overlap": 10,
+        "top10_jaccard": 1.0,
+        "top20_overlap": 17,
+        "top20_jaccard": 0.7391,
+        "top1_region": "ENA|AERA01007994|AERA01007994.1",
+        "top1_score": 0.6105
+      },
+      {
+        "w_activity": 0.4,
+        "w_primary": 0.6,
+        "spearman_vs_default": 1.0,
+        "p_value": 0.0,
+        "top10_overlap": 10,
+        "top10_jaccard": 1.0,
+        "top20_overlap": 20,
+        "top20_jaccard": 1.0,
+        "top1_region": "ENA|AERA01020052|AERA01020052.1",
+        "top1_score": 0.5737
+      },
+      {
+        "w_activity": 0.6,
+        "w_primary": 0.4,
+        "spearman_vs_default": 0.9676,
+        "p_value": 0.0,
+        "top10_overlap": 8,
+        "top10_jaccard": 0.6667,
+        "top20_overlap": 15,
+        "top20_jaccard": 0.6,
+        "top1_region": "ENA|AERA01020052|AERA01020052.1",
+        "top1_score": 0.5605
+      },
+      {
+        "w_activity": 0.8,
+        "w_primary": 0.2,
+        "spearman_vs_default": 0.8781,
+        "p_value": 0.0,
+        "top10_overlap": 3,
+        "top10_jaccard": 0.1765,
+        "top20_overlap": 12,
+        "top20_jaccard": 0.4286,
+        "top1_region": "ENA|AERA01029645|AERA01029645.1",
+        "top1_score": 0.5606
+      },
+      {
+        "w_activity": 1.0,
+        "w_primary": 0.0,
+        "spearman_vs_default": 0.5641,
+        "p_value": 0.0,
+        "top10_overlap": 1,
+        "top10_jaccard": 0.0526,
+        "top20_overlap": 6,
+        "top20_jaccard": 0.1765,
+        "top1_region": "ENA|AERA01029645|AERA01029645.1",
+        "top1_score": 0.5758
+      }
+    ]
+  },
+  "novelty_vs_activity_separation": {
+    "n_matched_candidates": 121,
+    "spearman_seq_novelty_vs_vqc": -0.1233,
+    "p_seq_novelty_vs_vqc": 0.177691,
+    "spearman_seq_novelty_vs_confidence": -0.1025,
+    "p_seq_novelty_vs_confidence": 0.263425
+  },
+  "worked_examples": [
+    {
+      "rank": 1,
+      "region_id": "ENA|AERA01020052|AERA01020052.1",
+      "predicted_type": "Other",
+      "confidence_score_Cdet": 0.6,
+      "quantum_score_PVQC": 0.5342,
+      "final_score_w04": 0.5737,
+      "reported_final_score": 0.5737,
+      "seq_heuristic_novelty_pct": 66.76
+    },
+    {
+      "rank": 2,
+      "region_id": "ENA|AERA01007994|AERA01007994.1",
+      "predicted_type": "Other",
+      "confidence_score_Cdet": 0.65,
+      "quantum_score_PVQC": 0.4524,
+      "final_score_w04": 0.571,
+      "reported_final_score": 0.571,
+      "seq_heuristic_novelty_pct": 60.8
+    },
+    {
+      "rank": 3,
+      "region_id": "ENA|AERA01006104|AERA01006104.1",
+      "predicted_type": "NRPS",
+      "confidence_score_Cdet": 0.6,
+      "quantum_score_PVQC": 0.4966,
+      "final_score_w04": 0.5586,
+      "reported_final_score": 0.5586,
+      "seq_heuristic_novelty_pct": 48.33
+    },
+    {
+      "rank": 4,
+      "region_id": "ENA|AERA01019973|AERA01019973.1",
+      "predicted_type": "Other",
+      "confidence_score_Cdet": 0.6,
+      "quantum_score_PVQC": 0.4892,
+      "final_score_w04": 0.5557,
+      "reported_final_score": 0.5557,
+      "seq_heuristic_novelty_pct": 50.63
+    },
+    {
+      "rank": 5,
+      "region_id": "ENA|AERA01021528|AERA01021528.1",
+      "predicted_type": "Other",
+      "confidence_score_Cdet": 0.6,
+      "quantum_score_PVQC": 0.4797,
+      "final_score_w04": 0.5519,
+      "reported_final_score": 0.5519,
+      "seq_heuristic_novelty_pct": 45.78
+    }
+  ],
+  "domain_jaccard_loo_demo_n200": {
+    "n_evaluated": 200,
+    "mean_jaccard_novelty": 0.2036,
+    "median_jaccard_novelty": 0.1875,
+    "examples": [
+      {
+        "bgc_id": "BGC0000001",
+        "jaccard_novelty": 0.0,
+        "max_sim": 1.0,
+        "nearest_mibig": "BGC0001694"
+      },
+      {
+        "bgc_id": "BGC0000002",
+        "jaccard_novelty": 0.117647,
+        "max_sim": 0.882353,
+        "nearest_mibig": "BGC0000085"
+      },
+      {
+        "bgc_id": "BGC0000003",
+        "jaccard_novelty": 0.363636,
+        "max_sim": 0.636364,
+        "nearest_mibig": "BGC0000959"
+      },
+      {
+        "bgc_id": "BGC0000004",
+        "jaccard_novelty": 0.0,
+        "max_sim": 1.0,
+        "nearest_mibig": "BGC0000006"
+      },
+      {
+        "bgc_id": "BGC0000006",
+        "jaccard_novelty": 0.0,
+        "max_sim": 1.0,
+        "nearest_mibig": "BGC0000004"
+      }
+    ]
+  },
+  "edna_antismash_contig_overlap": [
+    {
+      "antismash_record": "ENAAERA01002936AERA01002936.1",
+      "antismash_product": "RiPP-like",
+      "antismash_coords": "0-9394",
+      "contig_length_bp": 9394,
+      "detected_by_bgcqdr": false,
+      "bgcqdr_match": null
+    },
+    {
+      "antismash_record": "ENAAERA01006104AERA01006104.1",
+      "antismash_product": "NRPS-like",
+      "antismash_coords": "0-10278",
+      "contig_length_bp": 10278,
+      "detected_by_bgcqdr": true,
+      "bgcqdr_match": {
+        "rank": 3,
+        "region_id": "ENA|AERA01006104|AERA01006104.1",
+        "predicted_type": "NRPS",
+        "confidence_score": 0.6,
+        "confidence_level": "medium",
+        "completeness": "partial",
+        "quantum_score": 0.4966,
+        "final_score": 0.5586
+      }
+    },
+    {
+      "antismash_record": "ENAAERA01026580AERA01026580.1",
+      "antismash_product": "redox-cofactor",
+      "antismash_coords": "0-5155",
+      "contig_length_bp": 5155,
+      "detected_by_bgcqdr": false,
+      "bgcqdr_match": null
+    }
+  ]
+}

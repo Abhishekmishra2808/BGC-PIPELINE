@@ -1,0 +1,91 @@
+{
+  "source_tsv": "benchmark_results/deepbgc_ge5kb/deepbgc_ge5kb.bgc.tsv",
+  "total_predicted_regions": 210,
+  "unique_contigs_with_deepbgc_regions": 181,
+  "n_classified_regions": 54,
+  "n_single_label_regions": 51,
+  "n_multi_label_regions": 3,
+  "n_unclassified_regions": 156,
+  "sum_check_classified_plus_unclassified": 210,
+  "sum_of_individual_class_tags": 57,
+  "exact_region_level_product_classes": {
+    "no confident class": 156,
+    "Saccharide": 19,
+    "Polyketide": 13,
+    "RiPP": 8,
+    "Other": 6,
+    "NRP": 3,
+    "Terpene": 2,
+    "Polyketide-Terpene": 2,
+    "NRP-Polyketide": 1
+  },
+  "split_individual_product_class_tags": {
+    "Saccharide": 19,
+    "Polyketide": 16,
+    "RiPP": 8,
+    "Other": 6,
+    "Terpene": 4,
+    "NRP": 4
+  },
+  "multi_label_regions": [
+    {
+      "sequence_id": "ENA|AERA01021385|AERA01021385.1",
+      "nucl_start": 6040,
+      "nucl_end": 13275,
+      "product_class": "Polyketide-Terpene",
+      "deepbgc_score": 0.6606
+    },
+    {
+      "sequence_id": "ENA|AERA01022239|AERA01022239.1",
+      "nucl_start": 3081,
+      "nucl_end": 7567,
+      "product_class": "NRP-Polyketide",
+      "deepbgc_score": 0.6294
+    },
+    {
+      "sequence_id": "ENA|AERA01029014|AERA01029014.1",
+      "nucl_start": 75,
+      "nucl_end": 981,
+      "product_class": "Polyketide-Terpene",
+      "deepbgc_score": 0.5802
+    }
+  ],
+  "exact_activity_labels": {
+    "antibacterial": 184,
+    "no confident class": 25,
+    "antibacterial-antifungal": 1
+  },
+  "split_activity_tags": {
+    "antibacterial": 185,
+    "antifungal": 1
+  },
+  "three_way_contig_overlap": {
+    "bgcqdr_contigs": 121,
+    "deepbgc_contigs": 181,
+    "antismash_contigs": 3,
+    "bgcqdr_and_deepbgc": 63,
+    "bgcqdr_and_antismash": 1,
+    "deepbgc_and_antismash": 2,
+    "all_three_tools": 1,
+    "antismash_contig_breakdown": [
+      {
+        "contig_acc": "AERA01002936.1",
+        "antismash_product": "RiPP-like",
+        "in_bgcqdr": false,
+        "in_deepbgc": false
+      },
+      {
+        "contig_acc": "AERA01006104.1",
+        "antismash_product": "NRPS-like",
+        "in_bgcqdr": true,
+        "in_deepbgc": true
+      },
+      {
+        "contig_acc": "AERA01026580.1",
+        "antismash_product": "redox-cofactor",
+        "in_bgcqdr": false,
+        "in_deepbgc": true
+      }
+    ]
+  }
+}

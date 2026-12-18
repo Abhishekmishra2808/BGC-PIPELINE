@@ -1,0 +1,18 @@
+{
+  "n_bgcs": 2636,
+  "n_gcfs_j70": 899,
+  "n_gcfs_j50": 243,
+  "n_singleton_gcfs_j70": 688,
+  "n_multi_member_gcfs_j70": 211,
+  "largest_gcf_j70_size": 1005,
+  "stratified_10fold_cross_fold_overlap": {
+    "pct_val_with_train_nn_j_ge_050": 92.91,
+    "pct_val_with_train_nn_j_ge_070": 72.69,
+    "pct_val_with_train_nn_j_ge_080": 59.98,
+    "pct_val_with_exact_domain_match_j_eq_100": 38.24
+  },
+  "gcf_grouped_10fold_cross_fold_overlap": {
+    "pct_val_with_train_nn_j_ge_070": 0.0,
+    "pct_val_with_train_nn_j_ge_050": 86.76
+  }
+}
