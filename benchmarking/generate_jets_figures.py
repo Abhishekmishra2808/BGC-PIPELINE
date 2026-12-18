@@ -13,6 +13,7 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -72,7 +73,7 @@ def fig2_cv_roc_auc_comparison():
     ax.set_xticklabels(labels, rotation=30, ha="right", fontsize=9)
     ax.set_ylim(0.50, 1.02)
     ax.set_ylabel("ROC-AUC (Mean ± SD across 10 Folds)")
-    ax.set_title("Comparative 10-Fold CV ROC-AUC on MiBIG 4.0: Full, PCA-Matched, and GCF-Held-Out Splits")
+    ax.set_title("Comparative 10-Fold CV ROC-AUC on MIBiG 4.0: Full, PCA-Matched, and GCF-Held-Out Splits")
     ax.legend(loc="lower left", framealpha=0.95)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
@@ -193,7 +194,7 @@ def fig6_oof_roc_curves():
         ("RandomForest_PCA6_n250", "Random Forest (PCA-6, n=250)", "#FF7F0E"),
         ("VQC_6q3L_PCA6_n250", "VQC 6q×3L (PCA-6, n=250)", "#D62728"),
     ]
-    fig, ax = plt.subplots(figsize=(6.8, 5.4))
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
     for key, label, col in selected:
         sub = df[df["model"] == key]
         fpr, tpr, _ = roc_curve(sub["y_true"], sub["y_prob"])
@@ -202,7 +203,7 @@ def fig6_oof_roc_curves():
     ax.plot([0, 1], [0, 1], "k--", lw=1.0, alpha=0.5, label="Random chance (AUC = 0.500)")
     ax.set_xlabel("False Positive Rate")
     ax.set_ylabel("True Positive Rate")
-    ax.set_title("Pooled Out-of-Fold ROC Curves Across All 2,636 MiBIG 4.0 BGCs (10-Fold CV)")
+    ax.set_title("Pooled Out-of-Fold ROC Curves Across All 2,636 MIBiG 4.0 BGCs (10-Fold CV)")
     ax.legend(loc="lower right", fontsize=8.5)
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -276,13 +277,148 @@ def fig11_edna_prediction_yield():
     return out
 
 
+def fig1_pipeline_overview():
+    """Compact two-row horizontal schematic for the seven-stage BGC-QDR pipeline."""
+    fig, ax = plt.subplots(figsize=(10.6, 3.8))
+    ax.set_xlim(0, 10.6)
+    ax.set_ylim(0, 3.8)
+    ax.axis("off")
+
+    top_stages = [
+        ("Input FASTA", "Genomic / eDNA\ncontigs", "#EBF3FA", "#1F3A60"),
+        ("1. Quality Control", "Length, N-content,\ncomplexity filter", "#D6E8F7", "#1F3A60"),
+        ("2. ORF Calling", "Prodigal\n(meta mode)", "#B8D9F2", "#1F3A60"),
+        ("3. Pfam Annotation", "Batched HMMER\nhmmscan (Pfam-A)", "#8FC2EB", "#1F3A60"),
+    ]
+    bot_stages = [
+        ("4. BGC Typing", "Domain rules &\nC_det confidence", "#64A7DF", "#12263F"),
+        ("5. Novelty Scoring", "Sequence heuristic &\nMIBiG 4.0 Jaccard", "#3F89C9", "#FFFFFF"),
+        ("6. Comparative Ranking", "Classical baselines &\nPennyLane VQC", "#2A6CA8", "#FFFFFF"),
+        ("7. Ranked Output", "S_final, JSON/CSV\n& audit logs", "#194872", "#FFFFFF"),
+    ]
+
+    box_w, box_h = 2.15, 1.05
+    xs = [0.25, 2.85, 5.45, 8.05]
+    y_top, y_bot = 2.25, 0.45
+
+    # Title
+    ax.text(5.3, 3.55, "BGC-QDR Seven-Stage Discovery and Comparative Ranking Pipeline",
+            ha="center", va="center", fontsize=11.5, fontweight="bold", color="#112233")
+
+    # Draw top row (left to right)
+    for i, (title, sub, fc, tc) in enumerate(top_stages):
+        rect = mpatches.FancyBboxPatch(
+            (xs[i], y_top), box_w, box_h,
+            boxstyle="round,pad=0.06,rounding_size=0.14",
+            facecolor=fc, edgecolor="#24405A", linewidth=1.2,
+        )
+        ax.add_patch(rect)
+        ax.text(xs[i] + box_w / 2, y_top + 0.72, title, ha="center", va="center",
+                fontsize=9.2, fontweight="bold", color=tc)
+        ax.text(xs[i] + box_w / 2, y_top + 0.30, sub, ha="center", va="center",
+                fontsize=8.0, color=tc)
+        if i < 3:
+            ax.annotate(
+                "", xy=(xs[i + 1] - 0.08, y_top + box_h / 2),
+                xytext=(xs[i] + box_w + 0.08, y_top + box_h / 2),
+                arrowprops=dict(arrowstyle="-|>", color="#334E68", lw=1.4, mutation_scale=12),
+            )
+
+    # Connector from top-right (Stage 3) down and across to bottom-left (Stage 4)
+    y_mid = 1.85
+    x_right = xs[3] + box_w / 2
+    x_left = xs[0] + box_w / 2
+    ax.plot([x_right, x_right, x_left], [y_top - 0.06, y_mid, y_mid], color="#334E68", lw=1.4)
+    ax.annotate(
+        "", xy=(x_left, y_bot + box_h + 0.07), xytext=(x_left, y_mid),
+        arrowprops=dict(arrowstyle="-|>", color="#334E68", lw=1.4, mutation_scale=12),
+    )
+
+    # Draw bottom row (left to right)
+    for i, (title, sub, fc, tc) in enumerate(bot_stages):
+        rect = mpatches.FancyBboxPatch(
+            (xs[i], y_bot), box_w, box_h,
+            boxstyle="round,pad=0.06,rounding_size=0.14",
+            facecolor=fc, edgecolor="#24405A", linewidth=1.2,
+        )
+        ax.add_patch(rect)
+        ax.text(xs[i] + box_w / 2, y_bot + 0.72, title, ha="center", va="center",
+                fontsize=9.2, fontweight="bold", color=tc)
+        ax.text(xs[i] + box_w / 2, y_bot + 0.30, sub, ha="center", va="center",
+                fontsize=8.0, color=tc)
+        if i < 3:
+            ax.annotate(
+                "", xy=(xs[i + 1] - 0.08, y_bot + box_h / 2),
+                xytext=(xs[i] + box_w + 0.08, y_bot + box_h / 2),
+                arrowprops=dict(arrowstyle="-|>", color="#334E68", lw=1.4, mutation_scale=12),
+            )
+
+    fig.tight_layout(pad=0.3)
+    out = FIG_DIR / "fig_pipeline_overview.png"
+    fig.savefig(out, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+def fig7_sco_validation():
+    """Known-genome validation plot for S. coelicolor A3(2) (no em dashes, compact aspect ratio)."""
+    sco = json.loads((ROOT / "validation_sco" / "sco_validation_report.json").read_text())
+    per = sco["per_bgc"]
+    order = ["Unknown", "Terpene", "PKS", "NRPS", "Hybrid"]
+    colors = ["#C4B06A", "#C44E52", "#4C72B0", "#55A868", "#8172B3"]
+    recalls, counts = [], []
+    for cls in order:
+        sub = [r for r in per if r["mibig_coarse"] == cls]
+        counts.append(len(sub))
+        recalls.append(sum(1 for r in sub if r["match"]) / len(sub) if sub else 0.0)
+
+    n_corr = sco["correctly_classified"]
+    n_tot = sco["total_bgcs_tested"]
+    overall = n_corr / n_tot
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.0), gridspec_kw={"width_ratios": [1.35, 1.0]})
+    y = np.arange(len(order))
+    ax1.barh(y, recalls, height=0.55, color=colors)
+    ax1.axvline(overall, color="#555555", linestyle="--", lw=1.2, label=f"Overall {100*overall:.1f}%")
+    for yi, (rec, cnt) in enumerate(zip(recalls, counts)):
+        ax1.text(rec + 0.02, yi, f"n={cnt}", va="center", ha="left", fontsize=8.5, color="#444444")
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(order)
+    ax1.invert_yaxis()
+    ax1.set_xlim(0.0, 1.15)
+    ax1.set_xlabel("Class Concordance (Recall)")
+    ax1.set_title("A. Per-Class Concordance (MIBiG 4.0, n = 17)", fontsize=10)
+    ax1.legend(loc="center right", fontsize=8.5, framealpha=0.95)
+    ax1.grid(axis="x", alpha=0.3)
+
+    ax2.pie(
+        [n_corr, n_tot - n_corr],
+        labels=["Concordant", "Discordant"],
+        autopct="%1.0f%%",
+        startangle=90,
+        colors=["#3B7A4A", "#E39A9A"],
+        wedgeprops=dict(width=0.42, edgecolor="white"),
+        textprops=dict(fontsize=9.5),
+    )
+    ax2.set_title(f"B. Overall Concordance ({n_corr}/{n_tot})", fontsize=10)
+
+    fig.suptitle("Known-Genome Validation: Streptomyces coelicolor A3(2)", fontsize=11, fontweight="bold", y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    out = FIG_DIR / "fig_sco_validation.png"
+    fig.savefig(out, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 def main() -> int:
     outs = [
+        fig1_pipeline_overview(),
         fig2_cv_roc_auc_comparison(),
         fig3_multiseed_ablation(),
         fig4_feature_importance_and_corr(),
         fig5_unified_confusion_matrices(),
         fig6_oof_roc_curves(),
+        fig7_sco_validation(),
         fig9_antismash_comparison(),
         fig11_edna_prediction_yield(),
     ]

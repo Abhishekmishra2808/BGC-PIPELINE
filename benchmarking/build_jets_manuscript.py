@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build Official JETS Revised Manuscript (.docx) — Highlighted & Clean Editions
+Build Official JETS Revised Manuscript (.docx): Highlighted & Clean Editions
 =============================================================================
 Constructs the complete revised manuscript directly inside the official JETS
 template (JETS_Template_Form_c107.docx), dynamically injecting every metric,
@@ -26,6 +26,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 REPRO = ROOT / "reproducibility"
@@ -290,36 +291,55 @@ def add_jets_figure(
     caption: str,
     img_path: Path,
     source_note: str,
-    width_cm: float = 14.8,
+    width_cm: float = 14.0,
+    max_height_cm: float = 7.6,
     changed: bool = True,
     highlight_mode: bool = True,
 ) -> None:
     if not img_path.exists():
         raise FileNotFoundError(f"Missing figure: {img_path}")
+
+    # Compute exact fitted width & height so figures never exceed page bounds or create page-break gaps
+    with Image.open(img_path) as im:
+        w_px, h_px = im.size
+    aspect = h_px / float(w_px)
+    fit_w = min(width_cm, 14.2)
+    fit_h = fit_w * aspect
+    if fit_h > max_height_cm:
+        fit_h = max_height_cm
+        fit_w = fit_h / aspect
+
     pcap = doc.add_paragraph()
     pcap.alignment = WD_ALIGN_PARAGRAPH.LEFT
     pcap.paragraph_format.first_line_indent = Cm(0.0)
-    pcap.paragraph_format.space_before = Pt(6)
-    pcap.paragraph_format.space_after = Pt(4)
+    pcap.paragraph_format.left_indent = Cm(0.0)
+    pcap.paragraph_format.space_before = Pt(4)
+    pcap.paragraph_format.space_after = Pt(2)
     pcap.paragraph_format.keep_with_next = True
+    pcap.paragraph_format.keep_together = True
     add_formatted_runs(
-        pcap, f"**Figure {fig_num}:** {caption}", size_pt=10.0, highlight=(changed and highlight_mode)
+        pcap, f"**Figure {fig_num}:** {caption}", size_pt=9.5, highlight=(changed and highlight_mode)
     )
 
     pimg = doc.add_paragraph()
     pimg.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    pimg.paragraph_format.space_before = Pt(2)
-    pimg.paragraph_format.space_after = Pt(2)
+    pimg.paragraph_format.first_line_indent = Cm(0.0)
+    pimg.paragraph_format.left_indent = Cm(0.0)
+    pimg.paragraph_format.space_before = Pt(0)
+    pimg.paragraph_format.space_after = Pt(1)
     pimg.paragraph_format.keep_with_next = True
-    pimg.add_run().add_picture(str(img_path), width=Cm(width_cm))
+    pimg.paragraph_format.keep_together = True
+    pimg.add_run().add_picture(str(img_path), width=Cm(round(fit_w, 2)))
 
     psrc = doc.add_paragraph()
-    psrc.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    psrc.alignment = WD_ALIGN_PARAGRAPH.LEFT
     psrc.paragraph_format.first_line_indent = Cm(0.0)
-    psrc.paragraph_format.space_before = Pt(2)
-    psrc.paragraph_format.space_after = Pt(6)
+    psrc.paragraph_format.left_indent = Cm(0.0)
+    psrc.paragraph_format.space_before = Pt(1)
+    psrc.paragraph_format.space_after = Pt(4)
+    psrc.paragraph_format.keep_together = True
     add_formatted_runs(
-        psrc, f"*Source:* {source_note}", size_pt=9.5, highlight=(changed and highlight_mode)
+        psrc, f"*Source:* {source_note}", size_pt=9.0, highlight=(changed and highlight_mode)
     )
 
 
@@ -340,7 +360,8 @@ def add_apa7_reference(
     hl = is_new_ref and highlight_mode
 
     yr_str = str(ref.get("year_label", ref["year"]))
-    r1 = p.add_run(f"{ref['authors_apa']} ({yr_str}). {ref['title']}. ")
+    clean_title = ref["title"].replace("—", ": ")
+    r1 = p.add_run(f"{ref['authors_apa']} ({yr_str}). {clean_title}. ")
     style_run(r1, size_pt=10.0, highlight=hl)
 
     journal = ref.get("journal", "")
@@ -559,52 +580,52 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "1. Introduction", level=1, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Natural products synthesized by microbial secondary metabolic pathways remain a cornerstone of "
-        "antibiotic, immunosuppressant, antifungal, and anticancer drug discovery (Atanasov et al., 2021; "
-        "Newman & Cragg, 2020). Biosynthetic gene clusters (BGCs)—physically colocalized genomic loci "
-        "encoding polyketide synthases (PKS), non-ribosomal peptide synthetases (NRPS), ribosomally "
-        "synthesized and post-translationally modified peptides (RiPPs), terpene cyclases, and tailoring "
-        "enzymes—form the genetic blueprint of this chemical diversity (Medema et al., 2015). "
-        "Culture-independent metagenomic sequencing of environmental DNA (eDNA) has uncovered vast "
-        "uncultured biosynthetic potential across soils and engineered microbial ecosystems "
-        "(Charlop-Powers et al., 2014; Crits-Christoph et al., 2018), yet eDNA assemblies are typically "
-        "fragmented, partial, and difficult to prioritize for downstream heterologous expression.",
+        "Microbial secondary metabolites constitute a primary source of antibiotic, immunosuppressant, "
+        "antifungal, and antineoplastic compounds (Atanasov et al., 2021; Newman & Cragg, 2020). "
+        "Biosynthetic gene clusters (BGCs), defined as physically colocalized genomic loci encoding "
+        "polyketide synthases (PKS), non-ribosomal peptide synthetases (NRPS), ribosomally synthesized "
+        "and post-translationally modified peptides (RiPPs), terpene cyclases, and tailoring enzymes, "
+        "govern the synthesis of these molecules (Medema et al., 2015). Culture-independent metagenomic "
+        "sequencing of environmental DNA (eDNA) has revealed extensive uncharacterized biosynthetic "
+        "capacity across soil and engineered microbial communities (Charlop-Powers et al., 2014; "
+        "Crits-Christoph et al., 2018). However, eDNA assemblies are frequently fragmented and partial, "
+        "which complicates candidate identification and prioritization for heterologous expression.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "Mature genome-mining tools such as antiSMASH (Blin et al., 2023; Weber et al., 2015), DeepBGC "
-        "(Hannigan et al., 2019), and PRISM (Skinnider et al., 2020) excel at detecting and typing "
-        "biosynthetic loci in complete or near-complete genomes. However, few open-source workflows "
-        "integrate contig quality control, fragmented-assembly domain detection, novelty scoring, and "
-        "supervised candidate prioritization within one reproducible CLI pipeline. Simultaneously, while "
-        "curated community resources such as MIBiG 4.0 provide 2,636 standardized BGC records "
-        "(Zdouc et al., 2025), whether variational quantum classifiers (VQCs) offer practical utility on "
-        "tabular biosynthetic domain features—and how their performance separates representation "
-        "compression from quantum inductive bias—remains an empirical question requiring disciplined "
-        "benchmarking (Bowles et al., 2024; Cerezo et al., 2021).",
+        "Established genome-mining tools such as antiSMASH (Blin et al., 2023; Weber et al., 2015), "
+        "DeepBGC (Hannigan et al., 2019), and PRISM (Skinnider et al., 2020) provide high accuracy on "
+        "complete or near-complete genomes, whereas fewer open-source pipelines combine contig quality "
+        "control, fragmented-assembly domain detection, novelty estimation, and supervised ranking within "
+        "a single reproducible command-line workflow. In parallel, curated repositories such as MIBiG 4.0 "
+        "now contain 2,636 standardized BGC entries (Zdouc et al., 2025), enabling systematic evaluation "
+        "of emerging machine learning architectures. Whether variational quantum classifiers (VQCs) offer "
+        "competitive performance on tabular biosynthetic domain features, and to what extent observed "
+        "differences stem from dimensionality reduction versus model class, remains an empirical question "
+        "requiring controlled benchmarking (Bowles et al., 2024; Cerezo et al., 2021).",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "We present **BGC-QDR**, an integrated, open-source bioinformatics pipeline for BGC discovery and "
-        "comparative quantum–classical candidate ranking from genomic or metagenomic FASTA inputs. "
-        "Rather than claiming quantum computational advantage, we position BGC-QDR as an auditable "
-        "engineering framework and empirical benchmark contrasting a PennyLane VQC (Bergholm et al., 2022) "
-        "against full-feature, PCA-matched, and training-budget-matched classical baselines under both "
-        "stratified and homology-aware Gene Cluster Family (GCF)-held-out cross-validation. Our core "
-        "contributions are: (1) a seven-stage open-source pipeline supporting fragmented eDNA contigs, "
-        "with full end-to-end VQC ranking demonstrated on a 121-candidate ≥5 kb activated-sludge subset "
-        "and batched detection scaling to 537 full-assembly candidates; (2) a fully audited 20-feature "
-        "biosynthetic representation and record-level MIBiG 4.0 dataset with explicit label provenance; "
-        "(3) unified 10-fold stratified and GCF-held-out benchmarks with PCA-matched baselines, "
+        "In this paper, we describe BGC-QDR, an open-source bioinformatics pipeline for BGC detection "
+        "and comparative quantum–classical candidate ranking from genomic and metagenomic FASTA inputs. "
+        "Rather than asserting quantum computational advantage, we present BGC-QDR as an engineering "
+        "platform and empirical benchmark comparing a PennyLane VQC (Bergholm et al., 2022) against "
+        "full-feature, PCA-matched, and training-budget-matched classical models under both stratified "
+        "and homology-aware Gene Cluster Family (GCF)-held-out cross-validation. The main contributions "
+        "of this study are: (1) a seven-stage open-source pipeline supporting fragmented eDNA contigs, "
+        "with end-to-end VQC ranking evaluated on a 121-candidate ≥5 kb activated-sludge subset and "
+        "batched detection scaling to 537 full-assembly candidates; (2) a 20-feature biosynthetic "
+        "representation and record-level MIBiG 4.0 benchmark dataset with documented label provenance; "
+        "(3) unified 10-fold stratified and GCF-held-out evaluations incorporating PCA-matched baselines, "
         "Holm–Bonferroni multiplicity adjustment, multi-seed VQC ablation, and held-out permutation "
-        "importance; and (4) external comparisons against antiSMASH 7.1.0 and DeepBGC 0.1.31 backed by a "
-        "complete public reproducibility archive.",
+        "importance; and (4) external comparisons against antiSMASH 7.1.0 and DeepBGC 0.1.31 accompanied "
+        "by a public reproducibility archive.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -616,21 +637,19 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "2.1 Rule-Based and Machine Learning BGC Detection", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Computational genome mining for secondary metabolism has evolved along two complementary axes: "
-        "curated rule-based HMM detection and probabilistic or deep neural sequence modeling. Early and "
-        "contemporary versions of antiSMASH combine profile hidden Markov models (HMMER; Eddy, 2011) "
-        "against Pfam (Mistry et al., 2021) and custom biosynthetic signatures with expert-curated "
-        "cluster rules and Prodigal gene prediction (Blin et al., 2023; Hyatt et al., 2010; Weber et al., "
-        "2015). PRISM extends rule-based identification with combinatorial chemical structure prediction "
-        "across diverse natural product scaffolds (Skinnider et al., 2020). Because deterministic rule "
-        "sets can miss atypical or truncated architectures, DeepBGC introduced bidirectional long "
-        "short-term memory (BiLSTM) networks operating over Pfam2vec domain embeddings to increase "
-        "detection breadth on novel loci (Hannigan et al., 2019). Subsequent models such as GECCO "
-        "(Carroll et al., 2021) and SanntiS (Sanchez et al., 2023) apply conditional random fields and "
-        "self-attention neural architectures, respectively, to improve boundary localization and "
-        "generalization across uncharacterized metagenomic lineages. BGC-QDR adopts an interpretable "
-        "Prodigal–Pfam–rule detection backbone designed to remain transparent on short eDNA contigs "
-        "where long-range flanking genes are frequently absent.",
+        "Computational genome mining for secondary metabolism relies on two principal paradigms: "
+        "curated rule-based HMM detection and probabilistic or neural sequence modeling. Versions of "
+        "antiSMASH combine profile hidden Markov models (HMMER; Eddy, 2011) over Pfam (Mistry et al., "
+        "2021) and specialized biosynthetic profiles with curated cluster rules and Prodigal gene "
+        "prediction (Blin et al., 2023; Hyatt et al., 2010; Weber et al., 2015). PRISM pairs rule-based "
+        "identification with combinatorial chemical structure prediction across natural product scaffolds "
+        "(Skinnider et al., 2020). Because fixed rule sets can overlook atypical or truncated loci, "
+        "DeepBGC applies bidirectional long short-term memory (BiLSTM) networks over Pfam2vec domain "
+        "embeddings to broaden detection across uncharacterized regions (Hannigan et al., 2019). More "
+        "recent methods, including GECCO (Carroll et al., 2021) and SanntiS (Sanchez et al., 2023), "
+        "employ conditional random fields and self-attention neural networks to improve boundary "
+        "localization across divergent metagenomic lineages. BGC-QDR uses an interpretable Prodigal, "
+        "Pfam, and rule-based detection backbone suited to short eDNA contigs lacking full flanking regions.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -639,56 +658,54 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "2.2 Metagenomic BGC Profiling, Databases, and Activity Prioritization", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Large-scale environmental mining relies on standardized reference repositories and family-level "
-        "clustering frameworks. The Minimum Information about a Biosynthetic Gene Cluster (MIBiG) "
-        "standard established community-curated metadata linking BGC sequences to known compounds "
-        "(Medema et al., 2015), expanding iteratively through MIBiG 3.0 (Terlouw et al., 2023) to "
-        "MIBiG 4.0 with 2,636 standardized entries (Zdouc et al., 2025). To organize tens of thousands "
-        "of putative clusters, BiG-SCAPE and CORASON compute composite domain-similarity distances to "
-        "group BGCs into Gene Cluster Families (GCFs) and phylogenetic networks (Navarro-Muñoz et al., "
-        "2020), while BiG-SLiCE and BiG-FAM scale GCF indexing to over one million clusters via linear "
-        "clustering in domain-feature space (Kautsar et al., 2021a, 2021b). Metagenomic profiling "
-        "workflows including BiG-MAP (Pascal Andreu et al., 2021) and METABOLIC (Zhou et al., 2022) "
-        "quantify cluster abundance and functional pathways across cohorts. Parallel work has examined "
-        "supervised bioactivity prediction directly from BGC domain features (Riedling et al., 2024), "
-        "highlighting both the informativeness of modular domain composition and the difficulty of "
-        "generalizing across homologous biosynthetic families without similarity-aware evaluation splits.",
+        "Environmental genome mining depends on standardized reference catalogs and family-level "
+        "clustering tools. The Minimum Information about a Biosynthetic Gene Cluster (MIBiG) standard "
+        "established curated metadata linking BGC sequences to characterized compounds (Medema et al., "
+        "2015), expanding through MIBiG 3.0 (Terlouw et al., 2023) to MIBiG 4.0 with 2,636 entries "
+        "(Zdouc et al., 2025). To organize large collections of predicted clusters, BiG-SCAPE and CORASON "
+        "compute composite domain-similarity distances to assemble Gene Cluster Families (GCFs) and "
+        "phylogenetic networks (Navarro-Muñoz et al., 2020), while BiG-SLiCE and BiG-FAM scale GCF "
+        "indexing beyond one million clusters using linear clustering in domain-feature space (Kautsar "
+        "et al., 2021a, 2021b). Metagenomic profiling tools including BiG-MAP (Pascal Andreu et al., 2021) "
+        "and METABOLIC (Zhou et al., 2022) quantify cluster abundance and metabolic pathways across "
+        "samples. Related work has investigated supervised bioactivity prediction from BGC domain "
+        "features (Riedling et al., 2024), demonstrating both the predictive signal of modular domain "
+        "profiles and the need for similarity-aware evaluation splits across homologous families.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
 
-    add_heading(doc, "2.3 Quantum Machine Learning and Rigorous Comparative Benchmarking", level=2, changed=True, highlight_mode=highlight_mode)
+    add_heading(doc, "2.3 Quantum Machine Learning and Comparative Benchmarking", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
         "Variational quantum algorithms encode classical feature vectors into parameterized quantum "
-        "circuits optimized via hybrid quantum–classical gradient loops (Cerezo et al., 2021; Havlíček "
-        "et al., 2019; Schuld et al., 2020), implemented in differentiable software stacks such as "
-        "PennyLane (Bergholm et al., 2022). Although early theoretical studies investigated quantum "
-        "feature spaces and expressibility (Abbas et al., 2021), subsequent foundational analyses showed "
-        "that deep parameterized circuits suffer from exponentially vanishing gradients—barren plateaus "
-        "(McClean et al., 2018)—and that classical learners equipped with training data often match or "
-        "surpass quantum models on practical datasets (Huang et al., 2021). Comprehensive empirical "
-        "audits emphasize that fair QML benchmarking requires identical splits, matched feature "
-        "preprocessing, multiple random seeds, and strong classical baselines such as Random Forests "
-        "(Bowles et al., 2024; Breiman, 2001; Pedregosa et al., 2011).",
+        "circuits trained through hybrid quantum–classical optimization (Cerezo et al., 2021; Havlíček "
+        "et al., 2019; Schuld et al., 2020) using differentiable frameworks such as PennyLane (Bergholm "
+        "et al., 2022). While theoretical analyses have examined quantum feature maps and model "
+        "expressibility (Abbas et al., 2021), subsequent studies established that deep parameterized "
+        "circuits encounter exponentially vanishing gradients, termed barren plateaus (McClean et al., "
+        "2018), and that classical models with access to training data frequently match or outperform "
+        "quantum classifiers on practical tasks (Huang et al., 2021). Empirical QML benchmark studies "
+        "emphasize identical data splits, matched feature preprocessing, multi-seed reporting, and strong "
+        "classical baselines such as Random Forests (Bowles et al., 2024; Breiman, 2001; Pedregosa et al., "
+        "2011).",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "Rigorous algorithm comparison also demands disciplined statistical methodology. Under class "
+        "Sound algorithmic comparison also requires appropriate statistical controls. Under class "
         "imbalance, threshold-independent receiver operating characteristic area under the curve "
-        "(ROC-AUC) provides a fairer ranking summary than raw accuracy alone (Fawcett, 2006). Because "
-        "repeated pairwise comparisons inflate Type I error, family-wise error control such as the "
-        "Holm–Bonferroni step-down procedure is essential (Holm, 1979), alongside explicit recognition "
-        "that cross-validation fold scores violate strict sample independence (Demšar, 2006; Dietterich, "
-        "1998; Nadeau & Bengio, 2003). Furthermore, impurity-based (Mean Decrease in Impurity, MDI) "
-        "Random Forest variable importance is well known to exhibit bias toward continuous or correlated "
-        "predictors (Strobl et al., 2007), motivating held-out permutation importance paired with "
-        "correlation diagnostics (Altmann et al., 2010). BGC-QDR integrates these statistical safeguards "
-        "directly into an empirical bioinformatics benchmark.",
+        "(ROC-AUC) provides a more informative ranking measure than accuracy alone (Fawcett, 2006). "
+        "Because multiple pairwise comparisons inflate family-wise Type I error, step-down procedures "
+        "such as Holm–Bonferroni adjustment are required (Holm, 1979), together with variance corrections "
+        "acknowledging that cross-validation folds share training instances (Demšar, 2006; Dietterich, "
+        "1998; Nadeau & Bengio, 2003). In addition, Mean Decrease in Impurity (MDI) importance in Random "
+        "Forests is biased toward continuous and correlated features (Strobl et al., 2007), motivating "
+        "held-out permutation importance paired with correlation analysis (Altmann et al., 2010). These "
+        "methodological controls are incorporated directly into the BGC-QDR evaluation protocol.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -700,18 +717,18 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "3.1 End-to-End Pipeline Architecture", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Figure 1 summarizes the seven-stage BGC-QDR workflow implemented in Python (`scripts/run_pipeline.py`). "
-        "Input genomic or metagenomic FASTA sequences pass sequentially through: (1) input quality "
-        "control filtering short, low-complexity, high-N, and synthetic contigs; (2) prokaryotic open "
-        "reading frame (ORF) prediction using Prodigal in metagenomic mode (Hyatt et al., 2010); "
-        "(3) batched Pfam-A profile HMM domain annotation using HMMER (`hmmscan`, E-value ≤ 1×10⁻⁵, "
-        "default batch size 250 proteins to prevent memory/timeout failures on large metagenomes; Eddy, "
+        "Figure 1 illustrates the seven-stage BGC-QDR workflow implemented in Python (`scripts/run_pipeline.py`). "
+        "Input genomic or metagenomic FASTA sequences are processed sequentially through: (1) contig "
+        "quality control removing short, low-complexity, high-N, and synthetic sequences; (2) prokaryotic "
+        "open reading frame (ORF) calling via Prodigal in metagenomic mode (Hyatt et al., 2010); "
+        "(3) batched Pfam-A profile HMM annotation using HMMER (`hmmscan`, E-value ≤ 1×10⁻⁵, default "
+        "batch size of 250 proteins to avoid memory and timeout failures on large metagenomes; Eddy, "
         "2011; Mistry et al., 2021); (4) rule-based BGC classification (`scripts/classify_bgcs.py`) "
-        "assigning PKS, NRPS, PKS-NRPS hybrid, RiPP (requiring precursor–modifying enzyme AND logic), "
-        "Terpene, or Other classes together with a deterministic detection confidence score and ORF "
-        "completeness tag; (5) novelty assessment against MIBiG 4.0; (6) comparative quantum–classical "
-        "prioritization using a PennyLane VQC (`scripts/vqc_ranking.py`); and (7) structured JSON/CSV "
-        "reporting with audit logs.",
+        "assigning PKS, NRPS, PKS-NRPS hybrid, RiPP (requiring both precursor and modifying-enzyme "
+        "domains), Terpene, or Other classes alongside a deterministic detection confidence score and "
+        "ORF completeness tag; (5) novelty estimation against MIBiG 4.0; (6) comparative "
+        "quantum–classical candidate ranking via PennyLane (`scripts/vqc_ranking.py`); and (7) structured "
+        "JSON and CSV reporting with execution logs.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -719,31 +736,31 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_jets_figure(
         doc,
         fig_num=1,
-        caption="BGC-QDR seven-stage end-to-end discovery and comparative quantum–classical ranking pipeline.",
+        caption="BGC-QDR seven-stage discovery and comparative quantum–classical ranking pipeline.",
         img_path=FIG_DIR / "fig_pipeline_overview.png",
-        source_note="Authors' elaboration (`benchmarking/generate_pipeline_figure.py`).",
-        width_cm=15.0,
-        changed=False,
+        source_note="Authors' elaboration (`benchmarking/generate_jets_figures.py`).",
+        width_cm=14.0,
+        max_height_cm=6.2,
+        changed=True,
         highlight_mode=highlight_mode,
     )
 
-    add_heading(doc, "3.2 Feature Representation and Exact Preprocessing", level=2, changed=True, highlight_mode=highlight_mode)
+    add_heading(doc, "3.2 Feature Representation and Preprocessing", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Each BGC locus is represented as a 20-dimensional feature vector combining three groups: "
+        "Each BGC locus is encoded as a 20-dimensional feature vector spanning three categories: "
         "(a) 15 biosynthetic domain counts parsed from `sec_met_domain` annotations (`PKS_KS`, `PKS_AT`, "
         "`PP-binding`, `mod_KS`, `hyb_KS`, `itr_KS`, `AMP-binding`, `Condensation`, `p450`, "
         "`Glycos_transf_1`, `MGT`, `adh_short`, `ADH_zinc_N`, `Abhydrolase_6`, and `RmlD_sub_bind`); "
-        "(b) 2 structural features (`cluster_length_kb` and `module_count`, defined as the sum of KS and "
-        "AMP-binding domain counts); and (c) 3 biological diversity/context proxies (`domain_entropy` "
+        "(b) 2 structural descriptors (`cluster_length_kb` and `module_count`, computed as the sum of KS "
+        "and AMP-binding counts); and (c) 3 diversity and functional context features (`domain_entropy`, "
         "computed as Shannon entropy over observed domain types, `tailoring_count`, and `resistance_count`). "
-        "All missing domain counts are deterministically encoded as zero (0 missing values across all "
-        "2,636 records; records with zero `sec_met_domain` hits receive entropy 0.0, with no statistical "
-        "imputation). StandardScaler and, where applicable, Principal Component Analysis (PCA) are fitted "
-        "strictly inside each training fold to prevent data leakage. For VQC angle embedding, the "
-        "*n* PCA components (matching qubit count *n*) are min–max scaled from training-fold bounds to "
-        "the interval [-1, 1] radians—correcting a typographical error in our initial preprint that "
-        "stated [0, π]—before RY rotation encoding.",
+        "Absent domain counts are encoded deterministically as zero, yielding zero missing values across "
+        "all 2,636 records without statistical imputation; records with no `sec_met_domain` hits receive "
+        "an entropy of 0.0. Both `StandardScaler` and Principal Component Analysis (PCA) are fitted "
+        "exclusively on each training fold. For VQC angle embedding, the *n* PCA components (matching "
+        "qubit count *n*) are min–max scaled using training-fold bounds to [-1, 1] radians prior to RY "
+        "rotation encoding.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -752,34 +769,31 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "3.3 Target Label Construction, Provenance, and Scope", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "To ensure complete transparency regarding foundational target validity, we document the exact "
-        "deterministic extraction rule applied to all 2,636 GenBank records in MIBiG 4.0 "
-        "(`data/mibig_gbk_4.0/`, Zdouc et al., 2025; full record-level provenance exported to "
-        "`reproducibility/mibig_4.0_dataset.csv`). For each record, the parser reads the `subregion` "
-        "qualifier `label` (biosynthetic superfamily) and record `comment`: entries assigned to major "
-        "pharmaceutically exploited biosynthetic superfamilies (`PKS`, `NRPS`, `ribosomal`, `terpene`) "
-        "receive binary label *y* = 1, whereas `saccharide` and `other` entries receive *y* = 0; a "
-        "comment-keyword fallback (`antibiotic`, `antimicrobial`, `antifungal`, `anticancer`, `antitumor`, "
-        "`cytotoxic`, `antiviral`, `herbicidal`) exists for unlabeled entries. Auditing all 2,636 MIBiG "
-        f"4.0 files reveals that **100% of labels** were determined strictly by biosynthetic superfamily "
-        f"membership (`active_class_match`: {prov['rule_trigger_counts']['active_class_match']:,} [82.0%]; "
+        "Binary classification targets were extracted deterministically from all 2,636 GenBank records "
+        "in MIBiG 4.0 (`data/mibig_gbk_4.0/`, Zdouc et al., 2025; record-level provenance is archived in "
+        "`reproducibility/mibig_4.0_dataset.csv`). For each entry, the parser inspects the `subregion` "
+        "qualifier `label` (biosynthetic superfamily) and record `comment`. Entries belonging to the "
+        "major pharmaceutically targeted superfamilies (`PKS`, `NRPS`, `ribosomal`, `terpene`) are "
+        "assigned *y* = 1, whereas `saccharide` and `other` entries are assigned *y* = 0; a comment-"
+        "keyword fallback (`antibiotic`, `antimicrobial`, `antifungal`, `anticancer`, `antitumor`, "
+        "`cytotoxic`, `antiviral`, `herbicidal`) handles unlabeled records. Across all 2,636 MIBiG 4.0 "
+        "files, 100% of labels were assigned directly by biosynthetic superfamily membership "
+        f"(`active_class_match`: {prov['rule_trigger_counts']['active_class_match']:,} [82.0%]; "
         f"`inactive_class_match`: {prov['rule_trigger_counts']['inactive_class_match']:,} [18.0%]; "
-        f"`comment_keyword_match`: 0; skipped files: 0).",
+        "`comment_keyword_match`: 0; skipped files: 0).",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "Crucially, we explicitly reframe this binary target as a **biosynthetic-superfamily "
-        "drug-potential proxy** rather than clinically validated therapeutic efficacy. Characterized "
-        "biosynthesis in MIBiG is not synonymous with approved pharmacological activity, and because the "
-        "20 input features include canonical PKS/NRPS/tailoring domain counts, partial structural "
-        "coupling exists between predictors and the superfamily proxy. Consequently, absolute ROC-AUC "
-        "values measure how accurately each classifier recovers canonical pharmaceutically prioritized "
-        "biosynthetic architectures under class imbalance (82.0% / 18.0%), making the benchmark strictly "
-        "valid for **comparative quantum–classical model evaluation** rather than direct clinical "
-        "bioactivity prediction.",
+        "Accordingly, this binary target represents a *biosynthetic-superfamily drug-potential proxy* "
+        "rather than clinically verified pharmacological efficacy. Characterized cluster membership in "
+        "MIBiG does not equate to clinical bioactivity, and partial structural coupling exists between "
+        "the 20 domain-based predictors and superfamily labels. Reported ROC-AUC values therefore "
+        "quantify each model's ability to discriminate canonical pharmaceutically prioritized "
+        "biosynthetic architectures under an 82.0% / 18.0% class ratio, establishing a controlled task "
+        "for comparative quantum–classical benchmarking rather than direct therapeutic prediction.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -788,43 +802,42 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "3.4 Homology-Aware GCF Clustering and Unified Cross-Validation Protocol", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Standard stratified cross-validation preserves the 82/18 class ratio across folds but allows "
-        "homologous BGCs with near-identical domain architectures to appear in both training and "
-        "validation partitions. To quantify and control this generalization risk, we extracted the full "
-        "unique `sec_met_domain` set *D_i* for every MIBiG 4.0 record and computed exact pairwise "
-        "Jaccard similarity *J*(*D_i*, *D_j*) = |*D_i* ∩ *D_j*| / |*D_i* ∪ *D_j*| across all 2,636 BGCs, "
-        "mirroring the domain-content similarity component of BiG-SCAPE (Navarro-Muñoz et al., 2020). "
-        f"In standard stratified 10-fold CV, **{hom['stratified_10fold_cross_fold_overlap']['pct_val_with_train_nn_j_ge_070']:.2f}%** "
-        f"of validation BGCs share domain-set Jaccard ≥ 0.70 with at least one training-fold cluster, "
-        f"and **{hom['stratified_10fold_cross_fold_overlap']['pct_val_with_exact_domain_match_j_eq_100']:.2f}%** "
-        "have an exact (*J* = 1.00) domain-set match in training. We therefore constructed "
-        f"**{hom['n_gcfs_j70']:,} Domain-Architecture Gene Cluster Families (GCFs)** via single-linkage "
-        f"connected components at *J* ≥ 0.70 (analogous to BiG-SCAPE distance cutoff *c* = 0.30; "
+        "Standard stratified cross-validation preserves class proportions across folds but permits "
+        "homologous BGCs with highly similar domain architectures to appear in both training and test "
+        "sets. To quantify cross-fold redundancy, we extracted the unique `sec_met_domain` set *D_i* for "
+        "each MIBiG 4.0 record and computed pairwise Jaccard similarity *J*(*D_i*, *D_j*) = |*D_i* ∩ *D_j*| "
+        "/ |*D_i* ∪ *D_j*| across all 2,636 clusters, following the domain-content similarity component "
+        "of BiG-SCAPE (Navarro-Muñoz et al., 2020). Under standard 10-fold stratified CV, "
+        f"{hom['stratified_10fold_cross_fold_overlap']['pct_val_with_train_nn_j_ge_070']:.2f}% of "
+        "validation BGCs share *J* ≥ 0.70 with at least one training cluster, and "
+        f"{hom['stratified_10fold_cross_fold_overlap']['pct_val_with_exact_domain_match_j_eq_100']:.2f}% "
+        "have an exact (*J* = 1.00) domain-set match in training. We therefore grouped all 2,636 BGCs "
+        f"into {hom['n_gcfs_j70']:,} Domain-Architecture Gene Cluster Families (GCFs) via single-linkage "
+        f"connected components at *J* ≥ 0.70 (corresponding to BiG-SCAPE distance cutoff *c* = 0.30; "
         f"{hom['n_multi_member_gcfs_j70']} multi-member families and {hom['n_singleton_gcfs_j70']} "
-        "singletons) and performed **10-fold GCF-held-out `StratifiedGroupKFold`**, reducing cross-fold "
-        "overlap at *J* ≥ 0.70 strictly to **0.00%**.",
+        "singletons) and performed 10-fold GCF-held-out `StratifiedGroupKFold`, reducing cross-fold "
+        "overlap at *J* ≥ 0.70 to 0.00%.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "To eliminate the split and hyperparameter discrepancies identified during editorial audit, we "
-        "executed a **single unified 10-fold evaluation script** (`benchmarking/run_jets_audit_suite.py`, "
-        "random seed 42) in which every model is evaluated on the **exact same full validation folds** "
-        "(all 2,636 out-of-fold BGCs; mean 263.6 samples/fold). To disentangle feature compression from "
-        "model family, we benchmark four model tiers on identical splits: (i) full 20-feature classical "
-        "baselines—Random Forest (200 trees, max depth 10, balanced class weights), Logistic Regression "
-        "(L2, *C* = 1.0, balanced weights), and MLP (128–64–32, early stopping); (ii) **PCA-matched "
-        "classical baselines** receiving 4, 6, or 8 PCA components fitted within each fold; "
-        "(iii) **representation- and budget-matched classical baselines** trained on the exact same "
-        "250-sample stratified subsample and 6 PCA components used by the VQC; and (iv) the PennyLane "
-        "VQC (6 qubits × 3 `StronglyEntanglingLayers`, 54 parameters, Adam *lr* = 0.02, 60 epochs, batch "
-        "size 5, class-weighted binary cross-entropy with weight cap 3.0, evaluated on `default.qubit` "
-        "with PyTorch backpropagation). Crucially, VQC best-epoch checkpointing uses an internal 50-sample "
-        "stratified validation split carved strictly from the training fold, ensuring zero test-fold "
-        "leakage. Every record's fold assignment, true label, predicted probability, and predicted class "
-        "is archived in `reproducibility/cv_predictions_stratified.csv` and `cv_predictions_gcf_grouped.csv`.",
+        "All models were evaluated using a single unified 10-fold cross-validation pipeline "
+        "(`benchmarking/run_jets_audit_suite.py`, random seed 42) over identical full validation folds "
+        "(2,636 out-of-fold BGCs in total; mean 263.6 per fold). To separate dimensionality reduction "
+        "from model class, four evaluation tiers were tested on identical splits: (i) full 20-feature "
+        "classical baselines consisting of Random Forest (200 trees, max depth 10, balanced class weights), "
+        "Logistic Regression (L2 regularization, *C* = 1.0, balanced weights), and MLP (128–64–32 hidden "
+        "units with early stopping); (ii) PCA-matched classical baselines receiving 4, 6, or 8 training-"
+        "fold PCA components; (iii) representation- and budget-matched classical baselines trained on the "
+        "same 250-sample stratified subsample and 6 PCA components used by the VQC; and (iv) the "
+        "PennyLane VQC (6 qubits × 3 `StronglyEntanglingLayers`, 54 trainable parameters, Adam *lr* = "
+        "0.02, 60 epochs, batch size 5, class-weighted binary cross-entropy capped at weight 3.0, "
+        "verified on `default.qubit`). VQC best-epoch checkpointing used an internal 50-sample stratified "
+        "validation split carved from each training fold, preventing test-fold leakage. Per-record fold "
+        "indices, true labels, predicted probabilities, and predicted classes are archived in "
+        "`reproducibility/cv_predictions_stratified.csv` and `cv_predictions_gcf_grouped.csv`.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -833,31 +846,28 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "3.5 Multi-Seed Architecture Ablation, Statistical Testing, and Feature Diagnostics", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Because single-split ablation on 80 validation points cannot reliably distinguish closely "
-        "performing circuits, we evaluated all five VQC architectures (4q×2L, 4q×3L, 6q×2L, 6q×3L, 8q×2L) "
-        "across **five independent random seeds** (42–46). For each seed, we generated a fresh stratified "
-        "85/15 split, trained on 250 samples with an internal 80-sample early-stopping set strictly from "
-        "the training partition, and evaluated on the full untouched 15% hold-out test set (*n* = 396 "
-        "BGCs/seed), reporting mean ± sample SD and 95% *t*-confidence intervals.",
+        "To account for initialization variance in variational quantum circuits, all five VQC "
+        "configurations (4q×2L, 4q×3L, 6q×2L, 6q×3L, 8q×2L) were evaluated across five independent "
+        "random seeds (42–46). Each seed generated a fresh stratified 85/15 split, trained on 250 "
+        "samples with an internal 80-sample early-stopping set drawn from the training pool, and "
+        "evaluated on the untouched 15% hold-out test set (*n* = 396 BGCs per seed), reporting mean ± "
+        "sample SD and 95% *t*-confidence intervals.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "For statistical benchmarking, we pre-specified three pairwise comparison families on per-fold "
-        "ROC-AUC (three tests per family: VQC versus Random Forest, Logistic Regression, and MLP, "
-        "respectively under full 20-feature, PCA-6 full-data, and PCA-6 *n* = 250 regimes). For each "
-        "comparison we report the two-sided Wilcoxon signed-rank statistic *W*, unadjusted *p*-value, "
-        "**Holm–Bonferroni multiplicity-adjusted *p*-value** (Holm, 1979), mean paired ΔAUC with 95% "
-        "confidence interval, and matched-pairs rank-biserial correlation *r*_rb as a nonparametric effect "
-        "size. Recognizing that overlapping 10-fold CV training sets violate strict fold independence "
-        "(Dietterich, 1998; Demšar, 2006), we additionally report the **Nadeau–Bengio corrected resampled "
-        "*t*-test** accounting for training/test overlap variance inflation (Nadeau & Bengio, 2003). "
-        "For feature interpretability, we complement Random Forest MDI importance with **held-out "
-        "permutation importance** (ROC-AUC scoring, 20 permutations per fold across 10 folds; Altmann "
-        "et al., 2010) and a 20×20 Spearman rank correlation matrix to diagnose predictor collinearity "
-        "(Strobl et al., 2007).",
+        "Statistical comparisons were organized into three pre-specified pairwise families on per-fold "
+        "ROC-AUC (three tests per family: VQC versus Random Forest, Logistic Regression, and MLP under "
+        "full 20-feature, PCA-6 full-data, and PCA-6 *n* = 250 regimes). For each pair we report the "
+        "two-sided Wilcoxon signed-rank statistic *W*, unadjusted *p*-value, Holm–Bonferroni adjusted "
+        "*p*-value (Holm, 1979), mean paired ΔAUC with 95% confidence interval, and matched-pairs "
+        "rank-biserial correlation *r*_rb. Because 10-fold training partitions overlap and violate strict "
+        "independence (Dietterich, 1998; Demšar, 2006), we also report the Nadeau–Bengio corrected "
+        "resampled *t*-test (Nadeau & Bengio, 2003). For feature diagnostics, Random Forest MDI "
+        "importance is paired with held-out ROC-AUC permutation importance (20 repeats per fold across "
+        "10 folds; Altmann et al., 2010) and a 20×20 Spearman rank correlation matrix (Strobl et al., 2007).",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -866,11 +876,11 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "3.6 Novelty Formulation and Composite Ranking Equations", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "To resolve ambiguity between novelty assessment and candidate scoring, we explicitly document "
-        "the mathematical formulation implemented across BGC-QDR modules. First, for a detected candidate "
-        "region *i* with rule-matched domain set *D_i* and gene span *L_i*, the rule-based detection "
-        "confidence *C*_det(*i*) ∈ [0, 1] (`scripts/classify_bgcs.py`) is computed by normalizing weighted "
-        "domain-rule satisfaction over applicable rule components:",
+        "Candidate prioritization in BGC-QDR separates rule-based detection confidence, VQC priority "
+        "scoring, and novelty estimation into distinct quantitative quantities. First, for a candidate "
+        "region *i* with rule-matched domain set *D_i* and gene span *L_i*, the detection confidence "
+        "*C*_det(*i*) ∈ [0, 1] (`scripts/classify_bgcs.py`) normalizes weighted rule satisfaction across "
+        "applicable components:",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -884,12 +894,11 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     )
     add_body_para(
         doc,
-        "where *f*_req, *f*_rec, and *f*_opt denote fractional overlap with required, highly recommended, "
-        "and optional Pfam domain classes, *g*(*L_i*) ∈ {0, 0.5, 1} penalizes excessive inter-gene span, "
-        "and *M*_rule is the sum of weights for non-empty rule components (Equation (1)). Second, in the "
-        "production pipeline script (`scripts/vqc_ranking.py`), each candidate's composite ranking score "
-        "*S*_final(*i*) linearly combines detection confidence *C*_det(*i*) with the VQC predicted "
-        "biosynthetic-priority probability *P*_VQC(*i*) = σ(⟨*Z*_0⟩) via default weight *w*_q = 0.4:",
+        "where *f*_req, *f*_rec, and *f*_opt denote fractional overlap with required, recommended, and "
+        "optional Pfam domain classes, *g*(*L_i*) ∈ {0, 0.5, 1} penalizes excessive inter-gene span, and "
+        "*M*_rule is the sum of active rule weights (Equation (1)). Second, in `scripts/vqc_ranking.py`, "
+        "the composite ranking score *S*_final(*i*) combines detection confidence *C*_det(*i*) and VQC "
+        "predicted priority probability *P*_VQC(*i*) = σ(⟨*Z*_0⟩) using default weight *w*_q = 0.40:",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -903,13 +912,11 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     )
     add_body_para(
         doc,
-        "Third, we clarify a critical implementation distinction discovered during our code audit: "
-        "the standalone `scripts/novelty_assessment.py` module computes a sequence-level heuristic "
-        "*N*_seq(*i*) ∈ [15%, 95%] from GC deviation, contig length, 5-mer diversity, and a deterministic "
-        "MD5 hash tie-breaker rather than domain-set Jaccard distance, and is reported separately from "
-        "Equation (2). To provide an exact, mathematically grounded structural novelty metric matching "
-        "biosynthetic domain comparison, we implemented `scripts/domain_jaccard_novelty.py`, defining "
-        "domain-set Jaccard novelty against all *m* ∈ M (MIBiG 4.0) as:",
+        "Third, novelty assessment is computed independently of Equation (2). The standalone module "
+        "`scripts/novelty_assessment.py` outputs a sequence-level heuristic *N*_seq(*i*) ∈ [15%, 95%] "
+        "from GC deviation, contig length, 5-mer diversity, and a deterministic MD5 tie-breaker. For "
+        "direct structural comparison against reference clusters, `scripts/domain_jaccard_novelty.py` "
+        "computes exact domain-set Jaccard novelty against all *m* ∈ M (MIBiG 4.0):",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -923,10 +930,10 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     )
     add_body_para(
         doc,
-        "Crucially, sequence or domain novelty (*N*_seq or *N*_Jaccard) measures dissimilarity to known "
-        "reference clusters—**not** therapeutic activity. Novelty and predicted priority probability are "
-        "therefore evaluated as distinct axes, and Equation (2) is subjected to a full weight sensitivity "
-        "sweep across *w*_q ∈ {0.0, 0.2, 0.4, 0.6, 0.8, 1.0} (Section 4.7).",
+        "Both *N*_seq and *N*_Jaccard quantify dissimilarity to known reference clusters rather than "
+        "therapeutic activity. Novelty and predicted priority probability are therefore treated as "
+        "orthogonal criteria, and Equation (2) is evaluated across a full weight sensitivity sweep "
+        "*w*_q ∈ {0.0, 0.2, 0.4, 0.6, 0.8, 1.0} (Section 4.8).",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -998,10 +1005,11 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_jets_figure(
         doc,
         fig_num=2,
-        caption="Comparative 10-fold CV ROC-AUC across full-feature, PCA-6, budget-matched (n = 250), and VQC models under both stratified and GCF-held-out splits.",
+        caption="Comparative 10-fold CV ROC-AUC across full-feature, PCA-6, budget-matched (n = 250), and VQC models under stratified and GCF-held-out splits.",
         img_path=FIG_DIR / "fig_cv_roc_auc.png",
         source_note="Authors' experimental results (`reproducibility/unified_cv_stratified.json` and `unified_cv_gcf_grouped.json`).",
-        width_cm=15.2,
+        width_cm=14.0,
+        max_height_cm=7.0,
         changed=True,
         highlight_mode=highlight_mode,
     )
@@ -1010,26 +1018,26 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "4.2 Multiplicity-Adjusted Statistical Significance Testing", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Table 2 reports pre-specified pairwise comparisons of per-fold ROC-AUC between VQC (6q×3L) and "
-        "each classical baseline across all three comparison families, applying Holm–Bonferroni "
-        "multiplicity adjustment alongside paired ΔAUC 95% confidence intervals, matched-pairs "
-        "rank-biserial effect sizes (*r*_rb), and Nadeau–Bengio corrected *t*-tests. Against full "
-        "20-feature classical baselines, VQC exhibits significantly lower ROC-AUC than all three models "
-        f"after Holm–Bonferroni correction (Random Forest: ΔAUC = {s_sig20['RandomForest_20feat']['mean_diff_vqc_minus_base']:+.3f}, "
+        "Table 2 presents pre-specified pairwise comparisons of per-fold ROC-AUC between the 6q×3L VQC "
+        "and each classical baseline across all three comparison families, reporting Holm–Bonferroni "
+        "adjusted *p*-values, paired ΔAUC 95% confidence intervals, matched-pairs rank-biserial effect "
+        "sizes (*r*_rb), and Nadeau–Bengio corrected *t*-tests. Against full 20-feature classical "
+        "baselines, VQC yields significantly lower ROC-AUC than all three models after Holm–Bonferroni "
+        f"adjustment (Random Forest: ΔAUC = {s_sig20['RandomForest_20feat']['mean_diff_vqc_minus_base']:+.3f}, "
         f"*p*_Holm = {fmt_p(s_sig20['RandomForest_20feat']['p_holm'])}; Logistic Regression: "
         f"ΔAUC = {s_sig20['LogisticRegression_20feat']['mean_diff_vqc_minus_base']:+.3f}, "
         f"*p*_Holm = {fmt_p(s_sig20['LogisticRegression_20feat']['p_holm'])}; MLP: "
         f"ΔAUC = {s_sig20['MLP_20feat']['mean_diff_vqc_minus_base']:+.3f}, "
-        f"*p*_Holm = {fmt_p(s_sig20['MLP_20feat']['p_holm'])}). Crucially, when classical models are "
-        "restricted to the identical PCA-6 representation and *n* = 250 training budget, VQC achieves "
-        f"statistical parity with Random Forest (ΔAUC = {s_sig250['RandomForest_PCA6_n250']['mean_diff_vqc_minus_base']:+.3f}, "
+        f"*p*_Holm = {fmt_p(s_sig20['MLP_20feat']['p_holm'])}). When classical models are constrained "
+        "to the same PCA-6 input representation and *n* = 250 training budget, VQC matches Random Forest "
+        f"within statistical uncertainty (ΔAUC = {s_sig250['RandomForest_PCA6_n250']['mean_diff_vqc_minus_base']:+.3f}, "
         f"*p*_Holm = {fmt_p(s_sig250['RandomForest_PCA6_n250']['p_holm'])}, Nadeau–Bengio *p*_Holm = "
         f"{fmt_p(s_sig250['RandomForest_PCA6_n250']['nadeau_bengio_p_holm'])}), trails Logistic "
         f"Regression modestly (ΔAUC = {s_sig250['LogisticRegression_PCA6_n250']['mean_diff_vqc_minus_base']:+.3f}, "
-        f"*p*_Holm = {fmt_p(s_sig250['LogisticRegression_PCA6_n250']['p_holm'])}), and significantly "
-        f"outperforms MLP (ΔAUC = {s_sig250['MLP_PCA6_n250']['mean_diff_vqc_minus_base']:+.3f}, "
-        f"*p*_Holm = {fmt_p(s_sig250['MLP_PCA6_n250']['p_holm'])}), directly isolating PCA compression "
-        "and sample-budget constraints from quantum circuit inductive bias.",
+        f"*p*_Holm = {fmt_p(s_sig250['LogisticRegression_PCA6_n250']['p_holm'])}), and exceeds MLP "
+        f"(ΔAUC = {s_sig250['MLP_PCA6_n250']['mean_diff_vqc_minus_base']:+.3f}, "
+        f"*p*_Holm = {fmt_p(s_sig250['MLP_PCA6_n250']['p_holm'])}). These matched controls separate "
+        "PCA compression and sample-size effects from quantum circuit inductive bias.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1067,18 +1075,18 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "4.3 Homology-Aware GCF-Held-Out Cross-Validation", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Table 3 evaluates generalization when entire domain-architecture Gene Cluster Families (899 GCFs "
-        "clustered at Jaccard ≥ 0.70) are held out per fold (`StratifiedGroupKFold`), reducing cross-fold "
-        f"homology overlap from {hom['stratified_10fold_cross_fold_overlap']['pct_val_with_train_nn_j_ge_070']:.2f}% "
-        "to 0.00%. As expected when structurally homologous clusters are prevented from bridging train "
-        "and test folds, ROC-AUC decreases relative to standard stratified splits—yet the relative "
-        "model hierarchy persists: 20-feature Random Forest remains strongest "
-        f"({g_rf20['roc_auc']['mean']:.3f} ± {g_rf20['roc_auc']['std']:.3f}), followed closely by MLP "
+        "Table 3 evaluates out-of-family generalization when entire domain-architecture Gene Cluster "
+        "Families (899 GCFs at Jaccard ≥ 0.70) are held out per fold (`StratifiedGroupKFold`), reducing "
+        f"cross-fold overlap from {hom['stratified_10fold_cross_fold_overlap']['pct_val_with_train_nn_j_ge_070']:.2f}% "
+        "to 0.00%. When structurally homologous clusters are excluded from training folds, ROC-AUC "
+        "declines across all models relative to stratified splits, while the relative ranking remains "
+        "consistent: 20-feature Random Forest achieves the highest ROC-AUC "
+        f"({g_rf20['roc_auc']['mean']:.3f} ± {g_rf20['roc_auc']['std']:.3f}), followed by MLP "
         f"({g_mlp20['roc_auc']['mean']:.3f} ± {g_mlp20['roc_auc']['std']:.3f}) and Logistic Regression "
-        f"({g_lr20['roc_auc']['mean']:.3f} ± {g_lr20['roc_auc']['std']:.3f}), while VQC achieves "
-        f"{g_vqc['roc_auc']['mean']:.3f} ± {g_vqc['roc_auc']['std']:.3f} (vs. "
+        f"({g_lr20['roc_auc']['mean']:.3f} ± {g_lr20['roc_auc']['std']:.3f}), whereas VQC obtains "
+        f"{g_vqc['roc_auc']['mean']:.3f} ± {g_vqc['roc_auc']['std']:.3f} (compared with "
         f"{g_rf250['roc_auc']['mean']:.3f} for PCA-6 *n* = 250 Random Forest). Holm-adjusted Wilcoxon "
-        f"tests under GCF-held-out folds confirm VQC trails 20-feature Random Forest "
+        "tests under GCF-held-out splits confirm that VQC trails 20-feature Random Forest "
         f"(*p*_Holm = {fmt_p(g_sig20['RandomForest_20feat']['p_holm'])}) and Logistic Regression "
         f"(*p*_Holm = {fmt_p(g_sig20['LogisticRegression_20feat']['p_holm'])}).",
         first_para=True,
@@ -1124,13 +1132,13 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "4.4 Unified Confusion Matrices and Pooled Out-of-Fold ROC Curves", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "Resolving the confusion-matrix reporting mismatch noted in editorial audit, Figure 3 displays "
-        "average 10-fold stratified confusion matrices computed directly from the unified CV predictions "
-        "in Table 1, where every panel averages across the exact same validation folds (mean 263.6 "
-        "BGCs/fold; pooled total = 2,636 BGCs for every model, including VQC). Random Forest (20 feat) "
-        "achieves strong inactive-proxy specificity, MLP maximizes active-proxy recall, and the PCA-6 "
-        "*n* = 250 classical and quantum models display closely aligned error profiles. Figure 4 overlays "
-        "pooled out-of-fold ROC curves across all 2,636 MIBiG 4.0 instances.",
+        "Figure 3 shows average 10-fold stratified confusion matrices computed directly from the unified "
+        "out-of-fold predictions summarized in Table 1, with every panel averaged over identical "
+        "validation folds (mean 263.6 BGCs per fold; pooled *n* = 2,636 for all models, including VQC). "
+        "Random Forest (20 features) achieves higher inactive-proxy specificity, MLP maximizes "
+        "active-proxy recall, and the PCA-6 *n* = 250 classical and quantum classifiers display similar "
+        "error profiles. Figure 4 compares pooled out-of-fold ROC curves across all 2,636 MIBiG 4.0 "
+        "records.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1141,7 +1149,8 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         caption="Unified 10-fold stratified CV average confusion matrices across identical full validation folds (mean n = 263.6 BGCs/fold; pooled n = 2,636 for all models).",
         img_path=FIG_DIR / "fig_confusion_matrices.png",
         source_note="Authors' unified 10-fold CV predictions (`reproducibility/unified_cv_stratified.json`).",
-        width_cm=15.0,
+        width_cm=13.4,
+        max_height_cm=7.8,
         changed=True,
         highlight_mode=highlight_mode,
     )
@@ -1151,7 +1160,8 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         caption="Pooled out-of-fold ROC curves across all 2,636 MIBiG 4.0 BGCs from unified 10-fold stratified cross-validation.",
         img_path=FIG_DIR / "fig_roc_curves.png",
         source_note="Authors' out-of-fold predictions (`reproducibility/cv_predictions_stratified.csv`).",
-        width_cm=12.6,
+        width_cm=12.4,
+        max_height_cm=7.5,
         changed=True,
         highlight_mode=highlight_mode,
     )
@@ -1161,15 +1171,14 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_body_para(
         doc,
         "Table 4 and Figure 5 summarize VQC architecture ablation across five independent random seeds "
-        "(seeds 42–46) evaluated on untouched 15% stratified hold-out sets (*n* = 396 BGCs/seed). "
-        f"Across seeds, **{top_abl['config']}** achieves mean ROC-AUC {top_abl['roc_auc_mean']:.3f} ± "
+        "(seeds 42–46) evaluated on untouched 15% stratified hold-out sets (*n* = 396 BGCs per seed). "
+        f"Across seeds, {top_abl['config']} achieves a mean ROC-AUC of {top_abl['roc_auc_mean']:.3f} ± "
         f"{top_abl['roc_auc_std']:.3f} (95% CI [{top_abl['roc_auc_ci95_lo']:.3f}, {top_abl['roc_auc_ci95_hi']:.3f}]), "
-        f"closely followed by **{sec_abl['config']}** at {sec_abl['roc_auc_mean']:.3f} ± "
+        f"followed by {sec_abl['config']} at {sec_abl['roc_auc_mean']:.3f} ± "
         f"{sec_abl['roc_auc_std']:.3f} (95% CI [{sec_abl['roc_auc_ci95_lo']:.3f}, {sec_abl['roc_auc_ci95_hi']:.3f}]). "
-        "Because the 95% confidence intervals of the leading configurations substantially overlap, we "
-        "explicitly refrain from claiming definitive architectural superiority of any single circuit "
-        "topology; rather, compact circuits (4–6 qubits, 2–3 layers) achieve comparable hold-out "
-        "discrimination with lower simulation cost than 8-qubit ansätze.",
+        "Because the 95% confidence intervals of the top configurations overlap substantially, no single "
+        "circuit topology exhibits statistically distinct superiority; compact circuits (4–6 qubits, 2–3 "
+        "layers) attain comparable hold-out discrimination at lower simulation cost than 8-qubit ansätze.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1203,7 +1212,8 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         caption="Multi-seed VQC architecture ablation across five circuit configurations (mean ± 95% CI across 5 random seeds, n = 396 test BGCs/seed).",
         img_path=FIG_DIR / "fig_architecture_ablation.png",
         source_note="Authors' multi-seed ablation (`reproducibility/ablation_multiseed_results.json`).",
-        width_cm=13.6,
+        width_cm=13.0,
+        max_height_cm=6.8,
         changed=True,
         highlight_mode=highlight_mode,
     )
@@ -1211,22 +1221,22 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     # 4.6 Permutation Importance & Feature Collinearity
     add_heading(doc, "4.6 Held-Out Permutation Importance and Collinearity Diagnostics", level=2, changed=True, highlight_mode=highlight_mode)
     top_pairs = imp["collinear_pairs_abs_rho_ge_045"][:5]
-    pair_str = "; ".join(f"{p['feature_1']}–{p['feature_2']} (ρ = {p['spearman_rho']:+.2f})" for p in top_pairs)
+    pair_str = "; ".join(f"{p['feature_1']} and {p['feature_2']} (ρ = {p['spearman_rho']:+.2f})" for p in top_pairs)
     add_body_para(
         doc,
         "Because impurity-based (MDI) feature importance can be inflated by continuous scale and "
         "predictor collinearity (Strobl et al., 2007), Table 5 and Figure 6 compare held-out ROC-AUC "
-        "permutation importance (20 repeats × 10 folds) against MDI importance alongside the Spearman "
-        f"correlation structure. MDI and permutation rankings agree strongly overall (Spearman ρ = "
+        "permutation importance (20 repeats × 10 folds) with MDI importance alongside the Spearman "
+        f"correlation structure. MDI and permutation rankings correlate strongly (Spearman ρ = "
         f"{imp['mdi_vs_perm_rank_spearman_rho']:.3f}, *p* = {fmt_p(imp['mdi_vs_perm_rank_p_value'])}), "
         f"with `{top_perm[0]['feature']}` (ΔAUC = {top_perm[0]['perm_auc_mean']:.4f} ± "
         f"{top_perm[0]['perm_auc_std']:.4f}), `{top_perm[1]['feature']}` ({top_perm[1]['perm_auc_mean']:.4f}), "
-        f"and `{top_perm[2]['feature']}` ({top_perm[2]['perm_auc_mean']:.4f}) showing the largest "
-        f"out-of-fold discrimination drops. However, correlation diagnostics reveal {len(imp['collinear_pairs_abs_rho_ge_045'])} "
-        f"collinear pairs with |ρ| ≥ 0.45—led by {pair_str}—confirming that modular carrier, cluster "
-        "length, and catalytic domain features share variance. In accordance with restrained statistical "
-        "interpretation, these associations indicate predictive utility for distinguishing MIBiG "
-        "biosynthetic superfamilies rather than causal validation of biological drug mechanisms.",
+        f"and `{top_perm[2]['feature']}` ({top_perm[2]['perm_auc_mean']:.4f}) producing the largest "
+        f"out-of-fold discrimination drops. Correlation analysis identifies {len(imp['collinear_pairs_abs_rho_ge_045'])} "
+        f"feature pairs with |ρ| ≥ 0.45, led by {pair_str}, indicating shared variance among modular "
+        "carrier domains, cluster length, and catalytic counts. These associations reflect statistical "
+        "discrimination among MIBiG biosynthetic superfamilies rather than causal evidence of "
+        "pharmacological mechanisms.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1256,7 +1266,8 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         caption="Random Forest feature diagnostics: (A) held-out permutation importance vs. MDI importance and (B) Spearman rank correlation matrix for the top 12 predictors.",
         img_path=FIG_DIR / "fig_feature_importance.png",
         source_note="Authors' diagnostics (`reproducibility/permutation_importance_and_correlations.json`).",
-        width_cm=15.2,
+        width_cm=14.2,
+        max_height_cm=6.8,
         changed=True,
         highlight_mode=highlight_mode,
     )
@@ -1265,12 +1276,13 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "4.7 Known-Genome Validation and Per-Locus MIBiG vs. antiSMASH Benchmark", level=2, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "We first validated domain-rule classification on 17 curated MIBiG 4.0 clusters from "
-        "*Streptomyces coelicolor* A3(2) using 51 BGC-relevant Pfam HMMs (Table 6; Figure 7). Overall "
-        "coarse-class concordance reached 11/17 (64.7%), with strong recall on canonical modular "
-        "NRPS/PKS loci (coelimycin, CDA, coelichelin, surugamide, streptolydigin) and expected misses on "
-        "Type II/III PKS (actinorhodin, germicidin), short terpene loci (geosmin, methylisoborneol), and "
-        "NRPS-independent siderophores (desferrioxamine E) due to narrow HMM signature coverage.",
+        "Domain-rule classification was first evaluated on 17 curated MIBiG 4.0 clusters from "
+        "*Streptomyces coelicolor* A3(2) using 51 BGC-associated Pfam HMMs (Table 6; Figure 7). Overall "
+        "coarse-class concordance reached 11/17 (64.7%), with correct typing of canonical modular NRPS "
+        "and PKS clusters (coelimycin, CDA, coelichelin, surugamide, streptolydigin) and misses "
+        "concentrated among Type II/III PKS (actinorhodin, germicidin), short terpene loci (geosmin, "
+        "methylisoborneol), and NRPS-independent siderophores (desferrioxamine E) owing to limited HMM "
+        "profile coverage.",
         first_para=True,
         changed=False,
         highlight_mode=highlight_mode,
@@ -1299,26 +1311,25 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         img_path=FIG_DIR / "fig_sco_validation.png",
         source_note="Authors' validation output (`validation_sco/sco_validation_report.json`).",
         width_cm=13.5,
-        changed=False,
+        max_height_cm=6.2,
+        changed=True,
         highlight_mode=highlight_mode,
     )
 
     add_body_para(
         doc,
-        "Second, we audited our 15-locus MIBiG 4.0 nucleotide benchmark (5–150 kb) comparing BGC-QDR "
-        "against antiSMASH 7.1.0 (`antismash/standalone:7.1.0`, Prodigal gene calling). Table 7 provides "
-        "the complete per-locus accounting—including true MIBiG reference classes, coordinates, "
-        "confidence scores, and biological class concordance—and corrects a counting error in our initial "
-        f"manuscript: BGC-QDR detected ≥1 region on **{as15['loci_with_ge1_bgcqdr']}/15 loci** "
-        f"({as15['total_bgcqdr_regions']} total regions, 1 per locus), whereas antiSMASH 7.1.0 detected "
-        f"≥1 region on **{as15['loci_with_ge1_antismash']}/15 loci** (not 13/15 as previously printed) "
-        f"yielding **{as15['total_antismash_regions']} total regions** because `BGC0001321` (149.4 kb) "
-        "was subdivided into three terpene subregions. Both tools detected 10 loci jointly, with 4 "
-        "BGC-QDR-only calls (short/eukaryotic loci such as `BGC0000037` and `BGC0001314`) and 1 "
-        "antiSMASH-only call (`BGC0000578`, 5.0 kb lassopeptide). Evaluated against true MIBiG coarse "
-        f"reference classes (allowing hybrid overlap), biological class concordance was "
-        f"**{as15['bgcqdr_biological_class_concordant']}/15** for BGC-QDR and "
-        f"**{as15['antismash_biological_class_concordant']}/15** for antiSMASH 7.1.0 (Figure 8).",
+        "Second, BGC-QDR was benchmarked against antiSMASH 7.1.0 (`antismash/standalone:7.1.0`, "
+        "Prodigal gene calling) on 15 MIBiG 4.0 nucleotide extracts spanning 5–150 kb. Table 7 reports "
+        "the per-locus breakdown, including MIBiG reference classes, detection counts, confidence "
+        f"scores, and reference-class concordance. BGC-QDR detected ≥1 region on {as15['loci_with_ge1_bgcqdr']}/15 "
+        f"loci ({as15['total_bgcqdr_regions']} total regions, one per locus), whereas antiSMASH 7.1.0 "
+        f"detected ≥1 region on {as15['loci_with_ge1_antismash']}/15 loci and called "
+        f"{as15['total_antismash_regions']} total regions because `BGC0001321` (149.4 kb) was divided "
+        "into three terpene subregions. Both tools detected 10 loci in common, with 4 BGC-QDR-only "
+        "detections (short or eukaryotic loci such as `BGC0000037` and `BGC0001314`) and 1 antiSMASH-only "
+        "detection (`BGC0000578`, 5.0 kb lassopeptide). Against MIBiG coarse reference classes (allowing "
+        f"hybrid overlap), reference-class concordance was {as15['bgcqdr_biological_class_concordant']}/15 "
+        f"for BGC-QDR and {as15['antismash_biological_class_concordant']}/15 for antiSMASH 7.1.0 (Figure 8).",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1339,10 +1350,10 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_jets_table(
         doc,
         table_num=7,
-        caption="Per-locus MIBiG 4.0 vs. antiSMASH 7.1.0 benchmark (n = 15 nucleotide extracts, 5–150 kb; corrected locus vs. region counts and reference class concordance).",
+        caption="Per-locus MIBiG 4.0 vs. antiSMASH 7.1.0 benchmark (n = 15 nucleotide extracts, 5–150 kb; locus counts, region counts, and reference class concordance).",
         headers=["MIBiG ID", "Length (bp)", "MIBiG Ref. Class", "BGC-QDR (n; Class; C_det)", "antiSMASH 7.1 (n; Type)", "Ref. Match (QDR/aS)"],
         rows=t7_rows,
-        source_note="Authors' per-locus benchmark audit (`reproducibility/mibig_antismash_per_locus_table.csv` and `mibig_antismash_audit.json`). Full antiSMASH nucleotide coordinates are archived in the CSV.",
+        source_note="Authors' per-locus benchmark (`reproducibility/mibig_antismash_per_locus_table.csv` and `mibig_antismash_audit.json`). Full antiSMASH nucleotide coordinates are archived in the CSV.",
         changed=True,
         highlight_mode=highlight_mode,
         font_size=7.6,
@@ -1352,8 +1363,9 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         fig_num=8,
         caption="MIBiG 4.0 reference benchmark (n = 15): loci detected (≥1 region), total regions called, and reference biosynthetic class concordance for BGC-QDR vs. antiSMASH 7.1.0.",
         img_path=FIG_DIR / "fig_antismash_comparison.png",
-        source_note="Authors' benchmark audit (`reproducibility/mibig_antismash_audit.json`).",
-        width_cm=12.8,
+        source_note="Authors' benchmark output (`reproducibility/mibig_antismash_audit.json`).",
+        width_cm=12.6,
+        max_height_cm=6.8,
         changed=True,
         highlight_mode=highlight_mode,
     )
@@ -1367,34 +1379,35 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
 
     add_body_para(
         doc,
-        "We applied BGC-QDR to the activated-sludge metagenome GCA_000205625.1 (NCBI AERA01; 36,270 "
-        "contigs; Table 8). Batched domain scanning (250 proteins/batch) resolved single-pass `hmmscan` "
-        "timeouts encountered in v1, detecting 537 partial BGC candidates across 18,618 QC-passing "
-        "contigs (35,759 ORFs) in 351.9 min, and 121 candidates across the 535-contig ≥5 kb subset in "
-        "55.3 min. **We explicitly delimit end-to-end validation scope:** VQC ranking was executed on all "
-        "121 candidates of the ≥5 kb subset (MiBIG hold-out accuracy 0.775, ROC-AUC 0.736), whereas the "
-        "full-assembly v2 run executed detection only (`--skip-vqc`, VQC ranked = NA) because intermediate "
-        "full-assembly domain tables were not retained after repository cleanup.",
+        "BGC-QDR was applied to the activated-sludge metagenome GCA_000205625.1 (NCBI AERA01; 36,270 "
+        "contigs; Table 8). Batched domain scanning (250 proteins per batch) eliminated single-pass "
+        "`hmmscan` timeouts observed in v1, identifying 537 partial BGC candidates across 18,618 "
+        "QC-passing contigs (35,759 ORFs) in 351.9 min and 121 candidates across the 535-contig ≥5 kb "
+        "subset in 55.3 min. End-to-end VQC ranking was executed on all 121 candidates in the ≥5 kb "
+        "subset (MIBiG hold-out accuracy 0.775, ROC-AUC 0.736), whereas the full-assembly v2 run "
+        "performed batched detection only (`--skip-vqc`, VQC ranked = N/A).",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "To validate Equation (2) and separate novelty from predicted activity, we performed a worked-example "
-        "audit and weight sensitivity sweep across *w*_q ∈ {0.0, 0.2, 0.4, 0.6, 0.8, 1.0} on the 121 ranked "
-        f"eDNA candidates (`reproducibility/novelty_and_ranking_sensitivity.json`). For example, top-ranked "
-        f"contig `{wk[0]['region_id']}` (Other) combines *C*_det = {wk[0]['confidence_score_Cdet']:.3f} and "
-        f"*P*_VQC = {wk[0]['quantum_score_PVQC']:.4f} to yield *S*_final = 0.6({wk[0]['confidence_score_Cdet']:.3f}) + "
-        f"0.4({wk[0]['quantum_score_PVQC']:.4f}) = {wk[0]['final_score_w04']:.4f}, while `{wk[2]['region_id']}` "
-        f"(NRPS, overlapping antiSMASH NRPS-like) yields 0.6({wk[2]['confidence_score_Cdet']:.3f}) + "
-        f"0.4({wk[2]['quantum_score_PVQC']:.4f}) = {wk[2]['final_score_w04']:.4f}. Sequence-heuristic novelty "
-        f"shows no spurious collinearity with VQC activity score (Spearman ρ = {nov_sep['spearman_seq_novelty_vs_vqc']:+.3f}, "
-        f"*p* = {fmt_p(nov_sep['p_seq_novelty_vs_vqc'])}), confirming that novelty and predicted priority capture "
-        f"distinct signals. Across weights, ranking order remains highly stable near the default (*w*_q = 0.2 "
-        f"vs. 0.4: Spearman ρ = {sens_rows[1]['spearman_vs_default']:.3f}, Top-20 overlap = {sens_rows[1]['top20_overlap']}/20; "
-        f"*w*_q = 0.6 vs. 0.4: ρ = {sens_rows[3]['spearman_vs_default']:.3f}, Top-20 overlap = {sens_rows[3]['top20_overlap']}/20), "
-        f"while shifting smoothly toward pure VQC probability at *w*_q = 1.0 (ρ = {sens_rows[5]['spearman_vs_default']:.3f}).",
+        "To evaluate Equation (2) and verify the independence of novelty from VQC scores, we conducted "
+        "a worked-example verification and weight sensitivity sweep across *w*_q ∈ {0.0, 0.2, 0.4, 0.6, "
+        "0.8, 1.0} over the 121 ranked eDNA candidates (`reproducibility/novelty_and_ranking_sensitivity.json`). "
+        f"For instance, top-ranked contig `{wk[0]['region_id']}` (Other) combines *C*_det = "
+        f"{wk[0]['confidence_score_Cdet']:.3f} and *P*_VQC = {wk[0]['quantum_score_PVQC']:.4f} to give "
+        f"*S*_final = 0.6({wk[0]['confidence_score_Cdet']:.3f}) + 0.4({wk[0]['quantum_score_PVQC']:.4f}) = "
+        f"{wk[0]['final_score_w04']:.4f}, while `{wk[2]['region_id']}` (NRPS, overlapping antiSMASH "
+        f"NRPS-like) yields 0.6({wk[2]['confidence_score_Cdet']:.3f}) + 0.4({wk[2]['quantum_score_PVQC']:.4f}) "
+        f"= {wk[2]['final_score_w04']:.4f}. Sequence-heuristic novelty exhibits no significant correlation "
+        f"with VQC priority score (Spearman ρ = {nov_sep['spearman_seq_novelty_vs_vqc']:+.3f}, *p* = "
+        f"{fmt_p(nov_sep['p_seq_novelty_vs_vqc'])}), confirming that the two metrics capture distinct "
+        f"signals. Ranking order remains stable around the default weight (*w*_q = 0.2 vs. 0.4: Spearman "
+        f"ρ = {sens_rows[1]['spearman_vs_default']:.3f}, Top-20 overlap = {sens_rows[1]['top20_overlap']}/20; "
+        f"*w*_q = 0.6 vs. 0.4: ρ = {sens_rows[3]['spearman_vs_default']:.3f}, Top-20 overlap = "
+        f"{sens_rows[3]['top20_overlap']}/20) and transitions smoothly toward pure VQC probability at "
+        f"*w*_q = 1.0 (ρ = {sens_rows[5]['spearman_vs_default']:.3f}).",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1406,16 +1419,16 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         caption="Activated-sludge eDNA application (GCA_000205625.1) and composite ranking weight sensitivity on the 121 ≥5 kb candidates.",
         headers=["Pipeline Run / Weight Setting", "Input / Scope", "QC Passed / ORFs", "BGC Candidates", "VQC Ranked / Rank Stability", "Runtime / Top-1"],
         rows=[
-            ["Full assembly (v1, unbatched)", "36,270 contigs", "18,618 / 35,759", "0 (timeout)", "NA", "38.5 min"],
+            ["Full assembly (v1, unbatched)", "36,270 contigs", "18,618 / 35,759", "0 (timeout)", "N/A", "38.5 min"],
             ["≥5 kb subset (v2, batched)", "535 contigs", "535 / 5,617", "121 (partial)", "121 / 121 ranked", "55.3 min"],
-            ["Full assembly (v2, batched)", "36,270 contigs", "18,618 / 35,759", "537 (partial)", "NA (detection only)", "351.9 min"],
-            [f"Weight sensitivity: w_q = 0.0 (C_det only)", "121 ≥5 kb cands", "—", "—", f"ρ = {sens_rows[0]['spearman_vs_default']:.3f}; Top-20: {sens_rows[0]['top20_overlap']}/20", sens_rows[0]["top1_region"].split("|")[-1]],
-            [f"Weight sensitivity: w_q = 0.2", "121 ≥5 kb cands", "—", "—", f"ρ = {sens_rows[1]['spearman_vs_default']:.3f}; Top-20: {sens_rows[1]['top20_overlap']}/20", sens_rows[1]["top1_region"].split("|")[-1]],
-            [f"Weight sensitivity: w_q = 0.4 (Default)", "121 ≥5 kb cands", "—", "—", "ρ = 1.000 (ref); Top-20: 20/20", sens_rows[2]["top1_region"].split("|")[-1]],
-            [f"Weight sensitivity: w_q = 0.6", "121 ≥5 kb cands", "—", "—", f"ρ = {sens_rows[3]['spearman_vs_default']:.3f}; Top-20: {sens_rows[3]['top20_overlap']}/20", sens_rows[3]["top1_region"].split("|")[-1]],
-            [f"Weight sensitivity: w_q = 1.0 (VQC only)", "121 ≥5 kb cands", "—", "—", f"ρ = {sens_rows[5]['spearman_vs_default']:.3f}; Top-20: {sens_rows[5]['top20_overlap']}/20", sens_rows[5]["top1_region"].split("|")[-1]],
+            ["Full assembly (v2, batched)", "36,270 contigs", "18,618 / 35,759", "537 (partial)", "N/A (detection only)", "351.9 min"],
+            [f"Weight sensitivity: w_q = 0.0 (C_det only)", "121 ≥5 kb cands", "N/A", "N/A", f"ρ = {sens_rows[0]['spearman_vs_default']:.3f}; Top-20: {sens_rows[0]['top20_overlap']}/20", sens_rows[0]["top1_region"].split("|")[-1]],
+            [f"Weight sensitivity: w_q = 0.2", "121 ≥5 kb cands", "N/A", "N/A", f"ρ = {sens_rows[1]['spearman_vs_default']:.3f}; Top-20: {sens_rows[1]['top20_overlap']}/20", sens_rows[1]["top1_region"].split("|")[-1]],
+            [f"Weight sensitivity: w_q = 0.4 (Default)", "121 ≥5 kb cands", "N/A", "N/A", "ρ = 1.000 (ref); Top-20: 20/20", sens_rows[2]["top1_region"].split("|")[-1]],
+            [f"Weight sensitivity: w_q = 0.6", "121 ≥5 kb cands", "N/A", "N/A", f"ρ = {sens_rows[3]['spearman_vs_default']:.3f}; Top-20: {sens_rows[3]['top20_overlap']}/20", sens_rows[3]["top1_region"].split("|")[-1]],
+            [f"Weight sensitivity: w_q = 1.0 (VQC only)", "121 ≥5 kb cands", "N/A", "N/A", f"ρ = {sens_rows[5]['spearman_vs_default']:.3f}; Top-20: {sens_rows[5]['top20_overlap']}/20", sens_rows[5]["top1_region"].split("|")[-1]],
         ],
-        source_note="Authors' eDNA runs (`results/runs/paper_edna_ge5kb_v2/` and `paper_edna_v2/`) and ranking sensitivity audit (`reproducibility/novelty_and_ranking_sensitivity.json`).",
+        source_note="Authors' eDNA runs (`results/runs/paper_edna_ge5kb_v2/` and `paper_edna_v2/`) and ranking sensitivity analysis (`reproducibility/novelty_and_ranking_sensitivity.json`).",
         changed=True,
         highlight_mode=highlight_mode,
         font_size=7.9,
@@ -1425,23 +1438,23 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     split_tags_str = ", ".join(f"{k} {v}" for k, v in deep["split_individual_product_class_tags"].items())
     add_body_para(
         doc,
-        "Finally, Table 9 and Figure 9 compare **prediction yield** (rather than sensitivity, since "
-        "unannotated metagenomic contigs lack experimental ground truth) across BGC-QDR, DeepBGC 0.1.31 "
-        "(`--prodigal-meta-mode`), and antiSMASH 7.1.0 on the exact same 535 ≥5 kb contigs. Re-running "
-        "DeepBGC 0.1.31 and auditing its raw per-region TSV (`reproducibility/deepbgc_per_region_predictions.csv`) "
-        f"resolves the numerical inconsistency noted in Audit Finding 1: DeepBGC yields exactly "
-        f"**{deep['total_predicted_regions']} predicted regions** across {deep['unique_contigs_with_deepbgc_regions']} "
-        f"unique contigs, comprising **{deep['n_classified_regions']} classified regions** "
-        f"({deep['n_single_label_regions']} single-label + {deep['n_multi_label_regions']} multi-label "
-        f"hybrid regions with hyphenated product tags) and **{deep['n_unclassified_regions']} unclassified "
-        f"regions** ({deep['n_classified_regions']} + {deep['n_unclassified_regions']} = "
-        f"{deep['sum_check_classified_plus_unclassified']}). Because multi-label regions contribute to "
-        f"multiple product classes, individual class-tag occurrences sum to {deep['sum_of_individual_class_tags']} "
-        f"({split_tags_str}), fully reconciling the earlier 57 vs. 54 discrepancy. Three-way contig-level "
-        f"overlap shows that BGC-QDR and DeepBGC jointly flag **{ov3['bgcqdr_and_deepbgc']} contigs**, "
-        f"antiSMASH and DeepBGC share **{ov3['deepbgc_and_antismash']}/3** antiSMASH contigs, and BGC-QDR "
-        f"overlaps **{ov3['bgcqdr_and_antismash']}/3** antiSMASH contigs (specifically `AERA01006104.1`, "
-        "called NRPS by BGC-QDR and NRPS-like by antiSMASH).",
+        "Table 9 and Figure 9 compare prediction yield (rather than sensitivity, as unannotated "
+        "metagenomic contigs lack experimental ground truth) across BGC-QDR, DeepBGC 0.1.31 "
+        "(`--prodigal-meta-mode`), and antiSMASH 7.1.0 on the identical 535 ≥5 kb contigs. From the "
+        "raw DeepBGC per-region output (`reproducibility/deepbgc_per_region_predictions.csv`), DeepBGC "
+        f"calls {deep['total_predicted_regions']} regions across {deep['unique_contigs_with_deepbgc_regions']} "
+        f"unique contigs, comprising {deep['n_classified_regions']} classified regions "
+        f"({deep['n_single_label_regions']} single-label and {deep['n_multi_label_regions']} multi-label "
+        f"hybrid regions with hyphenated tags) and {deep['n_unclassified_regions']} unclassified regions "
+        f"({deep['n_classified_regions']} + {deep['n_unclassified_regions']} = "
+        f"{deep['sum_check_classified_plus_unclassified']}). Because each multi-label hybrid region "
+        "contributes two product-class tags, split class-tag counts sum to "
+        f"{deep['sum_of_individual_class_tags']} ({split_tags_str}), while disjoint region counts sum "
+        f"strictly to {deep['total_predicted_regions']}. Three-way contig-level overlap shows that "
+        f"BGC-QDR and DeepBGC jointly detect {ov3['bgcqdr_and_deepbgc']} contigs, antiSMASH and DeepBGC "
+        f"share {ov3['deepbgc_and_antismash']}/3 antiSMASH contigs, and BGC-QDR overlaps "
+        f"{ov3['bgcqdr_and_antismash']}/3 antiSMASH contigs (`AERA01006104.1`, typed as NRPS by BGC-QDR "
+        "and NRPS-like by antiSMASH).",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1487,7 +1500,8 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         caption="Tool prediction yield comparison on the 535-contig ≥5 kb activated-sludge eDNA subset (classified vs. unclassified regions; unannotated metagenome).",
         img_path=FIG_DIR / "fig_edna_tool_comparison.png",
         source_note="Authors' eDNA external validation (`reproducibility/deepbgc_audit_summary.json`).",
-        width_cm=13.2,
+        width_cm=12.6,
+        max_height_cm=6.8,
         changed=True,
         highlight_mode=highlight_mode,
     )
@@ -1497,65 +1511,65 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
 
     add_body_para(
         doc,
-        "Our unified, leak-free evaluation clarifies the exact empirical standing of variational quantum "
-        "classifiers within a practical BGC bioinformatics pipeline. On full 20-dimensional biosynthetic "
+        "The unified cross-validation results establish the empirical performance of variational quantum "
+        "classifiers within a tabular BGC prioritization pipeline. On full 20-dimensional biosynthetic "
         f"features, Random Forest ({rf20['roc_auc']['mean']:.3f}), Logistic Regression "
         f"({lr20['roc_auc']['mean']:.3f}), and MLP ({mlp20['roc_auc']['mean']:.3f}) significantly "
-        f"outperform the 6-qubit × 3-layer VQC ({vqc['roc_auc']['mean']:.3f}) after Holm–Bonferroni "
-        "correction (Table 2). Crucially, our new PCA-matched and training-budget-matched controls "
-        "(Table 1) disentangle **why** this gap arises: compressing 20 heterogeneous domain and structural "
-        "counts into 6 linear principal components discards discriminative variance needed by non-linear "
-        "tree ensembles, while further constraining classical learners to the VQC's 250-sample simulation "
-        "budget brings classical and quantum ROC-AUC substantially closer. These observations align "
-        "directly with broader QML benchmarking literature showing that classical tabular models remain "
-        "stronger in moderate-data regimes (Bowles et al., 2024; Huang et al., 2021).",
+        f"outperform the 6-qubit × 3-layer VQC ({vqc['roc_auc']['mean']:.3f}) under Holm–Bonferroni "
+        "control (Table 2). The PCA-matched and budget-matched baselines (Table 1) clarify the source of "
+        "this difference: projecting 20 heterogeneous domain and structural descriptors onto 6 linear "
+        "principal components discards variance utilized by tree ensembles, and restricting classical "
+        "models to the 250-sample VQC training budget narrows the gap substantially, bringing VQC to "
+        "statistical parity with Random Forest and above MLP under the same constraints. These findings "
+        "are consistent with broader QML evaluations demonstrating that classical tabular algorithms "
+        "remain preferable in moderate-sample regimes (Bowles et al., 2024; Huang et al., 2021).",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "Equally important is the methodological lesson from our homology-aware GCF evaluation (Table 3). "
-        f"Nearly three-quarters ({hom['stratified_10fold_cross_fold_overlap']['pct_val_with_train_nn_j_ge_070']:.1f}%) "
-        "of validation BGCs in standard stratified splits share domain-set Jaccard ≥ 0.70 with training "
-        "records—and 38.2% share exact domain signatures—illustrating how naive random stratification "
-        "overstates out-of-family generalization in genome mining. Enforcing GCF-held-out folds reduces "
-        "absolute ROC-AUC across models while preserving the comparative ranking in favor of classical "
-        "ensembles. We recommend similarity-grouped GCF splits as a mandatory standard for future "
-        "supervised BGC benchmarking.",
+        "The homology-aware GCF evaluation (Table 3) highlights a central methodological requirement in "
+        "supervised genome mining. Because "
+        f"{hom['stratified_10fold_cross_fold_overlap']['pct_val_with_train_nn_j_ge_070']:.1f}% of "
+        "validation clusters in standard stratified splits share domain-set Jaccard ≥ 0.70 with training "
+        "entries (and 38.2% share identical domain sets), naive random stratification overestimates "
+        "generalization to unseen biosynthetic families. Holding out entire GCFs lowers ROC-AUC across "
+        "all models while preserving the performance advantage of classical ensembles. Similarity-grouped "
+        "GCF splits should therefore be adopted as standard practice in supervised BGC benchmarking.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "Regarding interpretability and pipeline engineering, held-out permutation importance (Table 5) "
-        "confirms that carrier protein (`PP-binding`), cluster length, module count, and domain entropy "
-        "drive discrimination—while Spearman diagnostics caution against causal over-interpretation "
-        "given strong inter-feature collinearity (Altmann et al., 2010; Strobl et al., 2007). On "
-        "fragmented activated-sludge eDNA, BGC-QDR occupies an intermediate prediction-yield regime "
-        "(121 regions) between conservative antiSMASH 7.1.0 (3 regions) and high-yield DeepBGC 0.1.31 "
-        f"({deep['total_predicted_regions']} regions, of which {deep['n_unclassified_regions']} lack a "
-        "confident class). Without experimental validation on unannotated metagenomic contigs, higher "
-        "prediction yield cannot be equated with higher sensitivity; instead, BGC-QDR offers transparent "
-        "domain rules and explicit, tunable composite ranking (Equation (2)) decoupled from sequence novelty.",
+        "Held-out permutation importance (Table 5) indicates that carrier protein (`PP-binding`), "
+        "condensation domain (`Condensation`), cluster length, acyltransferase (`PKS_AT`), and domain "
+        "entropy contribute most to out-of-fold discrimination, while Spearman diagnostics document "
+        "substantial inter-feature collinearity that precludes causal biological claims (Altmann et al., "
+        "2010; Strobl et al., 2007). On fragmented activated-sludge eDNA, BGC-QDR yields an intermediate "
+        "number of predicted regions (121) between conservative antiSMASH 7.1.0 (3) and high-yield "
+        f"DeepBGC 0.1.31 ({deep['total_predicted_regions']}, of which {deep['n_unclassified_regions']} "
+        "are unclassified). Without experimental validation on unannotated metagenomic contigs, prediction "
+        "yield cannot be equated with biological sensitivity; rather, BGC-QDR provides explicit domain "
+        "rules and a tunable composite ranking score (Equation (2)) separated from sequence novelty.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "**Limitations.** Six key limitations bound our conclusions: (1) *No quantum advantage:* classical "
-        "ensembles remain significantly stronger on ROC-AUC and orders of magnitude faster to train; "
-        "(2) *Target proxy validity:* MIBiG binary labels reflect biosynthetic superfamily membership "
-        "(PKS/NRPS/ribosomal/terpene vs. saccharide/other) rather than experimentally verified clinical "
-        "efficacy, introducing partial structural coupling with domain features; (3) *Statevector "
-        "simulation only:* PennyLane experiments run noiselessly on CPU without NISQ hardware noise; "
-        "(4) *Subsampled VQC training:* tractability on CPU limited VQC training to 250 samples/fold; "
-        "(5) *Delimited eDNA VQC scope:* end-to-end VQC scoring was demonstrated on the 121-candidate "
-        "≥5 kb eDNA subset rather than the 537 full-assembly candidates; and (6) *Unannotated eDNA "
-        "ground truth:* metagenomic tool comparisons measure prediction yield and cross-tool overlap "
-        "rather than precision–recall against experimentally validated clusters.",
+        "**Limitations.** Six limitations bound the interpretation of these results: (1) *No quantum "
+        "advantage:* classical ensembles achieve higher ROC-AUC and substantially faster training; "
+        "(2) *Target proxy validity:* MIBiG binary labels represent biosynthetic superfamily membership "
+        "(PKS, NRPS, ribosomal, and terpene versus saccharide and other) rather than experimentally "
+        "verified clinical bioactivity, creating partial structural coupling with domain features; "
+        "(3) *Statevector simulation only:* all PennyLane circuits were executed noiselessly on CPU "
+        "without hardware noise; (4) *Subsampled VQC training:* CPU simulation cost limited VQC training "
+        "to 250 samples per fold; (5) *Delimited eDNA VQC scope:* end-to-end VQC scoring was performed "
+        "on the 121-candidate ≥5 kb subset rather than all 537 full-assembly candidates; and "
+        "(6) *Unannotated eDNA ground truth:* metagenomic tool comparisons quantify prediction yield and "
+        "contig overlap rather than precision and recall against experimentally validated clusters.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1565,33 +1579,31 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
     add_heading(doc, "6. Conclusion and Future Work", level=1, changed=True, highlight_mode=highlight_mode)
     add_body_para(
         doc,
-        "We presented BGC-QDR, an open-source, reproducible bioinformatics pipeline integrating contig "
-        "quality control, Prodigal ORF prediction, batched Pfam HMM annotation, rule-based BGC typing, "
-        "novelty calculation, and comparative quantum–classical candidate ranking. Through unified "
-        "10-fold stratified and homology-aware GCF-held-out cross-validation on 2,636 MIBiG 4.0 clusters, "
-        "PCA-matched and budget-matched baselines, Holm–Bonferroni multiplicity control, multi-seed "
-        "circuit ablation, and held-out permutation diagnostics, we show that hybrid VQCs can be cleanly "
-        "embedded into real genomic workflows while confirming that classical ensembles—specifically "
-        "Random Forest—remain the stronger and more computationally efficient rankers on tabular "
-        "biosynthetic features. Beyond natural product genome mining, our methodology provides a "
-        "transferable template for disciplined, hype-free evaluation of emerging quantum machine learning "
-        "components in applied engineering and life-science pipelines.",
+        "We presented BGC-QDR, an open-source bioinformatics pipeline combining contig quality control, "
+        "Prodigal ORF calling, batched Pfam HMM annotation, rule-based BGC typing, novelty estimation, "
+        "and comparative quantum–classical candidate ranking. Using unified 10-fold stratified and "
+        "GCF-held-out cross-validation across 2,636 MIBiG 4.0 clusters, PCA- and budget-matched "
+        "baselines, Holm–Bonferroni multiplicity adjustment, multi-seed circuit ablation, and held-out "
+        "permutation diagnostics, we demonstrated that hybrid VQCs can be integrated into modular "
+        "genome-mining workflows while confirming that classical ensembles, particularly Random Forest, "
+        "remain more accurate and computationally efficient on tabular biosynthetic features. This "
+        "evaluation framework provides a reproducible benchmark for assessing quantum machine learning "
+        "components in applied bioinformatics pipelines.",
         first_para=True,
         changed=True,
         highlight_mode=highlight_mode,
     )
     add_body_para(
         doc,
-        "**Future Work and Outstanding Questions.** Four concrete research directions arise directly from "
-        "these conclusions: (1) replacing superfamily-derived binary proxies with quantitative "
-        "experimental bioactivity datasets (e.g., MIC/IC50 regression and multi-label antimicrobial "
-        "spectra; Riedling et al., 2024) to decouple labels from domain signatures; (2) integrating "
-        "the newly implemented domain-set Jaccard novelty metric (Equation (3)) directly into end-to-end "
-        "production ranking across full-assembly metagenomic cohorts; (3) benchmarking alternative quantum "
-        "encodings (data re-uploading, amplitude encoding) and error-mitigated NISQ hardware against "
-        "gradient-boosted trees on larger training budgets; and (4) establishing experimentally annotated "
-        "synthetic and real metagenomic benchmarks to quantify true precision–recall trade-offs across "
-        "BGC-QDR, antiSMASH, DeepBGC, GECCO, and SanntiS.",
+        "**Future Work.** Four directions follow from this study: (1) replacing superfamily-derived "
+        "binary proxies with quantitative experimental bioactivity datasets, such as MIC and IC50 "
+        "measurements and multi-label antimicrobial spectra (Riedling et al., 2024), to decouple targets "
+        "from domain signatures; (2) incorporating the domain-set Jaccard novelty metric (Equation (3)) "
+        "directly into production ranking across full metagenomic assemblies; (3) comparing alternative "
+        "quantum encodings (data re-uploading and amplitude encoding) and error-mitigated quantum "
+        "hardware against gradient-boosted trees on larger sample budgets; and (4) constructing "
+        "experimentally validated metagenomic benchmarks to measure precision and recall across BGC-QDR, "
+        "antiSMASH, DeepBGC, GECCO, and SanntiS.",
         first_para=False,
         changed=True,
         highlight_mode=highlight_mode,
@@ -1695,13 +1707,21 @@ def build_manuscript(data: dict, out_path: Path, highlight_mode: bool) -> int:
         add_apa7_reference(doc, r, is_new_ref=is_new, highlight_mode=highlight_mode)
 
     if missing_cites:
-        print(f"WARNING — uncited references: {missing_cites}")
+        print(f"WARNING: uncited references: {missing_cites}")
     else:
         print(f"Verified 100% of {len(refs)} APA 7th references are cited in the manuscript text!")
 
+    # Verify strictly zero em dashes anywhere in paragraphs or tables
+    all_text = "\n".join(p.text for p in doc.paragraphs)
+    for t in doc.tables:
+        for row in t.rows:
+            for cell in row.cells:
+                all_text += "\n" + cell.text
+    assert "—" not in all_text, "Found em dash (—) in generated manuscript!"
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
-    print(f"Saved JETS manuscript ({'HIGHLIGHTED' if highlight_mode else 'CLEAN'}) → {out_path} (Abstract: {abs_wc} words)")
+    print(f"Saved JETS manuscript ({'HIGHLIGHTED' if highlight_mode else 'CLEAN'}) -> {out_path} (Abstract: {abs_wc} words)")
     return abs_wc
 
 
